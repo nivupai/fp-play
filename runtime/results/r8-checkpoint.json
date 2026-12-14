@@ -1,0 +1,1955 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "source": "the repository's trained copy-task model (`results/r4-trained-weights.bin`), written to `.safetensors` in memory and read back through the reader",
+  "metadata": {
+    "format": "fp-play-runtime",
+    "model": "r4-trained copy task"
+  },
+  "outlier_ratio": 8.0,
+  "pooled_storage": [
+    {
+      "storage": "fp8-e4m3",
+      "relative_rms_error": 0.026185277202779907,
+      "zeroed": 11,
+      "clipped": 0,
+      "zero_scale_blocks": 0,
+      "stored_bits": 16211968
+    },
+    {
+      "storage": "mxfp4",
+      "relative_rms_error": 0.11339864435502704,
+      "zeroed": 165508,
+      "clipped": 12156,
+      "zero_scale_blocks": 0,
+      "stored_bits": 8495104
+    },
+    {
+      "storage": "nvfp4",
+      "relative_rms_error": 0.09534617282313229,
+      "zeroed": 133882,
+      "clipped": 0,
+      "zero_scale_blocks": 0,
+      "stored_bits": 8995296
+    }
+  ],
+  "pooled_zeros": 0,
+  "pooled_histogram": [
+    {
+      "floor_log2_of_magnitude_over_rms": -12,
+      "count": 768
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -11,
+      "count": 770
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -10,
+      "count": 1601
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -9,
+      "count": 3080
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -8,
+      "count": 6154
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -7,
+      "count": 12311
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -6,
+      "count": 24816
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -5,
+      "count": 49263
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -4,
+      "count": 98326
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -3,
+      "count": 193673
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -2,
+      "count": 367167
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": -1,
+      "count": 600442
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": 0,
+      "count": 551179
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": 1,
+      "count": 89213
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": 2,
+      "count": 85
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": 3,
+      "count": 0
+    },
+    {
+      "floor_log2_of_magnitude_over_rms": 4,
+      "count": 0
+    }
+  ],
+  "tensors": [
+    {
+      "name": "embed.weight",
+      "dtype": "F32",
+      "shape": [2048, 256],
+      "rows": 2048,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.07733918382769554,
+      "max_magnitude": 0.35511523485183716,
+      "fourth_moment_ratio": 2.8669879856917055,
+      "row_channels": {
+        "channels": 2048,
+        "max_over_rms": 4.591659974625548,
+        "max_channel": 751,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.591659974625548,
+        "max_channel": 127,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026248348276988014,
+          "zeroed": 2,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 4259840
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.1124476287533886,
+          "zeroed": 41711,
+          "clipped": 2226,
+          "zero_scale_blocks": 0,
+          "stored_bits": 2228224
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09528282338670732,
+          "zeroed": 34555,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 2359328
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 176
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 191
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 438
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 750
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 1672
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 3236
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 6420
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 12567
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 25611
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 50160
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 95746
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 157808
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 146484
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 23023
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 6
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.attn.q.weight",
+      "dtype": "F32",
+      "shape": [256, 256],
+      "rows": 256,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.07096124306794777,
+      "max_magnitude": 0.284880667924881,
+      "fourth_moment_ratio": 2.950765285926,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.0145952298510075,
+        "max_channel": 41,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.0145952298510075,
+        "max_channel": 230,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.025964747684240307,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 532480
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11235130663149738,
+          "zeroed": 5571,
+          "clipped": 344,
+          "zero_scale_blocks": 0,
+          "stored_bits": 278528
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09511406751658523,
+          "zeroed": 4422,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 294944
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 36
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 17
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 43
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 138
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 209
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 383
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 843
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 1639
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 3194
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 6327
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 12138
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 19628
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 17997
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 2941
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 3
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.attn.k.weight",
+      "dtype": "F32",
+      "shape": [128, 256],
+      "rows": 128,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06937613730806393,
+      "max_magnitude": 0.30433857440948486,
+      "fourth_moment_ratio": 2.9086778142621945,
+      "row_channels": {
+        "channels": 128,
+        "max_over_rms": 4.386790418412501,
+        "max_channel": 60,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.386790418412501,
+        "max_channel": 196,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026150737717819273,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 266240
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11305276173916401,
+          "zeroed": 2724,
+          "clipped": 192,
+          "zero_scale_blocks": 0,
+          "stored_bits": 139264
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09504256097886324,
+          "zeroed": 2149,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 147488
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 15
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 9
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 21
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 36
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 91
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 203
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 374
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 830
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 1618
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 3174
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 6122
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 9745
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 9055
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 1474
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 1
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.attn.v.weight",
+      "dtype": "F32",
+      "shape": [128, 256],
+      "rows": 128,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06630876007645525,
+      "max_magnitude": 0.3311273157596588,
+      "fourth_moment_ratio": 2.9408703971463908,
+      "row_channels": {
+        "channels": 128,
+        "max_over_rms": 4.993719010547969,
+        "max_channel": 106,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.993719010547969,
+        "max_channel": 133,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026119378444187713,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 266240
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11265647013725076,
+          "zeroed": 2877,
+          "clipped": 182,
+          "zero_scale_blocks": 0,
+          "stored_bits": 139264
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09491557714319908,
+          "zeroed": 2235,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 147488
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 19
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 16
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 22
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 39
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 108
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 199
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 413
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 795
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 1664
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 3171
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 6092
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 9716
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 9022
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 1491
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 1
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.attn.o.weight",
+      "dtype": "F32",
+      "shape": [256, 256],
+      "rows": 256,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06701246897842134,
+      "max_magnitude": 0.2751063406467438,
+      "fourth_moment_ratio": 2.9342409961269764,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.10530077223883,
+        "max_channel": 229,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.10530077223883,
+        "max_channel": 108,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026213644725787865,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 532480
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.1127628556650785,
+          "zeroed": 5629,
+          "clipped": 407,
+          "zero_scale_blocks": 0,
+          "stored_bits": 278528
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09563293417309493,
+          "zeroed": 4349,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 294944
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 25
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 33
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 51
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 87
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 185
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 441
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 859
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 1532
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 3192
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 6547
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 11936
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 19748
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 17969
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 2928
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 3
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.mlp.gate.weight",
+      "dtype": "F32",
+      "shape": [704, 256],
+      "rows": 704,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06487939395318496,
+      "max_magnitude": 0.31240859627723694,
+      "fourth_moment_ratio": 2.945078442534452,
+      "row_channels": {
+        "channels": 704,
+        "max_over_rms": 4.815220630800924,
+        "max_channel": 137,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.815220630800924,
+        "max_channel": 97,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.02614042050384536,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1464320
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.1142992713480075,
+          "zeroed": 15587,
+          "clipped": 1332,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09531986715585969,
+          "zeroed": 12154,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 85
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 73
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 150
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 250
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 547
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1099
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2257
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4497
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8897
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17397
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 33162
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54047
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 49699
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 8054
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 10
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.mlp.up.weight",
+      "dtype": "F32",
+      "shape": [704, 256],
+      "rows": 704,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.0644335399148636,
+      "max_magnitude": 0.29577890038490295,
+      "fourth_moment_ratio": 2.922363485080455,
+      "row_channels": {
+        "channels": 704,
+        "max_over_rms": 4.590449333929461,
+        "max_channel": 140,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.590449333929461,
+        "max_channel": 136,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026147835824035764,
+          "zeroed": 3,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1464320
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.1142047215417298,
+          "zeroed": 15627,
+          "clipped": 1365,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.0955092267907932,
+          "zeroed": 12084,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 61
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 68
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 125
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 289
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 567
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1056
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2198
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4536
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8804
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17532
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 33056
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54017
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 49822
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 8085
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 8
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.0.mlp.down.weight",
+      "dtype": "F32",
+      "shape": [256, 704],
+      "rows": 256,
+      "cols": 704,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.0423190740210868,
+      "max_magnitude": 0.19813098013401031,
+      "fourth_moment_ratio": 2.978083077293372,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.6818363756089125,
+        "max_channel": 177,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 704,
+        "max_over_rms": 4.6818363756089125,
+        "max_channel": 632,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026440333374453926,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1449984
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.1149012656026707,
+          "zeroed": 14450,
+          "clipped": 1147,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09521715975563692,
+          "zeroed": 12291,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 68
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 71
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 138
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 295
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 524
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1143
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2380
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4492
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8881
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17587
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 33023
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54213
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 49355
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 8044
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 10
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.attn.q.weight",
+      "dtype": "F32",
+      "shape": [256, 256],
+      "rows": 256,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.07161055075477937,
+      "max_magnitude": 0.3197844922542572,
+      "fourth_moment_ratio": 3.0077382167961537,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.4656058204232485,
+        "max_channel": 216,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.4656058204232485,
+        "max_channel": 194,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.02612116712485428,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 532480
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11324133648988952,
+          "zeroed": 5413,
+          "clipped": 386,
+          "zero_scale_blocks": 0,
+          "stored_bits": 278528
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09581191710846237,
+          "zeroed": 4314,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 294944
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 32
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 26
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 43
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 101
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 211
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 387
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 765
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 1678
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 3265
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 6468
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 12052
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 19617
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 17972
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 2909
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 10
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.attn.k.weight",
+      "dtype": "F32",
+      "shape": [128, 256],
+      "rows": 128,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.07287899846678259,
+      "max_magnitude": 0.3323970437049866,
+      "fourth_moment_ratio": 3.0595216634023337,
+      "row_channels": {
+        "channels": 128,
+        "max_over_rms": 4.560944177306297,
+        "max_channel": 96,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.560944177306297,
+        "max_channel": 194,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026117731496341404,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 266240
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11337169365513852,
+          "zeroed": 2644,
+          "clipped": 181,
+          "zero_scale_blocks": 0,
+          "stored_bits": 139264
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09553471709829355,
+          "zeroed": 2122,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 147488
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 7
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 11
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 25
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 55
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 88
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 187
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 396
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 840
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 1624
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 3269
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 6163
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 9730
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 8906
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 1464
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 3
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.attn.v.weight",
+      "dtype": "F32",
+      "shape": [128, 256],
+      "rows": 128,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.08967019442663156,
+      "max_magnitude": 0.34876877069473267,
+      "fourth_moment_ratio": 2.9453008088769477,
+      "row_channels": {
+        "channels": 128,
+        "max_over_rms": 3.889461519792916,
+        "max_channel": 7,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 3.889461519792916,
+        "max_channel": 130,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026144391853750944,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 266240
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11588213916068014,
+          "zeroed": 2617,
+          "clipped": 269,
+          "zero_scale_blocks": 0,
+          "stored_bits": 139264
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09541122045370065,
+          "zeroed": 2260,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 147488
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 17
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 17
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 30
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 52
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 108
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 227
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 410
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 814
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 1605
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 3166
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 6000
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 9932
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 8884
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 1506
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.attn.o.weight",
+      "dtype": "F32",
+      "shape": [256, 256],
+      "rows": 256,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.08399690245203076,
+      "max_magnitude": 0.3674981892108917,
+      "fourth_moment_ratio": 2.99929168502818,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.375139778764626,
+        "max_channel": 248,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.375139778764626,
+        "max_channel": 163,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026088929675997522,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 532480
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11456136890441297,
+          "zeroed": 5291,
+          "clipped": 387,
+          "zero_scale_blocks": 0,
+          "stored_bits": 278528
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.0949284863370371,
+          "zeroed": 4452,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 294944
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 25
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 34
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 54
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 109
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 201
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 395
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 830
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 1642
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 3335
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 6254
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 12065
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 19796
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 17864
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 2928
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 4
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.mlp.gate.weight",
+      "dtype": "F32",
+      "shape": [704, 256],
+      "rows": 704,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06862171196802896,
+      "max_magnitude": 0.32497021555900574,
+      "fourth_moment_ratio": 2.927072526359696,
+      "row_channels": {
+        "channels": 704,
+        "max_over_rms": 4.735676307673732,
+        "max_channel": 179,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.735676307673732,
+        "max_channel": 251,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.026103160629487823,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1464320
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11289846824667989,
+          "zeroed": 15487,
+          "clipped": 973,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09565515549502389,
+          "zeroed": 12095,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 72
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 77
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 160
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 318
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 542
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1073
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2221
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4472
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8999
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17622
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 32815
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54039
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 49816
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 7989
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 9
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.mlp.up.weight",
+      "dtype": "F32",
+      "shape": [704, 256],
+      "rows": 704,
+      "cols": 256,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.06847838726290217,
+      "max_magnitude": 0.3201560378074646,
+      "fourth_moment_ratio": 2.9315151985040258,
+      "row_channels": {
+        "channels": 704,
+        "max_over_rms": 4.675285890982242,
+        "max_channel": 535,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 256,
+        "max_over_rms": 4.675285890982242,
+        "max_channel": 86,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.02613480873096817,
+          "zeroed": 1,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1464320
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11288823937660417,
+          "zeroed": 15379,
+          "clipped": 973,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09539613302033038,
+          "zeroed": 12122,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 61
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 58
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 145
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 269
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 583
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1118
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2218
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4437
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8828
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17443
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 33302
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54206
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 49411
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 8140
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 5
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    },
+    {
+      "name": "layers.1.mlp.down.weight",
+      "dtype": "F32",
+      "shape": [256, 704],
+      "rows": 256,
+      "cols": 704,
+      "nonfinite": 0,
+      "zeros": 0,
+      "rms": 0.047359957708056497,
+      "max_magnitude": 0.2216988056898117,
+      "fourth_moment_ratio": 2.999746897746336,
+      "row_channels": {
+        "channels": 256,
+        "max_over_rms": 4.681144503051321,
+        "max_channel": 106,
+        "outlier_channels": 0
+      },
+      "col_channels": {
+        "channels": 704,
+        "max_over_rms": 4.681144503051321,
+        "max_channel": 281,
+        "outlier_channels": 0
+      },
+      "nvfp4_blocks_straddle_rows": false,
+      "storage": [
+        {
+          "storage": "fp8-e4m3",
+          "relative_rms_error": 0.02633567561968458,
+          "zeroed": 0,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 1449984
+        },
+        {
+          "storage": "mxfp4",
+          "relative_rms_error": 0.11726990675381843,
+          "zeroed": 14501,
+          "clipped": 1792,
+          "zero_scale_blocks": 0,
+          "stored_bits": 765952
+        },
+        {
+          "storage": "nvfp4",
+          "relative_rms_error": 0.09514973168243104,
+          "zeroed": 12278,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 811040
+        }
+      ],
+      "histogram": [
+        {
+          "floor_log2_of_magnitude_over_rms": -12,
+          "count": 69
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -11,
+          "count": 69
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -10,
+          "count": 156
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -9,
+          "count": 292
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -8,
+          "count": 518
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -7,
+          "count": 1164
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -6,
+          "count": 2232
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -5,
+          "count": 4492
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -4,
+          "count": 8809
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -3,
+          "count": 17556
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -2,
+          "count": 33495
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": -1,
+          "count": 54200
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 0,
+          "count": 48923
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 1,
+          "count": 8237
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 2,
+          "count": 12
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 3,
+          "count": 0
+        },
+        {
+          "floor_log2_of_magnitude_over_rms": 4,
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "name": "layers.0.attn_norm.weight",
+      "dtype": "F32",
+      "shape": [256],
+      "reason": "fewer than two dimensions"
+    },
+    {
+      "name": "layers.0.mlp_norm.weight",
+      "dtype": "F32",
+      "shape": [256],
+      "reason": "fewer than two dimensions"
+    },
+    {
+      "name": "layers.1.attn_norm.weight",
+      "dtype": "F32",
+      "shape": [256],
+      "reason": "fewer than two dimensions"
+    },
+    {
+      "name": "layers.1.mlp_norm.weight",
+      "dtype": "F32",
+      "shape": [256],
+      "reason": "fewer than two dimensions"
+    },
+    {
+      "name": "final_norm.weight",
+      "dtype": "F32",
+      "shape": [256],
+      "reason": "fewer than two dimensions"
+    }
+  ]
+}

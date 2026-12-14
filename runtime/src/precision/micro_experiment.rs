@@ -86,7 +86,7 @@ impl Tally {
         self.stored_bits as f64 / self.elements as f64
     }
 
-    fn add(&mut self, original: f32, stored: f32) {
+    pub(crate) fn add(&mut self, original: f32, stored: f32) {
         let (w, d) = (f64::from(original), f64::from(stored));
         self.elements += 1;
         self.sum_sq_error += (d - w) * (d - w);
@@ -95,7 +95,7 @@ impl Tally {
         self.zeroed += usize::from(w != 0.0 && d == 0.0);
     }
 
-    fn merge(&mut self, other: &Tally) {
+    pub(crate) fn merge(&mut self, other: &Tally) {
         self.elements += other.elements;
         self.sum_sq_error += other.sum_sq_error;
         self.sum_sq += other.sum_sq;
@@ -109,7 +109,7 @@ impl Tally {
 
 /// `|original| ≥ 7 · scale` for an element stored at `±6 · scale` (the
 /// products are exact in binary64).
-fn clipped(original: f32, pattern: u8, scale: f64) -> bool {
+pub(crate) fn clipped(original: f32, pattern: u8, scale: f64) -> bool {
     decode_e2m1(pattern).abs() == 6.0 && f64::from(original).abs() >= 7.0 * scale
 }
 
