@@ -546,6 +546,28 @@ One head at a time, contexts of at most 49 keys in the model part, and
 `exp` is the crate's deterministic function rounded once, not a correctly
 rounded one; see [`R10_PROGRESS.md`](R10_PROGRESS.md).
 
+### R11: from stored bits to tokens per second
+
+`throughput/` counts the stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4
+for R2's 8B-class model matrix by matrix and feeds them into R2's
+step-time model (equal to R2's own at BF16) and R5's roofline bound.
+Only memory traffic and capacity change with the format; the device's
+FLOP rate is not scaled. [results/r11-throughput.md](results/r11-throughput.md):
+
+- **Decode ceiling, batch 1:** 197 tokens/s in BF16, 695 in NVFP4, 735 in
+  MXFP4. The step is memory-bound and nearly all weights.
+- **At batch 256** FP8 and both 4-bit formats are compute-bound at the
+  same 25,680 tokens/s: fewer bits stop helping.
+- **Capacity:** 55 sequences of 8192 tokens on one 80 GB device in BF16,
+  235 in NVFP4, 251 in MXFP4.
+- **Speculative decoding** (acceptance rate is an input): up to 5.34× at
+  batch 1 in BF16; in NVFP4 at batch 64, where decoding is already
+  compute-bound, no cell of the grid beats ordinary decoding.
+
+Device constants are illustrative. The speculative study is a decode
+loop on R2's step-time model, not a policy inside R2's scheduler; see
+[`R11_PROGRESS.md`](R11_PROGRESS.md).
+
 #### R7e: in the app
 
 The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or

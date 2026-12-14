@@ -283,16 +283,25 @@ the KV cache stored in FP32, BF16, FP8 E4M3, MXFP4 and NVFP4, keys and
 values together and separately. Decisions and results are in
 [`R10_PROGRESS.md`](R10_PROGRESS.md).
 
+## R11 — Bits to tokens per second ✅ (speculative decoding outside R2's scheduler)
+
+The stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4 for R2's 8B-class
+model, counted matrix by matrix, fed into R2's step-time model (equal to
+R2's own at BF16) and R5's roofline bound: the decode ceiling and the
+sequence capacity per format, and speculative decoding's speedup against
+acceptance rate and draft length (`throughput/`,
+`results/r11-throughput.*`). The speculative study is a decode loop on
+R2's step-time model, **not** a policy inside R2's scheduler as the
+proposal said: that integration (admission, preemption, cache management
+of rejected tokens, the reference scheduler and golden traces) was not
+done. Decisions and results are in [`R11_PROGRESS.md`](R11_PROGRESS.md).
+
 ## Later milestones (proposed)
 
 The R8–R12 list was approved as a whole on 2026-12-13 ("work through every
 remaining milestone in PLAN.md order"); each milestone's own decisions are
 recorded in its progress file as made without approval.
 
-- **R11 — Bits to tokens per second.** Feed each format's stored bits into
-  R5's roofline and R2's step-time model: the decode ceiling per format,
-  and speculative decoding (acceptance rate against speedup) in the R2
-  scheduler.
 - **R12 — Hardware.** A block-scaled dot-product unit in SystemVerilog
   (FP4 products, shared-scale add, wide accumulator) verified against
   `precision/micro.rs` and synthesized beside FP Play's four baseline
