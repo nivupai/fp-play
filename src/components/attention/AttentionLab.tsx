@@ -93,7 +93,7 @@ export function AttentionLab() {
       aria-labelledby="attention-heading"
     >
       <header className="explorer-header mixed-header">
-        <p className="eyebrow">07 / ATTENTION PRECISION</p>
+        <p className="eyebrow">ATTENTION PRECISION</p>
         <h2 id="attention-heading">Attention Precision Lab</h2>
         <p className="muted">
           Follow softmax(QKᵀ / √d_k)V from input bits to output error. Small,
