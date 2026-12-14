@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — brutalist redesign of the web explorer
+
+- Restyled every page: near-black on off-white (pure black and white in the dark theme), one accent reserved for state, hard rules instead of cards, no rounded corners, shadows, transitions or decorative gradients, oversized uppercase grotesk headings, monospace for every number, boxed bit cells that invert instantly, and a CSS-generated archive index on every top-level entry. System fonts only.
+- The three bit fields are distinguished by rules and labels instead of hue. No feature, hash or control changed; all 577 tests pass unedited. Rules, before and after screenshots and verification are in `docs/REDESIGN.md`.
+
 ## Unreleased — runtime R12: an MXFP4 block dot-product unit in RTL
 
 - New `rtl/mxfp4/`: a combinational SystemVerilog unit computing the exact dot product of two blocks of 32 FP4 elements and one update of a 48-bit fixed-point accumulator, verified in Verilator against 20,997 vectors from the runtime's bit-exact reference (`runtime/src/precision/micro_hw.rs`), with a mutation check of five broken copies.

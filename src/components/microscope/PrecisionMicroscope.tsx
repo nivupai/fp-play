@@ -70,7 +70,7 @@ export function PrecisionMicroscope() {
     >
       <div className="explorer-header">
         <div>
-          <span className="eyebrow">Milestone 4 / Precision laboratory</span>
+          <span className="eyebrow">Precision laboratory</span>
           <h2 id="microscope-heading">Floating-Point Precision Microscope</h2>
         </div>
         <span className="encoding-badge">
