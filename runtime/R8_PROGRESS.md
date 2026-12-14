@@ -62,11 +62,11 @@ tensors index entirely, without holes or overlap.
 ## Checks
 
 - `tests/checkpoint.rs` against `scripts/gen_safetensors_vectors.py`
-  (Python `struct` and `json`, no shared code): 16 valid files with 32
+  (Python `struct` and `json`, no shared code): 16 valid files with 42
   float tensors compared value by value as binary32 patterns (F32, F16,
   BF16 and F64; signed zeros, subnormals, extremes, infinities and NaNs;
   a header in a different order from the data; an unpadded header; an
-  empty tensor; a scalar; escaped and non-ASCII metadata), 13 non-float
+  empty tensor; a scalar; escaped and non-ASCII metadata), 10 non-float
   tensors that must not be read, and 26 malformed files that must be
   rejected (truncated, oversized or non-JSON headers, duplicate names,
   unknown dtypes, sizes that do not match shapes, overflowing element
@@ -80,6 +80,18 @@ tensors index entirely, without holes or overlap.
   start of the file; BF16 decoded as FP16. Both are caught by the Python
   files.
 - Unit tests of the JSON parser: the grammar, and 18 texts JSON rejects.
+
+## A correction after the first push
+
+The first version of `gen_safetensors_vectors.py` drew values with
+`random.gauss`, which goes through the platform's math library. CI's
+Python therefore wrote different bytes from the committed fixture file and
+the comparison step failed (the Rust tests passed). The generator now uses
+sums of `random.random()` like the other vector scripts, and the fixtures
+were regenerated; the counts above are the regenerated file's. The fix
+commit was itself first pushed with the reader test's expected tensor
+count still at the old value, because my check command did not stop on the
+failing test; the next commit corrected the count.
 
 ## A local run on an open model (not committed, not checked by CI)
 
