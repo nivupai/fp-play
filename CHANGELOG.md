@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — runtime R12: an MXFP4 block dot-product unit in RTL
+
+- New `rtl/mxfp4/`: a combinational SystemVerilog unit computing the exact dot product of two blocks of 32 FP4 elements and one update of a 48-bit fixed-point accumulator, verified in Verilator against 20,997 vectors from the runtime's bit-exact reference (`runtime/src/precision/micro_hw.rs`), with a mutation check of five broken copies.
+- New record `rtl/vectors/mxfp4-analysis.json`: Nangate45 mapping and ideal-interconnect timing with the same pinned tools, settings and constraints as the FP16 units, whose numbers and artifact are unchanged. Cell area is not chip area or power; the delay is not a clock period.
+
 ## Unreleased — runtime R11: from stored bits to tokens per second
 
 - New `runtime/src/throughput/`: stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4 for the 8B-class serving model, R2's step-time model with those bits (equal to R2's own at BF16), R5's roofline bound per format, and a speculative-decoding simulation (acceptance rate against speedup). Speculative decoding is not integrated into R2's scheduler.

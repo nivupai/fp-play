@@ -146,3 +146,13 @@ The module is designed with synthesizable fixed-width constructs and passes stri
 ## Interactive recorded datapaths
 
 Milestone 13 adds a separate lazy `#datapath` workspace without changing these RTL sources or historical artifacts. See [Hardware Datapath Explorer](../docs/HARDWARE_DATAPATH.md) for genuine signal/GRS inspection, exact software comparison, source-linked synthesis, the optional recorded VCD viewer, reproduction commands and browser-verification limitations. `node rtl/scripts/export-datapath-waveforms.mjs` exports new curated/downloadable waveforms only after both full and directed verification flows succeed; it does not regenerate historical records.
+
+## MXFP4 block dot-product unit (runtime R12)
+
+A separate unit under `rtl/mxfp4/`, built with `make -C rtl -f mxfp4.mk`
+(`lint`, `test`, `mutants`, `synth`, and the manual `analysis`). It does
+not use or change `rtl/src/`, the FP16 corpora or their artifacts. Its
+expected values come from the Rust runtime
+(`runtime/src/precision/micro_hw.rs`), not from the TypeScript engine. See
+[`runtime/R12_PROGRESS.md`](../runtime/R12_PROGRESS.md) for its
+definition, verification and measured numbers.

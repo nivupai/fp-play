@@ -568,6 +568,27 @@ Device constants are illustrative. The speculative study is a decode
 loop on R2's step-time model, not a policy inside R2's scheduler; see
 [`R11_PROGRESS.md`](R11_PROGRESS.md).
 
+### R12: an MXFP4 block dot-product unit in RTL
+
+`rtl/mxfp4/` holds a combinational SystemVerilog unit: the exact dot
+product of two blocks of 32 FP4 elements (a signed integer in quarter
+units), the sum of the two scale exponents, and one update of a 48-bit
+fixed-point accumulator with overflow and inexact flags. Its expected
+values come from this crate (`precision/micro_hw.rs`, written out by
+`cargo run --release -- hw-vectors`).
+
+```
+make -C rtl -f mxfp4.mk test      # 20,997 vectors in Verilator
+make -C rtl -f mxfp4.mk mutants   # five broken copies must be rejected
+```
+
+Mapped to Nangate45 with the same pinned tools, settings and constraints
+as the FP16 units (`rtl/vectors/mxfp4-analysis.json`): 5,193 cells, cell
+area 5828.592, 7.513 ns input to output with ideal interconnect
+(the FP16 fused multiply–add: 3,221 cells, 3588.074, 4.179512 ns). Cell
+area is not chip area or power and the delay is not a clock period; see
+[`R12_PROGRESS.md`](R12_PROGRESS.md).
+
 #### R7e: in the app
 
 The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or

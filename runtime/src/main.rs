@@ -63,6 +63,11 @@ USAGE:
       also write checkpoint.json and checkpoint.md to DIR. The file and
       the report are yours; nothing is written to results/.
 
+  fp-play-runtime hw-vectors [--out FILE]
+      Write the test vectors of the MXFP4 block dot-product RTL unit (R12)
+      from the runtime's bit-exact reference to FILE (default:
+      ../rtl/mxfp4/vectors/mxfp4-dot.txt).
+
   fp-play-runtime traces [--out DIR]
       Write the golden serving step traces (JSON lines) that
       tests/serving_traces.rs pins, to DIR (default: tests/traces).
@@ -70,7 +75,10 @@ USAGE:
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let records = matches!(args.first().map(String::as_str), Some("experiment" | "traces"));
+    let records = matches!(
+        args.first().map(String::as_str),
+        Some("experiment" | "traces" | "hw-vectors")
+    );
     if records && fp_play_runtime::PLANTED_BUGS {
         eprintln!(
             "error: this binary was built with the `planted-bugs` feature; it will not write recorded results or traces"
@@ -82,6 +90,7 @@ fn main() -> ExitCode {
         Some("schedule") => schedule(&args[1..]),
         Some("traces") => traces(&args[1..]),
         Some("checkpoint") => checkpoint(&args[1..]),
+        Some("hw-vectors") => hw_vectors(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("-h" | "--help") | None => {
             print!("{USAGE}");
@@ -415,6 +424,24 @@ fn checkpoint(args: &[String]) -> Result<(), String> {
         fs::write(out.join("checkpoint.md"), &markdown).map_err(|e| e.to_string())?;
         eprintln!("wrote checkpoint.json and checkpoint.md to {}", out.display());
     }
+    Ok(())
+}
+
+fn hw_vectors(args: &[String]) -> Result<(), String> {
+    let flags = Flags(args);
+    flags.check_known(&["--out"])?;
+    let out = PathBuf::from(flags.get("--out")?.unwrap_or("../rtl/mxfp4/vectors/mxfp4-dot.txt"));
+    if let Some(dir) = out.parent() {
+        fs::create_dir_all(dir).map_err(|e| format!("cannot create {}: {e}", dir.display()))?;
+    }
+    let text = fp_play_runtime::precision::micro_hw::vectors();
+    fs::write(&out, &text).map_err(|e| e.to_string())?;
+    eprintln!(
+        "wrote {} ({} vectors, SHA-256 {})",
+        out.display(),
+        text.lines().count(),
+        fp_play_runtime::sha256::hex(text.as_bytes())
+    );
     Ok(())
 }
 
