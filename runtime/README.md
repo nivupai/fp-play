@@ -443,7 +443,27 @@ Nothing is calibrated or retrained, and the trained model solves a
 synthetic copy task: these are uncorrected round-to-nearest baselines, not
 the 4-bit sensitivity of a language model.
 
-Not done yet: other rounding modes and an app view. See `PLAN.md`.
+#### R7d: rounding modes
+
+The element conversion also runs toward zero and with seeded stochastic
+rounding (`Rounding` in `precision/micro.rs`): between its two neighbours
+a quotient goes up with probability exactly (q − lo) ÷ (hi − lo). Scales
+are unchanged. Checked against independent Python vectors (truncation and
+the exact probabilities) and a 1.6-million-draw frequency test.
+[results/r7-rounding.md](results/r7-rounding.md) measures the bias on
+every weight matrix:
+
+- **Toward zero** shrinks the trained weights by 18.75% (MXFP4) and 18.39%
+  (NVFP4) of their total magnitude; nearest even by 1.54% and 0.73%.
+- **Stochastic** costs 1.38× and 1.44× nearest even's RMS error in one
+  conversion, but the mean of 16 draws has 4.00× less error over the
+  unsaturated weights, as an unbiased rounding should. Saturated weights
+  do not average away: over all weights the gain is 2.87× for MXFP4.
+
+Stored weights only: no model is run and nothing is trained with these
+modes.
+
+Not done yet: an app view. See `PLAN.md`.
 
 ### A model trained deterministically in the repo
 

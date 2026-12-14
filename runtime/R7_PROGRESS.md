@@ -17,7 +17,10 @@ and every planted bug is caught by a named check.
   `scripts/gen_micro_dot_vectors.py`, `train/levels_report.rs`,
   `results/r7-levels.*`): done, on branch `runtime-r7c-levels` stacked on
   R7a/R7b.
-- R7d (rounding modes), R7e (app): see the sections below as they land.
+- R7d, rounding modes (`Rounding` in `precision/micro.rs`,
+  `precision/micro_rounding.rs`, `scripts/gen_micro_round_vectors.py`,
+  `results/r7-rounding.*`): done, on branch `runtime-r7d-rounding`.
+- R7e (app): see the section below when it lands.
 
 ## Sources
 
@@ -131,6 +134,65 @@ and every planted bug is caught by a named check.
   `planted-bugs`; `cargo test --release`; the planted-bug test list; all
   seven Python vector comparisons; `npm run check`. Results are in the
   pull request.
+
+## R7d decisions (made without approval)
+
+- **D14 Only elements have modes.** Block and tensor scales are computed
+  as in R7a under every mode. `Rounding::NearestEven` is the default and
+  runs the original code path.
+- **D15 Toward zero.** The magnitude of the exact quotient is truncated,
+  so it is symmetric in sign.
+- **D16 Stochastic.** Between the neighbouring values lo ≤ q ≤ hi the
+  result is hi with probability exactly (q − lo) ÷ (hi − lo): a uniform
+  integer below the denominator is drawn from `SplitMix64` by rejection
+  and compared with the remainder. No draw is taken for a value of the
+  format or for a quotient at or above 6, which saturates. Draws are
+  taken element by element in storage order, so a seed fixes the result.
+- **D17 Tiny quotients.** A quotient below 2⁻⁷⁸ of the smallest quantum
+  is stored as zero without a draw (its probability of rounding up is
+  below 2⁻⁷⁸; the exact comparison would need more than 128 bits). This
+  is the one place the stochastic mode is not exact and it is stated in
+  the report.
+- **D18 What "bias" means here.** Signed bias Σ (d − w) ÷ Σ |w|, magnitude
+  bias Σ (|d| − |w|) ÷ Σ |w|, and the error of the mean of 1, 4 and 16
+  stochastic draws, over all weights and over the unsaturated ones. The
+  model is not run; the effect of a mode on logits is not measured.
+
+## R7d results (from `results/r7-rounding.md`, trained weights)
+
+- Toward zero shrinks the weights by 18.75% (MXFP4) and 18.39% (NVFP4) of
+  their total magnitude, against 1.54% and 0.73% for nearest even and
+  0.52% and 0.17% for stochastic. Its relative RMS error is 1.71× and
+  2.17× nearest even's.
+- One stochastic conversion has 1.38× (MXFP4) and 1.44× (NVFP4) nearest
+  even's relative RMS error.
+- The mean of 16 stochastic draws: over the unsaturated weights its error
+  falls by 4.00×, as 1 ÷ sqrt(16) predicts for an unbiased rounding. Over
+  all weights it falls by 2.87× for MXFP4 and 3.85× for NVFP4, because
+  saturated weights are stored as 6 scales in every draw.
+- Saturated weights: 39,004 (MXFP4) and 69,095 (NVFP4) of 1,998,848.
+  NVFP4's count is higher but each is a small excess: its block scale is
+  the block maximum ÷ 6 rounded to E4M3, and when that rounds down the
+  block's largest element sits just above 6 scales.
+
+## R7d checks
+
+- `tests/micro_rounding.rs`: 4,312 toward-zero element quotients, 401
+  MXFP4 blocks and 402 NVFP4 tensors, and 4,312 stochastic neighbour
+  pairs with their exact probability (compared by cross-multiplication),
+  against `scripts/gen_micro_round_vectors.py`. CI regenerates and
+  compares the file.
+- Frequency check: 8 quotients × 200,000 seeded draws each, every result
+  one of the two neighbours and the share of "up" within five standard
+  deviations of the exact probability.
+- Nearest-even mode equals the original conversion and takes no draw;
+  every mode keeps a value of the format; stochastic storage is
+  reproducible from its seed.
+- The recorded files against a fresh run, and the signs and ratios the
+  report's sentences state.
+- Planted bugs (`tests/micro_rounding_planted.rs`): toward zero that
+  floors (caught by the element and block vectors); a fair coin instead of
+  the remainder (caught by the frequency check).
 
 ## Checks
 

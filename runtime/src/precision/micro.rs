@@ -59,6 +59,7 @@
 //! (`scripts/gen_micro_vectors.py`).
 
 use super::narrow::{self, parts, pow2, Narrow};
+use crate::rng::SplitMix64;
 
 /// A 4-bit block-scaled format.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -158,44 +159,208 @@ struct Rule {
     truncate: bool,
 }
 
+/// How an element quotient is rounded onto the E2M1 grid (R7d). Scales are
+/// always converted as the module documentation says; only the element
+/// conversion has modes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Rounding {
+    /// To nearest, ties to even (the formats' rule).
+    #[default]
+    NearestEven,
+    /// Toward zero: the magnitude is truncated.
+    TowardZero,
+    /// Stochastic: between the two neighbouring values `lo ≤ q ≤ hi` the
+    /// result is `hi` with probability exactly `(q − lo) ÷ (hi − lo)`,
+    /// drawn from a seeded [`SplitMix64`]. A value of the format is kept.
+    /// A magnitude above 6 scales still saturates to 6.
+    Stochastic,
+}
+
+impl Rounding {
+    pub const ALL: [Rounding; 3] = [Rounding::NearestEven, Rounding::TowardZero, Rounding::Stochastic];
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Rounding::NearestEven => "nearest-even",
+            Rounding::TowardZero => "toward-zero",
+            Rounding::Stochastic => "stochastic",
+        }
+    }
+}
+
 /// Conversion options (planted bugs flip these in `planted-bugs` builds).
 #[derive(Clone, Copy, Default)]
 struct Options {
     element: Rule,
     nv_scale: Rule,
     mx_ceil_exponent: bool,
+    mode: Rounding,
+    /// Planted: toward-zero rounds negative elements away from zero (floor).
+    rz_floors: bool,
+    /// Planted: stochastic rounding goes up with probability ½ whatever the remainder.
+    sr_coin_flip: bool,
 }
 
-/// `(num ÷ den) · 2^exp` rounded once onto `grid` and clamped to its largest
-/// magnitude. `num` is positive and below 2²⁴, `den` positive and below 2⁴⁸
-/// (the shifts below then stay far inside 128 bits).
-fn round_ratio(num: u128, den: u128, exp: i32, grid: Grid, rule: Rule) -> f64 {
+/// A quotient placed on a grid: `(n + r ÷ den) · 2^lsb` with `0 ≤ r < den`.
+enum Scaled {
+    /// Below half of the smallest quantum (or, with `keep_tiny`, below
+    /// 2⁻⁷⁸ of it).
+    Zero,
+    /// At or above 2²¹: far beyond the grid's largest magnitude.
+    Max,
+    At {
+        n: u128,
+        r: u128,
+        den: u128,
+        lsb: i32,
+    },
+}
+
+/// Place `(num ÷ den) · 2^exp` on `grid`. `num` is positive and below 2²⁴,
+/// `den` positive and below 2⁴⁸ (the shifts then stay inside 128 bits).
+/// With `keep_tiny`, values below half a quantum are placed too (the
+/// stochastic mode needs their remainder) unless the shift would exceed
+/// 78 bits, where the quotient is below 2⁻⁷⁸ quanta and `Zero` is returned.
+fn scale_ratio(num: u128, den: u128, exp: i32, grid: Grid, keep_tiny: bool) -> Scaled {
     assert!(num > 0 && den > 0 && num < 1 << 24 && den < 1 << 48);
-    let (m, emin, max) = grid.shape();
+    let (m, emin, _) = grid.shape();
     let bits = |v: u128| 127 - v.leading_zeros() as i32;
     let k = bits(num) - bits(den);
     let below = if k >= 0 { num < den << k } else { num << -k < den };
     // e = floor(log2 of the value).
     let e = k - i32::from(below) + exp;
     if e > 20 {
-        return max;
+        return Scaled::Max;
     }
     let lsb = e.max(emin) - m;
     // Below half of the smallest quantum (strictly: the value is < 2^(e + 1)).
-    if e < lsb - 1 {
-        return 0.0;
+    if e < lsb - 1 && !keep_tiny {
+        return Scaled::Zero;
     }
     let sh = exp - lsb;
+    if sh < -78 {
+        return Scaled::Zero;
+    }
     let (num, den) = if sh >= 0 { (num << sh, den) } else { (num, den << -sh) };
-    let (mut n, r) = (num / den, num % den);
-    let up = match (2 * r).cmp(&den) {
-        _ if rule.truncate => false,
-        std::cmp::Ordering::Greater => true,
-        std::cmp::Ordering::Less => false,
-        std::cmp::Ordering::Equal => rule.ties_away || n % 2 == 1,
+    Scaled::At {
+        n: num / den,
+        r: num % den,
+        den,
+        lsb,
+    }
+}
+
+/// A uniform integer in `0 … den − 1` by rejection (exactly uniform).
+fn uniform_below(rng: &mut SplitMix64, den: u128) -> u128 {
+    let mask = if den <= 1 {
+        0
+    } else {
+        u128::MAX >> (den - 1).leading_zeros()
     };
-    n += u128::from(up);
-    (n as f64 * pow2(lsb)).min(max)
+    loop {
+        let v = ((u128::from(rng.next_u64()) << 64) | u128::from(rng.next_u64())) & mask;
+        if v < den {
+            return v;
+        }
+    }
+}
+
+/// One element magnitude under `o.mode`; `negative` is the element's sign
+/// (only the planted floor bug looks at it). A draw is taken from `rng`
+/// only in the stochastic mode and only when the quotient lies strictly
+/// between two values of the format.
+fn round_element(num: u128, den: u128, exp: i32, negative: bool, o: Options, rng: &mut SplitMix64) -> f64 {
+    let max = Grid::E2M1.shape().2;
+    match o.mode {
+        Rounding::NearestEven => round_ratio(num, den, exp, Grid::E2M1, o.element),
+        Rounding::TowardZero | Rounding::Stochastic => {
+            let stochastic = o.mode == Rounding::Stochastic;
+            match scale_ratio(num, den, exp, Grid::E2M1, stochastic) {
+                Scaled::Zero => 0.0,
+                Scaled::Max => max,
+                Scaled::At { n, r, den, lsb } => {
+                    // At or above the largest magnitude both neighbours
+                    // saturate to it: no draw.
+                    let up = if r == 0 || n as f64 * pow2(lsb) >= max {
+                        false
+                    } else if !stochastic {
+                        o.rz_floors && negative
+                    } else if o.sr_coin_flip {
+                        rng.next_u64() & 1 == 1
+                    } else {
+                        uniform_below(rng, den) < r
+                    };
+                    ((n + u128::from(up)) as f64 * pow2(lsb)).min(max)
+                }
+            }
+        }
+    }
+}
+
+/// Where a quotient lies between its E2M1 neighbours (magnitudes): the
+/// stochastic mode returns `hi` with probability `up_num ÷ up_den`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Split {
+    pub lo: f64,
+    pub hi: f64,
+    pub up_num: u128,
+    pub up_den: u128,
+}
+
+/// The neighbours of `|w ÷ s|` on the E2M1 grid and the exact probability
+/// of rounding up in the stochastic mode. At or above 6, and for a value
+/// of the format, `lo = hi` and the probability is 0.
+pub fn split_e2m1(w: f32, s: f32) -> Split {
+    assert!(s.is_finite() && s > 0.0 && w.is_finite());
+    let max = Grid::E2M1.shape().2;
+    let fixed = |v: f64| Split {
+        lo: v,
+        hi: v,
+        up_num: 0,
+        up_den: 1,
+    };
+    let (mw, ew) = parts(w);
+    let (ms, es) = parts(s);
+    if mw == 0 {
+        return fixed(0.0);
+    }
+    match scale_ratio(mw, ms, ew - es, Grid::E2M1, true) {
+        Scaled::Zero => fixed(0.0),
+        Scaled::Max => fixed(max),
+        Scaled::At { n, r, den, lsb } => {
+            let lo = (n as f64 * pow2(lsb)).min(max);
+            let hi = ((n + 1) as f64 * pow2(lsb)).min(max);
+            if r == 0 || lo == hi {
+                fixed(lo)
+            } else {
+                Split {
+                    lo,
+                    hi,
+                    up_num: r,
+                    up_den: den,
+                }
+            }
+        }
+    }
+}
+
+/// `(num ÷ den) · 2^exp` rounded once onto `grid` and clamped to its largest
+/// magnitude. `num` is positive and below 2²⁴, `den` positive and below 2⁴⁸.
+fn round_ratio(num: u128, den: u128, exp: i32, grid: Grid, rule: Rule) -> f64 {
+    let max = grid.shape().2;
+    match scale_ratio(num, den, exp, grid, false) {
+        Scaled::Zero => 0.0,
+        Scaled::Max => max,
+        Scaled::At { n, r, den, lsb } => {
+            let up = match (2 * r).cmp(&den) {
+                _ if rule.truncate => false,
+                std::cmp::Ordering::Greater => true,
+                std::cmp::Ordering::Less => false,
+                std::cmp::Ordering::Equal => rule.ties_away || n % 2 == 1,
+            };
+            ((n + u128::from(up)) as f64 * pow2(lsb)).min(max)
+        }
+    }
 }
 
 /// `Q(w ÷ s)` on the E2M1 grid: the exact quotient of two binary32 values
@@ -203,6 +368,35 @@ fn round_ratio(num: u128, den: u128, exp: i32, grid: Grid, rule: Rule) -> f64 {
 /// positive; `w` must be finite.
 pub fn quantize_e2m1(w: f32, s: f32) -> f64 {
     element(w, s, Rule::default())
+}
+
+/// `w ÷ s` on the E2M1 grid under `mode` (see [`Rounding`]); `rng` is used
+/// only by the stochastic mode.
+pub fn quantize_e2m1_mode(w: f32, s: f32, mode: Rounding, rng: &mut SplitMix64) -> f64 {
+    element_mode(
+        w,
+        s,
+        Options {
+            mode,
+            ..Options::default()
+        },
+        rng,
+    )
+}
+
+fn element_mode(w: f32, s: f32, o: Options, rng: &mut SplitMix64) -> f64 {
+    assert!(s.is_finite() && s > 0.0, "scale must be finite and positive");
+    assert!(w.is_finite(), "element must be finite");
+    let (mw, ew) = parts(w);
+    let (ms, es) = parts(s);
+    signed(
+        w,
+        if mw == 0 {
+            0.0
+        } else {
+            round_element(mw, ms, ew - es, w.is_sign_negative(), o, rng)
+        },
+    )
 }
 
 fn element(w: f32, s: f32, rule: Rule) -> f64 {
@@ -250,7 +444,19 @@ pub struct MxBlock {
 impl MxBlock {
     /// Convert up to 32 binary32 values (see the module documentation).
     pub fn new(x: &[f32]) -> MxBlock {
-        mx_block(x, Options::default())
+        mx_block(x, Options::default(), &mut SplitMix64::new(0))
+    }
+
+    /// Convert with the elements rounded under `mode`; the scale is unchanged.
+    pub fn with_rounding(x: &[f32], mode: Rounding, rng: &mut SplitMix64) -> MxBlock {
+        mx_block(
+            x,
+            Options {
+                mode,
+                ..Options::default()
+            },
+            rng,
+        )
     }
 
     /// The exact value of every element (NaN if the scale is NaN).
@@ -260,7 +466,7 @@ impl MxBlock {
     }
 }
 
-fn mx_block(x: &[f32], o: Options) -> MxBlock {
+fn mx_block(x: &[f32], o: Options, rng: &mut SplitMix64) -> MxBlock {
     assert!(!x.is_empty() && x.len() <= Micro::Mxfp4.block());
     let Some(a) = absmax(x) else {
         return MxBlock {
@@ -288,7 +494,7 @@ fn mx_block(x: &[f32], o: Options) -> MxBlock {
             let mag = if mv == 0 {
                 0.0
             } else {
-                round_ratio(mv, 1, ev - exponent, Grid::E2M1, o.element)
+                round_element(mv, 1, ev - exponent, v.is_sign_negative(), o, rng)
             };
             encode_e2m1(signed(v, mag))
         })
@@ -321,7 +527,19 @@ pub struct NvTensor {
 impl NvTensor {
     /// Convert a slice in blocks of 16 (the last block may be short).
     pub fn new(x: &[f32]) -> NvTensor {
-        nvfp4(x, Options::default())
+        nvfp4(x, Options::default(), &mut SplitMix64::new(0))
+    }
+
+    /// Convert with the elements rounded under `mode`; both scales are unchanged.
+    pub fn with_rounding(x: &[f32], mode: Rounding, rng: &mut SplitMix64) -> NvTensor {
+        nvfp4(
+            x,
+            Options {
+                mode,
+                ..Options::default()
+            },
+            rng,
+        )
     }
 
     /// Every element decoded to binary32: `fl32(q · b · g)`.
@@ -344,7 +562,7 @@ impl NvTensor {
     }
 }
 
-fn nvfp4(x: &[f32], o: Options) -> NvTensor {
+fn nvfp4(x: &[f32], o: Options, rng: &mut SplitMix64) -> NvTensor {
     let size = Micro::Nvfp4.block();
     let Some(a) = absmax(x) else {
         return NvTensor {
@@ -389,7 +607,7 @@ fn nvfp4(x: &[f32], o: Options) -> NvTensor {
                     let mag = if mv == 0 || nb == 0 {
                         0.0
                     } else {
-                        round_ratio(mv, nb * mg, ev - eg + 9, Grid::E2M1, o.element)
+                        round_element(mv, nb * mg, ev - eg + 9, v.is_sign_negative(), o, rng)
                     };
                     encode_e2m1(signed(v, mag))
                 })
@@ -415,6 +633,25 @@ pub fn store(f: Micro, x: &[f32]) -> Vec<f32> {
     }
 }
 
+/// A slice stored in `f` with the elements rounded under `mode`, decoded
+/// back to binary32. Blocks are converted in order, elements in order, and
+/// the stochastic mode takes its draws from `rng` in that order.
+pub fn store_mode(f: Micro, x: &[f32], mode: Rounding, rng: &mut SplitMix64) -> Vec<f32> {
+    match f {
+        Micro::Mxfp4 => x
+            .chunks(f.block())
+            .flat_map(|c| {
+                MxBlock::with_rounding(c, mode, rng)
+                    .values()
+                    .into_iter()
+                    .map(|v| v as f32)
+                    .collect::<Vec<_>>()
+            })
+            .collect(),
+        Micro::Nvfp4 => NvTensor::with_rounding(x, mode, rng).values(),
+    }
+}
+
 /// Deliberate bugs for the planted-bug tests (`planted-bugs` builds only).
 #[cfg(feature = "planted-bugs")]
 #[doc(hidden)]
@@ -426,6 +663,10 @@ pub enum MicroMutation {
     MxCeilExponent,
     /// The NVFP4 block scale is truncated instead of rounded to nearest.
     NvScaleTruncates,
+    /// Toward-zero rounding floors: negative elements move away from zero.
+    TowardZeroFloors,
+    /// Stochastic rounding goes up with probability ½ whatever the remainder.
+    StochasticCoinFlip,
 }
 
 #[cfg(feature = "planted-bugs")]
@@ -440,6 +681,9 @@ fn planted(m: MicroMutation) -> Options {
             truncate: m == MicroMutation::NvScaleTruncates,
         },
         mx_ceil_exponent: m == MicroMutation::MxCeilExponent,
+        mode: Rounding::NearestEven,
+        rz_floors: m == MicroMutation::TowardZeroFloors,
+        sr_coin_flip: m == MicroMutation::StochasticCoinFlip,
     }
 }
 
@@ -452,13 +696,25 @@ pub fn quantize_e2m1_planted(w: f32, s: f32, m: MicroMutation) -> f64 {
 #[cfg(feature = "planted-bugs")]
 #[doc(hidden)]
 pub fn mx_block_planted(x: &[f32], m: MicroMutation) -> MxBlock {
-    mx_block(x, planted(m))
+    mx_block(x, planted(m), &mut SplitMix64::new(0))
+}
+
+#[cfg(feature = "planted-bugs")]
+#[doc(hidden)]
+pub fn quantize_e2m1_mode_planted(w: f32, s: f32, mode: Rounding, rng: &mut SplitMix64, m: MicroMutation) -> f64 {
+    element_mode(w, s, Options { mode, ..planted(m) }, rng)
+}
+
+#[cfg(feature = "planted-bugs")]
+#[doc(hidden)]
+pub fn mx_block_mode_planted(x: &[f32], mode: Rounding, rng: &mut SplitMix64, m: MicroMutation) -> MxBlock {
+    mx_block(x, Options { mode, ..planted(m) }, rng)
 }
 
 #[cfg(feature = "planted-bugs")]
 #[doc(hidden)]
 pub fn nvfp4_planted(x: &[f32], m: MicroMutation) -> NvTensor {
-    nvfp4(x, planted(m))
+    nvfp4(x, planted(m), &mut SplitMix64::new(0))
 }
 
 /// The eight non-negative E2M1 values in increasing order.
