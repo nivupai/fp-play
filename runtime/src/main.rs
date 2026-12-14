@@ -35,7 +35,9 @@ USAGE:
       on the trained model beside the random-weight model) and
       r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4),
       r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models)
-      and r7-rounding (R7d: element rounding modes and their bias),
+      and r7-rounding (R7d: element rounding modes and their bias) and
+      r8-checkpoint (R8: the trained model through the .safetensors
+      reader, with per-tensor statistics),
       each with its own fixed configuration; the flags above do not apply
       to them.
 
@@ -49,6 +51,13 @@ USAGE:
       Train the copy-task model (R4 completion) and print its loss curve,
       held-out accuracy and the weights' SHA-256. Writes nothing; the
       recorded run (default settings) is part of `experiment`.
+
+  fp-play-runtime checkpoint --file PATH [--out DIR]
+      Read a local .safetensors file with the crate's own reader and print
+      per-tensor statistics (tails, outlier channels) and the storage
+      error of every matrix in FP8 E4M3, MXFP4 and NVFP4 (R8). With --out,
+      also write checkpoint.json and checkpoint.md to DIR. The file and
+      the report are yours; nothing is written to results/.
 
   fp-play-runtime traces [--out DIR]
       Write the golden serving step traces (JSON lines) that
@@ -68,6 +77,7 @@ fn main() -> ExitCode {
         Some("experiment") => experiment(&args[1..]),
         Some("schedule") => schedule(&args[1..]),
         Some("traces") => traces(&args[1..]),
+        Some("checkpoint") => checkpoint(&args[1..]),
         Some("train") => train(&args[1..]),
         Some("-h" | "--help") | None => {
             print!("{USAGE}");
@@ -227,6 +237,10 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let trained = training.result.master();
     let r3_trained = fp_play_runtime::train::rerun::run_r3(&trained)?;
     let r4_trained = fp_play_runtime::train::rerun::run_r4(&trained)?;
+    let r8_bytes = fp_play_runtime::checkpoint::stats::export_master(&trained, R8_METADATA);
+    let r8 = fp_play_runtime::checkpoint::stats::analyze(
+        &fp_play_runtime::checkpoint::safetensors::SafeTensors::parse(&r8_bytes)?,
+    )?;
     let r7_rounding = fp_play_runtime::precision::micro_rounding::run(
         &Default::default(),
         &fp_play_runtime::precision::model::MasterWeights::generate(
@@ -319,6 +333,16 @@ fn experiment(args: &[String]) -> Result<(), String> {
             fp_play_runtime::precision::micro_rounding::to_json(&r7_rounding, &command).to_pretty(),
             fp_play_runtime::precision::micro_rounding::to_markdown(&r7_rounding, &command),
         ),
+        (
+            "r8-checkpoint",
+            fp_play_runtime::checkpoint::report::to_json(&r8, fp_play_runtime::checkpoint::TRAINED_SOURCE, &command)
+                .to_pretty(),
+            fp_play_runtime::checkpoint::report::to_markdown(
+                &r8,
+                fp_play_runtime::checkpoint::TRAINED_SOURCE,
+                &command,
+            ),
+        ),
     ];
     for (name, json, markdown) in artifacts {
         let json_path = out.join(format!("{name}.json"));
@@ -337,6 +361,37 @@ fn experiment(args: &[String]) -> Result<(), String> {
     eprintln!("wrote {} (SHA-256 {})", weights_path.display(), training.result.sha256);
     if training.result.sha256 != fp_play_runtime::train::TRAINED_WEIGHTS_SHA256 {
         eprintln!("note: the trained weights differ from the pinned TRAINED_WEIGHTS_SHA256; update it if the change is intended");
+    }
+    Ok(())
+}
+
+const R8_METADATA: &[(&str, &str)] = fp_play_runtime::checkpoint::TRAINED_METADATA;
+
+fn checkpoint(args: &[String]) -> Result<(), String> {
+    let flags = Flags(args);
+    flags.check_known(&["--file", "--out"])?;
+    let path = PathBuf::from(flags.get("--file")?.ok_or("--file is required")?);
+    let bytes = fs::read(&path).map_err(|e| format!("cannot read {}: {e}", path.display()))?;
+    let parsed = fp_play_runtime::checkpoint::safetensors::SafeTensors::parse(&bytes)?;
+    let stats = fp_play_runtime::checkpoint::stats::analyze(&parsed)?;
+    let name = path
+        .file_name()
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+    let source = format!(
+        "the local file `{name}` ({} bytes, SHA-256 {})",
+        bytes.len(),
+        fp_play_runtime::sha256::hex(&bytes)
+    );
+    let command = "fp-play-runtime checkpoint --file <local file>";
+    let markdown = fp_play_runtime::checkpoint::report::to_markdown(&stats, &source, command);
+    print!("{markdown}");
+    if let Some(out) = flags.get("--out")? {
+        let out = PathBuf::from(out);
+        fs::create_dir_all(&out).map_err(|e| format!("cannot create {}: {e}", out.display()))?;
+        let json = fp_play_runtime::checkpoint::report::to_json(&stats, &source, command).to_pretty();
+        fs::write(out.join("checkpoint.json"), json).map_err(|e| e.to_string())?;
+        fs::write(out.join("checkpoint.md"), &markdown).map_err(|e| e.to_string())?;
+        eprintln!("wrote checkpoint.json and checkpoint.md to {}", out.display());
     }
     Ok(())
 }

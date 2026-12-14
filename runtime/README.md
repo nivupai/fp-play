@@ -463,6 +463,32 @@ every weight matrix:
 Stored weights only: no model is run and nothing is trained with these
 modes.
 
+### R8: real checkpoints
+
+`checkpoint/` reads `.safetensors` files with no dependency: an 8-byte
+header length, a strict JSON header (parsed by a small parser written
+here) and raw little-endian tensors. It enforces the format's rules
+before touching a tensor (header size, unique names, known dtypes, sizes
+that match shapes, tensors that tile the data buffer exactly) and reads
+F32, F16, BF16 and F64 as binary32.
+
+```
+cargo run --release -- checkpoint --file /path/to/model.safetensors --out /tmp/report
+```
+
+prints, for every matrix, its RMS, tails (fourth-moment ratio), outlier
+rows and columns, and R7b's storage error in FP8 E4M3, MXFP4 and NVFP4.
+The file and the report stay local. The recorded artifact
+([results/r8-checkpoint.md](results/r8-checkpoint.md)) is the same
+analysis of this repository's trained model after a round trip through
+the container; its storage tallies equal R7b's bit for bit.
+
+Checked against 16 valid and 26 malformed files written independently by
+`scripts/gen_safetensors_vectors.py` (Python `struct` and `json`), with
+two planted reader bugs caught. A local run on an open 135M-parameter
+BF16 model is described in [`R8_PROGRESS.md`](R8_PROGRESS.md); no model is
+run and nothing is calibrated.
+
 #### R7e: in the app
 
 The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or

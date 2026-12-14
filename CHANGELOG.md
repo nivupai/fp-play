@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — runtime R8: real checkpoints
+
+- New `runtime/src/checkpoint/`: a dependency-free `.safetensors` reader with the format's validation rules, a strict JSON parser, a binary32 writer, and per-tensor statistics (tails, magnitude histogram, outlier channels) with R7b's storage study. New command `fp-play-runtime checkpoint --file PATH`; the checkpoint and its report stay local.
+- Checked against 16 valid and 26 malformed files written independently in Python (`runtime/scripts/gen_safetensors_vectors.py`, compared in CI); two planted reader bugs are caught. New recorded artifact `runtime/results/r8-checkpoint.{json,md}` analyzes the repository's own trained model through the container. Earlier recorded results are unchanged.
+
 ## Unreleased — runtime R7: 4-bit block-scaled formats (MXFP4, NVFP4)
 
 - New `runtime/src/precision/micro.rs`: FP4 E2M1, the UE8M0 scale, MXFP4 (OCP MX v1.1, blocks of 32 with a power-of-two scale) and NVFP4 (blocks of 16 with an FP8 E4M3 scale and a binary32 tensor scale); exact-quotient conversion with one round-to-nearest-even per stored quantity.
