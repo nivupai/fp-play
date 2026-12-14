@@ -51,7 +51,7 @@ export function PrecisionEntry() {
   return (
     <WorkspaceEntry
       id="precision"
-      summary="Precision workspace · per-layer FP32 / BF16 / FP16 / FP8 / INT8 policies and the trained model"
+      summary="Precision workspace · per-layer FP32 / BF16 / FP16 / FP8 / INT8 / FP4 policies and the trained model"
       loading="Loading recorded precision studies…"
     >
       <PrecisionWorkspace />
