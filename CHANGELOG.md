@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — runtime R7: 4-bit block-scaled formats (MXFP4, NVFP4)
+
+- New `runtime/src/precision/micro.rs`: FP4 E2M1, the UE8M0 scale, MXFP4 (OCP MX v1.1, blocks of 32 with a power-of-two scale) and NVFP4 (blocks of 16 with an FP8 E4M3 scale and a binary32 tensor scale); exact-quotient conversion with one round-to-nearest-even per stored quantity.
+- Exhaustive checks over all 16 and all 256 patterns and every midpoint; independent Python `Fraction` vectors for whole blocks and tensors (`runtime/scripts/gen_micro_vectors.py`, compared in CI). Three planted bugs, each caught.
+- New recorded artifact `runtime/results/r7-microscaling.{json,md}`: the error of every weight matrix (random and trained) stored in FP8 E4M3, MXFP4 and NVFP4, and how far one outlier reaches inside a block. Earlier recorded results are unchanged.
+- `runtime/PLAN.md` lists the proposed inference milestones R8–R12.
+
 ## Unreleased — cleanup
 
 - CI: the slow trained-model stale tests moved to `.github/workflows/runtime-trained.yml` (path-filtered, and on demand); the normal runtime job is back to a 15-minute limit and still checks the weights' SHA-256.

@@ -32,9 +32,10 @@ USAGE:
       r6-collectives (R6: data for the app's #collectives workspace) and
       r4-training (the copy-task model's training run, plus its weights
       r4-trained-weights.bin), r3-trained and r4-trained (R3 and R4 rerun
-      on the trained model beside the random-weight model), each with its
-      own fixed configuration; the
-      flags above do not apply to them.
+      on the trained model beside the random-weight model) and
+      r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4), each
+      with its own fixed configuration; the flags above do not apply to
+      them.
 
   fp-play-runtime schedule --algorithm NAME --world N [--format bf16 | --policy NAME]
                            [--len N] [--seed N]
@@ -224,6 +225,13 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let trained = training.result.master();
     let r3_trained = fp_play_runtime::train::rerun::run_r3(&trained)?;
     let r4_trained = fp_play_runtime::train::rerun::run_r4(&trained)?;
+    let microscaling = fp_play_runtime::precision::micro_experiment::run(
+        &Default::default(),
+        &fp_play_runtime::precision::model::MasterWeights::generate(
+            &fp_play_runtime::decoder::config::DecoderConfig::TINY,
+        ),
+        &trained,
+    );
     fs::create_dir_all(&out).map_err(|e| format!("cannot create {}: {e}", out.display()))?;
     let artifacts = [
         (
@@ -285,6 +293,11 @@ fn experiment(args: &[String]) -> Result<(), String> {
             "r4-trained",
             fp_play_runtime::train::rerun_report::r4_to_json(&r4_trained, &command).to_pretty(),
             fp_play_runtime::train::rerun_report::r4_to_markdown(&r4_trained, &command),
+        ),
+        (
+            "r7-microscaling",
+            fp_play_runtime::precision::micro_report::to_json(&microscaling, &command).to_pretty(),
+            fp_play_runtime::precision::micro_report::to_markdown(&microscaling, &command),
         ),
     ];
     for (name, json, markdown) in artifacts {

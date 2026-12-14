@@ -3,6 +3,9 @@
 //! * [`mac`] — a fast fused multiply–accumulate in FP32, BF16 or FP16,
 //!   bit-identical to the exact fused chain
 //! * [`narrow`] — FP8 (E4M3, E5M2) and INT8 with explicit scales
+//! * [`micro`] — R7: FP4 (E2M1) with block scales, MXFP4 and NVFP4
+//! * [`micro_experiment`] / [`micro_report`] — R7's recorded storage-error
+//!   experiment (results/r7-microscaling.*)
 //! * [`policy`] — precision levels (storage and accumulator) per site
 //! * [`model`] — FP32 master weights and the decoder under a policy
 //! * [`metrics`] — logit drift, KL divergence, top-1 agreement, perplexity
@@ -11,6 +14,9 @@
 pub mod experiment;
 pub mod mac;
 pub mod metrics;
+pub mod micro;
+pub mod micro_experiment;
+pub mod micro_report;
 pub mod model;
 pub mod narrow;
 pub mod policy;

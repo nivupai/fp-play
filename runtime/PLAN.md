@@ -210,6 +210,58 @@ error-versus-P chart) from `results/r6-collectives.json`; decisions in
   simulator rather than a JavaScript copy (once a wasm toolchain is
   available).
 
+## R7 — 4-bit block-scaled formats (MXFP4, NVFP4)
+
+Inference hardware now stores weights, activations and KV caches in 4-bit
+floating point with a shared scale per small block. R7 adds those formats
+with the same standard as R4's FP8: exact conversion, one rounding per
+stored quantity, independent vectors.
+
+- ✅ **R7a, formats.** `precision/micro.rs`: FP4 E2M1, the UE8M0 scale,
+  MXFP4 (OCP MX v1.1: blocks of 32, power-of-two scale) and NVFP4 (blocks
+  of 16, FP8 E4M3 block scale, binary32 tensor scale). All 16 and all 256
+  patterns, every midpoint, and whole blocks and tensors against
+  independent Python `Fraction` vectors. Three planted bugs, each caught.
+- ✅ **R7b, stored weights.** `results/r7-microscaling.*`: the relative RMS
+  error of every weight matrix (random and trained) in FP8 E4M3, MXFP4 and
+  NVFP4, clipped and zeroed elements, bits per weight, and how far one
+  outlier reaches inside a block.
+- **R7c, levels.** `mxfp4` and `nvfp4` as R4 levels for every site
+  (weights, activations, KV cache), with the scaled dot product defined
+  per block pair, and R4's logit-drift study rerun on the trained model.
+- **R7d, rounding modes.** Round toward zero and seeded stochastic
+  rounding for the element conversion, with the bias of each measured.
+- **R7e, app.** A block explorer in the FP Play app (type 16 or 32 values,
+  see the scale, the patterns and what one outlier does) and the R7
+  results in the `#precision` workspace.
+
+Decisions and checks are in [`R7_PROGRESS.md`](R7_PROGRESS.md).
+
+## Later milestones (proposed, not started)
+
+Each needs its own plan and approval before work starts.
+
+- **R8 — Real checkpoints.** A dependency-free `.safetensors` reader
+  (JSON header and raw little-endian tensors) so R7b's storage study and
+  per-layer statistics (histograms, outlier channels) run on a small open
+  model. The checkpoint is supplied locally, never committed.
+- **R9 — Quantization methods.** On the same tensors, compare plain
+  round-to-nearest with scale migration between activations and weights
+  (SmoothQuant-style), per-channel scale search (AWQ-style), second-order
+  error compensation (GPTQ-style) and a Hadamard rotation before FP4.
+  Each method gets an independent reference and a stated boundary.
+- **R10 — Attention at low precision.** A 4-bit KV cache; online softmax
+  (running maximum and rescaling, as in tiled attention kernels) against
+  the two-pass form, with BF16 and FP32 accumulators.
+- **R11 — Bits to tokens per second.** Feed each format's stored bits into
+  R5's roofline and R2's step-time model: the decode ceiling per format,
+  and speculative decoding (acceptance rate against speedup) in the R2
+  scheduler.
+- **R12 — Hardware.** A block-scaled dot-product unit in SystemVerilog
+  (FP4 products, shared-scale add, wide accumulator) verified against
+  `precision/micro.rs` and synthesized beside FP Play's four baseline
+  units in the same Nangate45 flow.
+
 ## Housekeeping
 
 - ✅ CI job running `cargo fmt --check`, `cargo clippy -D warnings`,
