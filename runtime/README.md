@@ -521,6 +521,31 @@ These are simplified forms of the published methods on one small model
 and a synthetic task, weights only; see
 [`R9_PROGRESS.md`](R9_PROGRESS.md) for every boundary.
 
+### R10: attention at low precision
+
+`attn/kernel.rs` computes one attention head's softmax-weighted sum in an
+accumulator format (FP32 or BF16) in two forms: two-pass (maximum,
+exponentials, sum, quotients, weighted sum) and the online form of tiled
+kernels (a running maximum, with the partial sums rescaled when it
+grows). Both are checked against 306 runs of an exact Python `Fraction`
+reference. [results/r10-attention.md](results/r10-attention.md):
+
+- **FP32 kernels** stay within 3.84e-6 of a binary64 reference on every
+  synthetic input up to 4096 keys, including scores that force a rescale
+  at every tile.
+- **BF16 accumulation** cannot count past 256: with equal scores the
+  error is 2.79e-2 at 256 keys, 3.00 at 1024 and 13.8 at 4096, in both
+  forms.
+- **A low-precision KV cache** in the trained model (12,544 head
+  evaluations): output error 5.40e-3 for BF16, 4.80e-2 for FP8 E4M3,
+  1.82e-1 for NVFP4 and 3.10e-1 for MXFP4. Most of the 4-bit error comes
+  from the keys, which change the highest-scoring key in 362 (NVFP4) and
+  770 (MXFP4) evaluations.
+
+One head at a time, contexts of at most 49 keys in the model part, and
+`exp` is the crate's deterministic function rounded once, not a correctly
+rounded one; see [`R10_PROGRESS.md`](R10_PROGRESS.md).
+
 #### R7e: in the app
 
 The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or
