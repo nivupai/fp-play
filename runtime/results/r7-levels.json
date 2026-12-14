@@ -1,0 +1,1946 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "prompts": {
+    "task": "copy: BOS s1 … s24 SEP",
+    "count": 8,
+    "prompt_tokens": 26,
+    "continuation": 24
+  },
+  "levels": ["fp32", "fp8-e4m3", "mxfp4", "nvfp4"],
+  "models": [
+    {
+      "model": "random",
+      "reference_copy_tokens_correct": 0,
+      "reference_perplexity": 84.17439932861919,
+      "runs": [
+        {
+          "policy": "all fp32",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.0,
+          "mean_rms_logit_difference": 0.0,
+          "mean_kl": 0.0,
+          "top1_agreement": 192,
+          "perplexity": 84.17439932861919,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "all fp8-e4m3",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.7510409355163574,
+          "mean_rms_logit_difference": 0.14970531163294126,
+          "mean_kl": 0.011312063338439685,
+          "top1_agreement": 160,
+          "perplexity": 87.15145839236516,
+          "greedy_diverged": 7,
+          "greedy_first_divergence": [11, 5, 0, 0, 9, 11, null, 1]
+        },
+        {
+          "policy": "all mxfp4",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "mxfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 3.2890360355377197,
+          "mean_rms_logit_difference": 0.6215073331676434,
+          "mean_kl": 0.19605860607744566,
+          "top1_agreement": 66,
+          "perplexity": 152.28812339105974,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 0, 0, 0, 2, 0, 0, 1]
+        },
+        {
+          "policy": "all nvfp4",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "nvfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 2.871388792991638,
+          "mean_rms_logit_difference": 0.5374064513736053,
+          "mean_kl": 0.14688484142909283,
+          "top1_agreement": 74,
+          "perplexity": 136.17239236993774,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 0, 0, 0, 0, 0, 0, 2]
+        },
+        {
+          "policy": "layer 0 attention at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.5346839725971222,
+          "mean_rms_logit_difference": 0.10057782967214819,
+          "mean_kl": 0.005156689245025897,
+          "top1_agreement": 165,
+          "perplexity": 84.59240472723428,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 4, 13, 0, 5, 12, 0, 2]
+        },
+        {
+          "policy": "layer 0 attention at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 2.2126874327659607,
+          "mean_rms_logit_difference": 0.42368201428887725,
+          "mean_kl": 0.09282381629610092,
+          "top1_agreement": 98,
+          "perplexity": 113.59469897428907,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 4, 1, 0, 1, 1, 0, 1]
+        },
+        {
+          "policy": "layer 0 attention at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 2.111162021756172,
+          "mean_rms_logit_difference": 0.36120118158817144,
+          "mean_kl": 0.06670181649075585,
+          "top1_agreement": 102,
+          "perplexity": 108.16675077233648,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 0, 0, 0, 0, 1, 0, 2]
+        },
+        {
+          "policy": "layer 0 MLP at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.3790415171533823,
+          "mean_rms_logit_difference": 0.0647480476300593,
+          "mean_kl": 0.0021045708514833756,
+          "top1_agreement": 171,
+          "perplexity": 84.18381358435099,
+          "greedy_diverged": 6,
+          "greedy_first_divergence": [11, 3, 22, 0, 0, null, null, 8]
+        },
+        {
+          "policy": "layer 0 MLP at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.7165349423885345,
+          "mean_rms_logit_difference": 0.29730745309531376,
+          "mean_kl": 0.0446870619426119,
+          "top1_agreement": 125,
+          "perplexity": 90.98993648844514,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [11, 0, 1, 0, 5, 8, 13, 1]
+        },
+        {
+          "policy": "layer 0 MLP at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.2056107819080353,
+          "mean_rms_logit_difference": 0.23048404522667398,
+          "mean_kl": 0.02684603586523419,
+          "top1_agreement": 137,
+          "perplexity": 91.77566059473014,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 0, 0, 0, 4, 10, 7, 1]
+        },
+        {
+          "policy": "layer 1 attention at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.20315074920654297,
+          "mean_rms_logit_difference": 0.03471747156561616,
+          "mean_kl": 0.0006070939462975469,
+          "top1_agreement": 182,
+          "perplexity": 84.10104057404993,
+          "greedy_diverged": 4,
+          "greedy_first_divergence": [11, null, 13, 0, null, null, null, 18]
+        },
+        {
+          "policy": "layer 1 attention at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.7600629925727844,
+          "mean_rms_logit_difference": 0.1504738119698694,
+          "mean_kl": 0.011441930078934515,
+          "top1_agreement": 158,
+          "perplexity": 86.49197160241488,
+          "greedy_diverged": 7,
+          "greedy_first_divergence": [10, 0, 10, 0, 7, null, 0, 11]
+        },
+        {
+          "policy": "layer 1 attention at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.665419265627861,
+          "mean_rms_logit_difference": 0.1261770415832303,
+          "mean_kl": 0.008034567943719593,
+          "top1_agreement": 159,
+          "perplexity": 86.43958591703934,
+          "greedy_diverged": 7,
+          "greedy_first_divergence": [1, 0, 1, 0, null, 8, 0, 3]
+        },
+        {
+          "policy": "layer 1 MLP at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.18004903197288513,
+          "mean_rms_logit_difference": 0.035881898718047665,
+          "mean_kl": 0.0006478630026772904,
+          "top1_agreement": 183,
+          "perplexity": 84.7511753430936,
+          "greedy_diverged": 5,
+          "greedy_first_divergence": [11, 4, 16, 0, null, null, null, 18]
+        },
+        {
+          "policy": "layer 1 MLP at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.7960155010223389,
+          "mean_rms_logit_difference": 0.16330588660036435,
+          "mean_kl": 0.013416429645162388,
+          "top1_agreement": 151,
+          "perplexity": 87.2113375727557,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [11, 0, 0, 0, 5, 7, 0, 4]
+        },
+        {
+          "policy": "layer 1 MLP at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.6100918939337134,
+          "mean_rms_logit_difference": 0.12994023029792506,
+          "mean_kl": 0.008501864995728359,
+          "top1_agreement": 155,
+          "perplexity": 88.32024538182004,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 4, 0, 4, 7, 11, 0, 2]
+        },
+        {
+          "policy": "KV cache at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.30317312479019165,
+          "mean_rms_logit_difference": 0.045533233648025716,
+          "mean_kl": 0.00105619739839859,
+          "top1_agreement": 180,
+          "perplexity": 84.53313183722507,
+          "greedy_diverged": 6,
+          "greedy_first_divergence": [11, 4, 13, 0, 14, null, null, 7]
+        },
+        {
+          "policy": "KV cache at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.5524541139602661,
+          "mean_rms_logit_difference": 0.23356210703945623,
+          "mean_kl": 0.027996449097542186,
+          "top1_agreement": 134,
+          "perplexity": 93.03602914095129,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 0, 0, 0, 0, 12, 0, 7]
+        },
+        {
+          "policy": "KV cache at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.0989667773246765,
+          "mean_rms_logit_difference": 0.19249105354651727,
+          "mean_kl": 0.01922311026261651,
+          "top1_agreement": 141,
+          "perplexity": 90.54921449302762,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 0, 0, 2, 4, 8, 9, 5]
+        },
+        {
+          "policy": "embedding and head at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.3628982603549957,
+          "mean_rms_logit_difference": 0.0700491581647431,
+          "mean_kl": 0.0024878457304056633,
+          "top1_agreement": 167,
+          "perplexity": 85.27259839366086,
+          "greedy_diverged": 7,
+          "greedy_first_divergence": [12, 4, 0, 0, 7, 12, null, 2]
+        },
+        {
+          "policy": "embedding and head at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "mxfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.8054206371307373,
+          "mean_rms_logit_difference": 0.30163687525222915,
+          "mean_kl": 0.046325505205838106,
+          "top1_agreement": 131,
+          "perplexity": 99.23418012952916,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 6, 0, 0, 0, 0, 0, 5]
+        },
+        {
+          "policy": "embedding and head at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "nvfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.4312112927436829,
+          "mean_rms_logit_difference": 0.25920296012122446,
+          "mean_kl": 0.03405141612999249,
+          "top1_agreement": 139,
+          "perplexity": 93.29255353116343,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [1, 0, 0, 2, 5, 12, 0, 2]
+        },
+        {
+          "policy": "mxfp4 everywhere, embedding and head at fp8-e4m3",
+          "kind": "mixed",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 3.181421399116516,
+          "mean_rms_logit_difference": 0.5807350421884095,
+          "mean_kl": 0.17166179027334771,
+          "top1_agreement": 78,
+          "perplexity": 138.0734837468488,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 0, 0, 0, 5, 1, 0, 0]
+        },
+        {
+          "policy": "nvfp4 everywhere, embedding and head at fp8-e4m3",
+          "kind": "mixed",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 2.6265450716018677,
+          "mean_rms_logit_difference": 0.4950149972725195,
+          "mean_kl": 0.12485332435228481,
+          "top1_agreement": 84,
+          "perplexity": 124.17731522296359,
+          "greedy_diverged": 8,
+          "greedy_first_divergence": [0, 0, 0, 0, 0, 1, 0, 0]
+        }
+      ]
+    },
+    {
+      "model": "trained",
+      "reference_copy_tokens_correct": 192,
+      "reference_perplexity": 1.0014156996342494,
+      "runs": [
+        {
+          "policy": "all fp32",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.0,
+          "mean_rms_logit_difference": 0.0,
+          "mean_kl": 0.0,
+          "top1_agreement": 192,
+          "perplexity": 1.0014156996342494,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "all fp8-e4m3",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.6379632949829102,
+          "mean_rms_logit_difference": 0.13388566356553003,
+          "mean_kl": 2.039359549093671e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0014946992228286,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "all mxfp4",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "mxfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 7.570249557495117,
+          "mean_rms_logit_difference": 0.6952010820698625,
+          "mean_kl": 0.016956093967139794,
+          "top1_agreement": 192,
+          "perplexity": 1.0200942693913364,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "all nvfp4",
+          "kind": "uniform",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "nvfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 3.595452904701233,
+          "mean_rms_logit_difference": 0.4945341949966817,
+          "mean_kl": 0.0005996488517065059,
+          "top1_agreement": 192,
+          "perplexity": 1.0025072078244062,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 attention at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.3784937858581543,
+          "mean_rms_logit_difference": 0.07348622342569375,
+          "mean_kl": 5.065252250880832e-6,
+          "top1_agreement": 192,
+          "perplexity": 1.001428734958507,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 attention at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.8333768844604492,
+          "mean_rms_logit_difference": 0.32887411839314806,
+          "mean_kl": 0.00013175119899406476,
+          "top1_agreement": 192,
+          "perplexity": 1.0016911403114412,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 attention at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.4820138067007065,
+          "mean_rms_logit_difference": 0.2640711691351219,
+          "mean_kl": 7.635447302678435e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0016072923840162,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 MLP at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.14518845081329346,
+          "mean_rms_logit_difference": 0.021087148598221837,
+          "mean_kl": 4.1484514332232266e-7,
+          "top1_agreement": 192,
+          "perplexity": 1.001416554997559,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 MLP at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.9443302154541016,
+          "mean_rms_logit_difference": 0.10596993958395025,
+          "mean_kl": 1.138136496435809e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0014390214496798,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 0 MLP at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.6766244173049927,
+          "mean_rms_logit_difference": 0.07848840226520691,
+          "mean_kl": 5.808350680803249e-6,
+          "top1_agreement": 192,
+          "perplexity": 1.0014367473800545,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 attention at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.3256860375404358,
+          "mean_rms_logit_difference": 0.06802171942030706,
+          "mean_kl": 4.2927546052032085e-6,
+          "top1_agreement": 192,
+          "perplexity": 1.001439277716481,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 attention at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.5776158571243286,
+          "mean_rms_logit_difference": 0.31177705080541956,
+          "mean_kl": 0.0001294070169086652,
+          "top1_agreement": 192,
+          "perplexity": 1.001793003179399,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 attention at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.2968676090240479,
+          "mean_rms_logit_difference": 0.2528313349865193,
+          "mean_kl": 7.137000812886277e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0016157117314926,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 MLP at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.15183481574058533,
+          "mean_rms_logit_difference": 0.026702156842871246,
+          "mean_kl": 8.149781510881235e-7,
+          "top1_agreement": 192,
+          "perplexity": 1.001421652639586,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 MLP at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.7669781595468521,
+          "mean_rms_logit_difference": 0.13265364544779615,
+          "mean_kl": 2.964712823279338e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0015957163231413,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "layer 1 MLP at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.4825451672077179,
+          "mean_rms_logit_difference": 0.09580316649462887,
+          "mean_kl": 1.0297292933847347e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.001472410575149,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "KV cache at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp8-e4m3"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.3079482913017273,
+          "mean_rms_logit_difference": 0.050782756299982384,
+          "mean_kl": 2.3920308753507636e-6,
+          "top1_agreement": 192,
+          "perplexity": 1.0014210793849407,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "KV cache at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 6.227957189083099,
+          "mean_rms_logit_difference": 0.437295958926691,
+          "mean_kl": 0.0032186687780601207,
+          "top1_agreement": 192,
+          "perplexity": 1.0051990696852262,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "KV cache at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp32"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.6566720008850098,
+          "mean_rms_logit_difference": 0.2278695530092734,
+          "mean_kl": 6.498566287465771e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0016061890953587,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "embedding and head at fp8-e4m3",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 0.35174083709716797,
+          "mean_rms_logit_difference": 0.07007547610372965,
+          "mean_kl": 7.818339586955043e-6,
+          "top1_agreement": 192,
+          "perplexity": 1.0014478206518984,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "embedding and head at mxfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "mxfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.454580307006836,
+          "mean_rms_logit_difference": 0.3136881078592248,
+          "mean_kl": 0.0003108296526334034,
+          "top1_agreement": 192,
+          "perplexity": 1.002239265069789,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "embedding and head at nvfp4",
+          "kind": "one site",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "fp32"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "fp32"
+            },
+            {
+              "site": "KV cache",
+              "level": "fp32"
+            },
+            {
+              "site": "embedding and head",
+              "level": "nvfp4"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 1.131285309791565,
+          "mean_rms_logit_difference": 0.25114204931568646,
+          "mean_kl": 9.691903529274056e-5,
+          "top1_agreement": 192,
+          "perplexity": 1.0016452782134921,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "mxfp4 everywhere, embedding and head at fp8-e4m3",
+          "kind": "mixed",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "mxfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "mxfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "mxfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 6.295923709869385,
+          "mean_rms_logit_difference": 0.6147773956688702,
+          "mean_kl": 0.004395133516146663,
+          "top1_agreement": 192,
+          "perplexity": 1.0067643884780597,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        },
+        {
+          "policy": "nvfp4 everywhere, embedding and head at fp8-e4m3",
+          "kind": "mixed",
+          "levels": [
+            {
+              "site": "layer 0 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 0 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 attention",
+              "level": "nvfp4"
+            },
+            {
+              "site": "layer 1 MLP",
+              "level": "nvfp4"
+            },
+            {
+              "site": "KV cache",
+              "level": "nvfp4"
+            },
+            {
+              "site": "embedding and head",
+              "level": "fp8-e4m3"
+            }
+          ],
+          "tokens": 192,
+          "scored_tokens": 192,
+          "nonfinite_logits": 0,
+          "max_abs_logit_difference": 3.5656626224517822,
+          "mean_rms_logit_difference": 0.4358167207835912,
+          "mean_kl": 0.0004059800252985757,
+          "top1_agreement": 192,
+          "perplexity": 1.0022211122689015,
+          "greedy_diverged": 0,
+          "greedy_first_divergence": [null, null, null, null, null, null, null, null]
+        }
+      ]
+    }
+  ]
+}

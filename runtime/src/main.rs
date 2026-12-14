@@ -33,9 +33,10 @@ USAGE:
       r4-training (the copy-task model's training run, plus its weights
       r4-trained-weights.bin), r3-trained and r4-trained (R3 and R4 rerun
       on the trained model beside the random-weight model) and
-      r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4), each
-      with its own fixed configuration; the flags above do not apply to
-      them.
+      r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4) and
+      r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models),
+      each with its own fixed configuration; the flags above do not apply
+      to them.
 
   fp-play-runtime schedule --algorithm NAME --world N [--format bf16 | --policy NAME]
                            [--len N] [--seed N]
@@ -225,6 +226,7 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let trained = training.result.master();
     let r3_trained = fp_play_runtime::train::rerun::run_r3(&trained)?;
     let r4_trained = fp_play_runtime::train::rerun::run_r4(&trained)?;
+    let r7_levels = fp_play_runtime::train::rerun::run_r7_levels(&trained)?;
     let microscaling = fp_play_runtime::precision::micro_experiment::run(
         &Default::default(),
         &fp_play_runtime::precision::model::MasterWeights::generate(
@@ -298,6 +300,11 @@ fn experiment(args: &[String]) -> Result<(), String> {
             "r7-microscaling",
             fp_play_runtime::precision::micro_report::to_json(&microscaling, &command).to_pretty(),
             fp_play_runtime::precision::micro_report::to_markdown(&microscaling, &command),
+        ),
+        (
+            "r7-levels",
+            fp_play_runtime::train::levels_report::to_json(&r7_levels, &command).to_pretty(),
+            fp_play_runtime::train::levels_report::to_markdown(&r7_levels, &command),
         ),
     ];
     for (name, json, markdown) in artifacts {

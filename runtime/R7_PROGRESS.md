@@ -13,8 +13,11 @@ and every planted bug is caught by a named check.
 - R7b, stored-weights experiment (`precision/micro_experiment.rs`,
   `precision/micro_report.rs`, `results/r7-microscaling.*`): done, not
   merged.
-- R7c (levels in the R4 forward pass), R7d (rounding modes), R7e (app):
-  not started.
+- R7c, levels (`precision/micro_levels.rs`, `tests/micro_levels.rs`,
+  `scripts/gen_micro_dot_vectors.py`, `train/levels_report.rs`,
+  `results/r7-levels.*`): done, on branch `runtime-r7c-levels` stacked on
+  R7a/R7b.
+- R7d (rounding modes), R7e (app): see the sections below as they land.
 
 ## Sources
 
@@ -56,6 +59,78 @@ and every planted bug is caught by a named check.
 - **D7 Shared helpers.** `narrow.rs`'s `pow2` and `parts` became
   `pub(super)` so `micro.rs` reuses them; nothing else in R4's code
   changed.
+
+## R7c decisions (made without approval)
+
+- **D8 Block-pair product.** For a weight row and an activation vector
+  converted to the same format, aligned blocks k contribute the exact dot
+  product `D_k` of their 4-bit elements (a multiple of ¼, at most 1152 in
+  magnitude). MXFP4: `acc = fl32(acc + D_k · 2^(e_w + e_x))`, output `acc`.
+  NVFP4: `acc = fl32(acc + D_k · (b_w · b_x))`, output
+  `fl32(fl32(acc · g_w) · g_x)`. One rounding per accumulator update,
+  blocks in increasing column order from +0. This is this project's
+  definition; no vendor kernel is claimed to work this way.
+- **D9 Activations.** The activation vector entering a product is
+  converted like a weight row: MXFP4 blocks of 32, or one NVFP4 tensor
+  (its own binary32 scale) with blocks of 16. A NaN or an infinity in it
+  makes every output NaN.
+- **D10 KV cache.** One token's K (or V), all KV heads together (128
+  values in the recorded model), is the stored unit: four MXFP4 blocks of
+  32 (each spans two heads of 16) or one NVFP4 tensor of eight blocks.
+  R4's FP8 level scales each head slice separately; the 4-bit levels do
+  not, because a 16-value slice is half an MXFP4 block. The attention core
+  stays a fused FP32 chain over the decoded values, as in R4.
+- **D11 Level tables.** `Level::Mxfp4` and `Level::Nvfp4` are in the new
+  `Level::MICRO`, not in `Level::EVERY`, because the recorded R4 artifacts
+  iterate `EVERY`. All earlier recorded results are byte-identical after
+  the change (checked by regenerating everything).
+- **D12 Experiment.** `r7-levels` reuses R4's rerun (same prompts, both
+  models, same metrics) with the levels FP32, FP8 E4M3, MXFP4 and NVFP4,
+  every site alone at each level, and two mixed policies (4-bit everywhere
+  except the embedding and head at FP8 E4M3). `PrecisionConfig` gained
+  `mixed` and `extra`; R4's configurations set them so their policies are
+  unchanged.
+- **D13 Signed zeros.** A stored matrix keeps the E2M1 patterns, so a row
+  decodes −0 as −0, exactly as `micro::store` does.
+
+## R7c results (from `results/r7-levels.md`)
+
+- Trained model, every site at one level: mean KL against FP32 is
+  2.04e-5 for FP8 E4M3, 6.00e-4 for NVFP4 and 1.70e-2 for MXFP4. Top-1
+  agreement stays 192 of 192 and no greedy continuation changes at any of
+  them.
+- Random weights: mean KL 1.13e-2, 1.47e-1 and 1.96e-1; top-1 agreement
+  160, 74 and 66 of 192; all 8 greedy continuations change at both 4-bit
+  levels.
+- Trained model, most sensitive single site: the KV cache for MXFP4 (mean
+  KL 3.22e-3, against 6.50e-5 for NVFP4 at the same site); the embedding
+  and head for NVFP4 and FP8.
+- No non-finite logit in any run.
+
+## R7c checks
+
+- `tests/micro_levels.rs`: 305 MXFP4 and 305 NVFP4 products (1–4 rows,
+  7–128 columns, outliers, block scales several binades apart, exact
+  cancellation, zeros of both signs, NaN and infinity) against
+  `scripts/gen_micro_dot_vectors.py`, which reuses only the Python block
+  conversion of `gen_micro_vectors.py` and does everything else in
+  `Fraction`. The Rust code matched on its first run. CI regenerates and
+  compares the file.
+- Stored rows equal R7b's layout bit for bit; the product is within
+  rounding of the binary64 dot of the decoded values; every site changes
+  the logits at both levels and stays finite.
+- Planted bugs (`tests/micro_levels_planted.rs`): every block pair scaled
+  by the activation's first block scale; NVFP4's tensor scales applied
+  with one rounding instead of two. Both are caught by the vectors, the
+  second only in NVFP4 records.
+- `tests/levels_experiment.rs` (slow, `#[ignore]`, run by
+  `runtime-trained.yml` and locally with `--include-ignored`): the
+  recorded files against a fresh run (about 65 s), every level and site
+  present and finite, and the FP8 row equal to `r4-trained.json`'s.
+- Full run before the commit: `cargo fmt --check`; clippy with and without
+  `planted-bugs`; `cargo test --release`; the planted-bug test list; all
+  seven Python vector comparisons; `npm run check`. Results are in the
+  pull request.
 
 ## Checks
 

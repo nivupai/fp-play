@@ -9,6 +9,8 @@
 //! in [`crate::decoder::forward`]; the residual stream is binary32.
 
 use super::mac::{fused_dot, mac, round_value};
+use super::micro::{self, Micro};
+use super::micro_levels::MicroMatrix;
 use super::narrow::{self, Narrow, ScaledMatrix};
 use super::policy::{Level, Policy, Site};
 use crate::decoder::config::DecoderConfig;
@@ -148,6 +150,7 @@ impl QMatrix {
 enum SiteMatrix {
     Float(QMatrix),
     Scaled(ScaledMatrix),
+    Micro(MicroMatrix),
 }
 
 impl SiteMatrix {
@@ -155,6 +158,7 @@ impl SiteMatrix {
         match self {
             SiteMatrix::Float(m) => m.apply(x),
             SiteMatrix::Scaled(m) => m.apply(x),
+            SiteMatrix::Micro(m) => m.apply(x),
         }
     }
 }
@@ -162,7 +166,8 @@ impl SiteMatrix {
 /// One site's matrix product under `level`, as the model computes it:
 /// `m` rounded to the level's storage format, `x` likewise, fused chains in
 /// its accumulator format; or, for a scaled level, both quantized with
-/// their scales ([`ScaledMatrix::apply`]). Exposed for tests.
+/// their scales ([`ScaledMatrix::apply`]); or, for a 4-bit block-scaled
+/// level, the block-pair product ([`MicroMatrix::apply`]). Exposed for tests.
 pub fn site_product(policy: &Policy, m: &MasterMatrix, level: Level, x: &[f32]) -> Vec<f32> {
     qmatrix(policy, m, level).apply(x)
 }
@@ -173,6 +178,9 @@ fn qmatrix(policy: &Policy, m: &MasterMatrix, level: Level) -> SiteMatrix {
         return SiteMatrix::Float(QMatrix::with_acc(m, level, Format::Fp32));
     }
     let _ = policy;
+    if let Some(f) = level.micro() {
+        return SiteMatrix::Micro(MicroMatrix::new(f, m.rows, m.cols, &m.w));
+    }
     match level.narrow() {
         Some(f) => SiteMatrix::Scaled(ScaledMatrix::new(f, m.rows, m.cols, &m.w)),
         None => SiteMatrix::Float(QMatrix::new(m, level)),
@@ -187,6 +195,10 @@ enum KvFormat {
     /// Each KV head's K (or V) of one token quantized with its own scale,
     /// dequantized to binary32 on read ([`narrow::store`]).
     Scaled(Narrow),
+    /// One token's K (or V), all KV heads together, stored as MXFP4 blocks
+    /// or as one NVFP4 tensor and decoded to binary32 on read
+    /// ([`micro::store`]).
+    Micro(Micro),
 }
 
 fn kv_storage(policy: &Policy) -> KvFormat {
@@ -195,6 +207,9 @@ fn kv_storage(policy: &Policy) -> KvFormat {
         return KvFormat::Float(Format::Fp32);
     }
     let level = policy.level(Site::KvCache);
+    if let Some(f) = level.micro() {
+        return KvFormat::Micro(f);
+    }
     match level.narrow() {
         Some(f) => KvFormat::Scaled(f),
         None => KvFormat::Float(level.storage()),
@@ -211,6 +226,7 @@ impl KvFormat {
                 .flat_map(|head| narrow::store(f, head))
                 .map(f64::from)
                 .collect(),
+            KvFormat::Micro(f) => micro::store(f, x).into_iter().map(f64::from).collect(),
         }
     }
 }
@@ -278,6 +294,7 @@ impl PolicyModel {
         let head_matrix = qm(&w.embed, head);
         let embed_rows = match &head_matrix {
             SiteMatrix::Scaled(m) => (0..m.rows).flat_map(|o| m.row(o)).collect(),
+            SiteMatrix::Micro(m) => (0..m.rows).flat_map(|o| m.row(o)).collect(),
             SiteMatrix::Float(_) => w
                 .embed
                 .w

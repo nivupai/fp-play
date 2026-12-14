@@ -226,9 +226,11 @@ stored quantity, independent vectors.
   error of every weight matrix (random and trained) in FP8 E4M3, MXFP4 and
   NVFP4, clipped and zeroed elements, bits per weight, and how far one
   outlier reaches inside a block.
-- **R7c, levels.** `mxfp4` and `nvfp4` as R4 levels for every site
+- ✅ **R7c, levels.** `mxfp4` and `nvfp4` as R4 levels for every site
   (weights, activations, KV cache), with the scaled dot product defined
-  per block pair, and R4's logit-drift study rerun on the trained model.
+  per block pair (`precision/micro_levels.rs`, checked against independent
+  Python `Fraction` vectors), and R4's logit-drift study rerun on both
+  models: `results/r7-levels.*`.
 - **R7d, rounding modes.** Round toward zero and seeded stochastic
   rounding for the element conversion, with the bias of each measured.
 - **R7e, app.** A block explorer in the FP Play app (type 16 or 32 values,
