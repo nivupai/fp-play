@@ -33,8 +33,9 @@ USAGE:
       r4-training (the copy-task model's training run, plus its weights
       r4-trained-weights.bin), r3-trained and r4-trained (R3 and R4 rerun
       on the trained model beside the random-weight model) and
-      r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4) and
-      r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models),
+      r7-microscaling (R7: weights stored in FP8, MXFP4 and NVFP4),
+      r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models)
+      and r7-rounding (R7d: element rounding modes and their bias),
       each with its own fixed configuration; the flags above do not apply
       to them.
 
@@ -226,6 +227,13 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let trained = training.result.master();
     let r3_trained = fp_play_runtime::train::rerun::run_r3(&trained)?;
     let r4_trained = fp_play_runtime::train::rerun::run_r4(&trained)?;
+    let r7_rounding = fp_play_runtime::precision::micro_rounding::run(
+        &Default::default(),
+        &fp_play_runtime::precision::model::MasterWeights::generate(
+            &fp_play_runtime::decoder::config::DecoderConfig::TINY,
+        ),
+        &trained,
+    );
     let r7_levels = fp_play_runtime::train::rerun::run_r7_levels(&trained)?;
     let microscaling = fp_play_runtime::precision::micro_experiment::run(
         &Default::default(),
@@ -305,6 +313,11 @@ fn experiment(args: &[String]) -> Result<(), String> {
             "r7-levels",
             fp_play_runtime::train::levels_report::to_json(&r7_levels, &command).to_pretty(),
             fp_play_runtime::train::levels_report::to_markdown(&r7_levels, &command),
+        ),
+        (
+            "r7-rounding",
+            fp_play_runtime::precision::micro_rounding::to_json(&r7_rounding, &command).to_pretty(),
+            fp_play_runtime::precision::micro_rounding::to_markdown(&r7_rounding, &command),
         ),
     ];
     for (name, json, markdown) in artifacts {

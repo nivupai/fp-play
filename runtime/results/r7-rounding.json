@@ -1,0 +1,184 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "seed": "0x7d0000001",
+  "models": [
+    {
+      "model": "random",
+      "formats": [
+        {
+          "format": "mxfp4",
+          "elements": 1998848,
+          "saturated": 44923,
+          "modes": [
+            {
+              "rounding": "nearest-even",
+              "relative_rms_error": 0.11450231745911553,
+              "signed_bias": 0.00014467271239760354,
+              "magnitude_bias": -0.016396732550019433
+            },
+            {
+              "rounding": "toward-zero",
+              "relative_rms_error": 0.19536759092102082,
+              "signed_bias": -4.031272404307941e-5,
+              "magnitude_bias": -0.18979797642341517
+            },
+            {
+              "rounding": "stochastic",
+              "relative_rms_error": 0.15819258150264434,
+              "signed_bias": -7.134688000880437e-5,
+              "magnitude_bias": -0.006109162157592712
+            }
+          ],
+          "stochastic_mean": [
+            {
+              "draws": 1,
+              "relative_rms_error": 0.15819258150264434,
+              "relative_rms_error_unsaturated": 0.16009992606043297
+            },
+            {
+              "draws": 4,
+              "relative_rms_error": 0.08639391723749609,
+              "relative_rms_error_unsaturated": 0.08005265499397099
+            },
+            {
+              "draws": 16,
+              "relative_rms_error": 0.055398624750879956,
+              "relative_rms_error_unsaturated": 0.03996800980638682
+            }
+          ]
+        },
+        {
+          "format": "nvfp4",
+          "elements": 1998848,
+          "saturated": 69803,
+          "modes": [
+            {
+              "rounding": "nearest-even",
+              "relative_rms_error": 0.09536110067164248,
+              "signed_bias": 7.310870779165423e-5,
+              "magnitude_bias": -0.00738896186701396
+            },
+            {
+              "rounding": "toward-zero",
+              "relative_rms_error": 0.20685661522072302,
+              "signed_bias": -0.00011913162822818865,
+              "magnitude_bias": -0.18369090482326608
+            },
+            {
+              "rounding": "stochastic",
+              "relative_rms_error": 0.13766384054228092,
+              "signed_bias": -0.00010902092527091847,
+              "magnitude_bias": -0.0018314844011118486
+            }
+          ],
+          "stochastic_mean": [
+            {
+              "draws": 1,
+              "relative_rms_error": 0.13766384054228092,
+              "relative_rms_error_unsaturated": 0.14907005826048134
+            },
+            {
+              "draws": 4,
+              "relative_rms_error": 0.06937616550331235,
+              "relative_rms_error_unsaturated": 0.07452866932776415
+            },
+            {
+              "draws": 16,
+              "relative_rms_error": 0.03578830685234284,
+              "relative_rms_error_unsaturated": 0.03728831571748128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "trained",
+      "formats": [
+        {
+          "format": "mxfp4",
+          "elements": 1998848,
+          "saturated": 39004,
+          "modes": [
+            {
+              "rounding": "nearest-even",
+              "relative_rms_error": 0.1133986443551364,
+              "signed_bias": -2.286551115850973e-5,
+              "magnitude_bias": -0.015429229439438731
+            },
+            {
+              "rounding": "toward-zero",
+              "relative_rms_error": 0.19439902540195358,
+              "signed_bias": 0.00016153805564746206,
+              "magnitude_bias": -0.18751095355937952
+            },
+            {
+              "rounding": "stochastic",
+              "relative_rms_error": 0.15688351563530195,
+              "signed_bias": -0.0001735255964025579,
+              "magnitude_bias": -0.0051660309642011975
+            }
+          ],
+          "stochastic_mean": [
+            {
+              "draws": 1,
+              "relative_rms_error": 0.15688351563530195,
+              "relative_rms_error_unsaturated": 0.15964294332038986
+            },
+            {
+              "draws": 4,
+              "relative_rms_error": 0.0853116571948377,
+              "relative_rms_error_unsaturated": 0.07962929058228672
+            },
+            {
+              "draws": 16,
+              "relative_rms_error": 0.0545850912472106,
+              "relative_rms_error_unsaturated": 0.039915736475720026
+            }
+          ]
+        },
+        {
+          "format": "nvfp4",
+          "elements": 1998848,
+          "saturated": 69095,
+          "modes": [
+            {
+              "rounding": "nearest-even",
+              "relative_rms_error": 0.09534617282322565,
+              "signed_bias": 5.704645567263975e-5,
+              "magnitude_bias": -0.0073251314848950195
+            },
+            {
+              "rounding": "toward-zero",
+              "relative_rms_error": 0.20701975548953014,
+              "signed_bias": 0.00027977413095555884,
+              "magnitude_bias": -0.18387066585122747
+            },
+            {
+              "rounding": "stochastic",
+              "relative_rms_error": 0.1377160469689681,
+              "signed_bias": 6.411110510565848e-5,
+              "magnitude_bias": -0.001703740930157268
+            }
+          ],
+          "stochastic_mean": [
+            {
+              "draws": 1,
+              "relative_rms_error": 0.1377160469689681,
+              "relative_rms_error_unsaturated": 0.14908349236624954
+            },
+            {
+              "draws": 4,
+              "relative_rms_error": 0.06935556113641718,
+              "relative_rms_error_unsaturated": 0.0744984691310335
+            },
+            {
+              "draws": 16,
+              "relative_rms_error": 0.035726127835317076,
+              "relative_rms_error_unsaturated": 0.037242372688410644
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
