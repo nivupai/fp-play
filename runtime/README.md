@@ -489,6 +489,38 @@ two planted reader bugs caught. A local run on an open 135M-parameter
 BF16 model is described in [`R8_PROGRESS.md`](R8_PROGRESS.md); no model is
 run and nothing is calibrated.
 
+### R9: quantization methods
+
+`quant/` compares five ways of choosing a matrix's stored 4-bit values,
+each written as the effective matrix it applies to the original
+activation: plain round to nearest; scale migration (SmoothQuant-style);
+a per-channel scale search (AWQ-style); second-order error compensation
+(GPTQ-style); and a Hadamard rotation. Calibration data are the inputs of
+every matrix product of the FP32 model on 24 copy sequences; evaluation
+is on 16 others. Because the trained model has no outlier channels (R8),
+the study also runs a variant with a few norm gains multiplied by 16 and
+the matching weight columns divided by 16, whose FP32 logits are
+bit-identical.
+
+Mean KL against the unquantized model with every matrix replaced
+([results/r9-quantization.md](results/r9-quantization.md)):
+
+| Model   | Format | rtn     | scale-migration | scale-search | error-compensation | hadamard |
+| ------- | ------ | ------- | --------------- | ------------ | ------------------ | -------- |
+| trained | mxfp4  | 2.85e-4 | 3.12e-4         | 2.86e-4      | 1.18e-4            | 3.57e-4  |
+| trained | nvfp4  | 1.55e-4 | 1.35e-4         | 1.36e-4      | 7.06e-5            | 1.40e-4  |
+| skewed  | mxfp4  | 5.61e-4 | 3.12e-4         | 3.08e-4      | 2.26e-4            | 2.61e-3  |
+| skewed  | nvfp4  | 2.79e-4 | 1.35e-4         | 1.37e-4      | 1.29e-4            | 1.04e-3  |
+
+Error compensation is lowest everywhere. The scale methods undo the
+constructed skew; rotating the weights alone makes it worse. The
+error-compensation code is checked against 60 cases computed in exact
+rational arithmetic by `scripts/gen_quant_vectors.py`.
+
+These are simplified forms of the published methods on one small model
+and a synthetic task, weights only; see
+[`R9_PROGRESS.md`](R9_PROGRESS.md) for every boundary.
+
 #### R7e: in the app
 
 The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or

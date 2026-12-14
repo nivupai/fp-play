@@ -257,6 +257,37 @@ pub struct PolicyModel {
     layers: Vec<QLayer>,
     final_norm: Vec<f32>,
     rope: Rope,
+    /// When set, every matrix product's input vector is recorded here (R9).
+    pub taps: Option<Taps>,
+}
+
+/// The input vectors of the matrix products, in the order they were run.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Taps {
+    pub layers: Vec<LayerTaps>,
+    /// Inputs of the output head (the final norm's output).
+    pub head: Vec<Vec<f32>>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct LayerTaps {
+    /// Inputs of the Q, K and V projections (the attention norm's output).
+    pub attn: Vec<Vec<f32>>,
+    /// Inputs of the output projection (the attention result).
+    pub out: Vec<Vec<f32>>,
+    /// Inputs of the gate and up projections (the MLP norm's output).
+    pub mlp: Vec<Vec<f32>>,
+    /// Inputs of the down projection (the gated activation).
+    pub down: Vec<Vec<f32>>,
+}
+
+impl Taps {
+    pub fn new(layers: usize) -> Taps {
+        Taps {
+            layers: vec![LayerTaps::default(); layers],
+            head: Vec::new(),
+        }
+    }
 }
 
 /// One sequence's KV cache: per layer, K and V of every position so far
@@ -310,6 +341,7 @@ impl PolicyModel {
             layers,
             final_norm: w.final_norm.clone(),
             rope: Rope::new(&config),
+            taps: None,
             config,
             policy,
         }
@@ -330,6 +362,7 @@ impl PolicyModel {
         self.rope.ensure(seq.len + tokens.len());
         let scale = 1.0f32 / (d as f32).sqrt();
         let mut out = Vec::with_capacity(tokens.len());
+        let mut taps = self.taps.take();
         for &tok in tokens {
             let pos = seq.len;
             let t = tok as usize;
@@ -337,6 +370,9 @@ impl PolicyModel {
             let mut x: Vec<f32> = self.embed_rows[t * h..(t + 1) * h].to_vec();
             for (l, layer) in self.layers.iter().enumerate() {
                 let n = rms_norm(&x, &layer.attn_norm, c.rms_eps);
+                if let Some(t) = taps.as_mut() {
+                    t.layers[l].attn.push(n.clone());
+                }
                 let mut q = layer.wq.apply(&n);
                 let mut k = layer.wk.apply(&n);
                 let v = layer.wv.apply(&n);
@@ -369,10 +405,16 @@ impl PolicyModel {
                         *o = acc as f32;
                     }
                 }
+                if let Some(t) = taps.as_mut() {
+                    t.layers[l].out.push(attn.clone());
+                }
                 for (a, b) in x.iter_mut().zip(layer.wo.apply(&attn)) {
                     *a += b;
                 }
                 let n = rms_norm(&x, &layer.mlp_norm, c.rms_eps);
+                if let Some(t) = taps.as_mut() {
+                    t.layers[l].mlp.push(n.clone());
+                }
                 let gate = layer.w_gate.apply(&n);
                 let up = layer.w_up.apply(&n);
                 let act: Vec<f32> = gate
@@ -380,18 +422,25 @@ impl PolicyModel {
                     .zip(&up)
                     .map(|(&g, &u)| (g / (1.0 + exp_f32(-g))) * u)
                     .collect();
+                if let Some(t) = taps.as_mut() {
+                    t.layers[l].down.push(act.clone());
+                }
                 for (a, b) in x.iter_mut().zip(layer.w_down.apply(&act)) {
                     *a += b;
                 }
             }
             seq.len += 1;
             let n = rms_norm(&x, &self.final_norm, c.rms_eps);
+            if let Some(t) = taps.as_mut() {
+                t.head.push(n.clone());
+            }
             let mut logits = self.head.apply(&n);
             for z in logits.iter_mut() {
                 *z *= c.logit_scale;
             }
             out.push(logits);
         }
+        self.taps = taps;
         out
     }
 

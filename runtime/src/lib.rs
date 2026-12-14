@@ -16,6 +16,7 @@
 //! * [`dataflow`] — R5: mapping a transformer layer onto a toy accelerator
 //! * [`train`] — R4 completion: a tiny model trained deterministically on a copy task
 //! * [`checkpoint`] — R8: a `.safetensors` reader and per-tensor storage statistics
+//! * [`quant`] — R9: quantization methods for the 4-bit formats, compared on calibration data
 //! * [`sha256`] — SHA-256 for pinning committed binary artifacts
 //! * [`ui_export`] — R6: data for the FP Play `#collectives` workspace
 
@@ -35,6 +36,7 @@ pub mod json;
 pub mod ops;
 pub mod policies;
 pub mod precision;
+pub mod quant;
 pub mod report;
 pub mod rng;
 pub mod serving;
