@@ -249,6 +249,21 @@ value are written out as text.
   Machine constants are illustrative; the second machine's cycle time is an
   assumption, not a clock.
 
+- **Block scaling** (`#blocks`): type 1–32 decimal values (or pick one of
+  five explained examples), choose MXFP4 or NVFP4, and optionally replace
+  the first value with an outlier. **Apply values** converts them; invalid
+  text leaves the previous result in place. The page shows the block or
+  tensor scales with their stored patterns, the relative RMS error, how
+  many values are stored as zero or saturate, and a table of every
+  element: binary32 input, 4-bit pattern split into sign, exponent and
+  fraction, element value, stored value and error. Values are parsed as
+  binary64 and rounded to binary32 first. The conversion runs in the
+  browser with exact BigInt arithmetic and round to nearest even only;
+  decimals are shortest round-trip text, the hexadecimal patterns are
+  exact. The precision workspace also lists the recorded R7 results: the
+  4-bit levels in the model list, and tables of stored-weight error and
+  rounding-mode bias.
+
 Checked with jsdom tests (including an axe-core audit), an axe-core audit and
 a scripted keyboard-only walkthrough in headless Chromium, and screenshots at
 1280 and 390 px in light and dark themes (`docs/RELEASE_VERIFICATION.md`); no

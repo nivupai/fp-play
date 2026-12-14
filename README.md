@@ -51,7 +51,9 @@ precision policies ([result](runtime/results/r4-precision.md)), R5 maps a
 transformer layer onto a toy accelerator ([result](runtime/results/r5-dataflow.md)),
 and R6 adds app workspaces that read the recorded results: `#collectives`
 (AllReduce schedules and associations), `#serving`, `#decode`, `#precision`
-and `#dataflow`, linked from the landing page's first screen. A tiny model
+and `#dataflow`, linked from the landing page's first screen. R7 adds 4-bit
+block-scaled formats (MXFP4, NVFP4) to the runtime and a `#blocks` workspace
+that converts typed values exactly in the browser. A tiny model
 trained deterministically in the repo on a copy task
 ([training](runtime/results/r4-training.md)) reruns R3 and R4 with confident
 margins ([R3 rerun](runtime/results/r3-trained.md),

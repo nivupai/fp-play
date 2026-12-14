@@ -20,7 +20,8 @@ and every planted bug is caught by a named check.
 - R7d, rounding modes (`Rounding` in `precision/micro.rs`,
   `precision/micro_rounding.rs`, `scripts/gen_micro_round_vectors.py`,
   `results/r7-rounding.*`): done, on branch `runtime-r7d-rounding`.
-- R7e (app): see the section below when it lands.
+- R7e, app (`src/lib/microscaling/`, `src/components/microscaling/`,
+  `src/lib/runtime/microscaling.ts`): done, on branch `runtime-r7e-app`.
 
 ## Sources
 
@@ -193,6 +194,56 @@ and every planted bug is caught by a named check.
 - Planted bugs (`tests/micro_rounding_planted.rs`): toward zero that
   floors (caught by the element and block vectors); a fair coin instead of
   the remainder (caught by the frequency check).
+
+## R7e decisions (made without approval)
+
+- **D19 A second implementation, not a port of results.** The block
+  explorer converts in the browser with its own exact BigInt rationals
+  and exhaustive nearest-value search (`src/lib/microscaling/fp4.ts`). It
+  is checked against the same independent Python vectors as the Rust code
+  (`runtime/tests/vectors/micro.txt`, read from disk by the test, not
+  bundled). Only round to nearest even is in the app.
+- **D20 Input.** Typed decimals are parsed to binary64 and rounded to
+  binary32, the formats' input; `-0`, `nan`, `inf` and `-inf` are
+  accepted; a value beyond binary32's range becomes an infinity and so a
+  NaN block. 1 to 32 values: one MXFP4 block, or an NVFP4 tensor of up to
+  two blocks.
+- **D21 A new hash.** The explorer is a lazily loaded entry at `#blocks`,
+  linked from the landing page's Part 2 and the footer. The existing
+  entries and hashes are unchanged.
+- **D22 Precision workspace.** The R7c studies are two more entries of
+  the existing model list (the default selection is unchanged); the R7b
+  and R7d tables are a new section. Existing tests are unchanged.
+- **D23 Display.** Values and errors are shown as the shortest decimal
+  that identifies the binary64 number, with exact hexadecimal patterns
+  beside them; the page says so. Error figures are binary64 estimates.
+
+## R7e checks
+
+- `src/tests/fp4.test.ts`: all 16 E2M1 and all 256 UE8M0 patterns, all
+  887 MXFP4 blocks and all 677 NVFP4 tensors of the Python vectors (scale
+  patterns, element patterns, decoded binary32 bits). The TypeScript
+  model matched on its first run.
+- `src/tests/BlockExplorer.test.tsx`: parsing, hand-derived analyses
+  (ties to even, saturation, an outlier zeroing a block, per-block NVFP4
+  scales, a NaN block), the interface (lazy hash entry, apply, invalid
+  input keeps the previous result, one polite announcement, native
+  selects, examples), an axe-core audit in jsdom, and the R7 tables in
+  the precision workspace against values copied by hand from the
+  Markdown reports. `src/tests/microscalingData.test.ts`: the three
+  recorded files, and rejection of malformed data.
+- `npm run check`: 573 tests (the 547 earlier ones unchanged) and the
+  production build; `npm run check:release`.
+- Headless Chromium (build 1259, production preview, 1280 and 390 px,
+  light and dark, reduced motion): `#blocks` and `#precision` load with no
+  console error and no page-level horizontal overflow; axe-core 4.14.0
+  with every rule reports 0 violations on both. "Needs review" items:
+  link-in-text-block, and color-contrast on phone-width scrolled tables
+  and the existing loss chart's SVG text. I looked at the `#blocks`
+  screenshots at both widths; they are not committed.
+- Not verified: no screen reader or other assistive technology, no
+  keyboard walkthrough in a real browser (the jsdom tests drive the
+  native controls), no other browser engine, no touch device.
 
 ## Checks
 

@@ -463,7 +463,13 @@ every weight matrix:
 Stored weights only: no model is run and nothing is trained with these
 modes.
 
-Not done yet: an app view. See `PLAN.md`.
+#### R7e: in the app
+
+The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or
+NVFP4 in the browser (an exact BigInt model in `src/lib/microscaling/`,
+checked against `tests/vectors/micro.txt`) and shows the scale, every
+pattern and what one outlier does. The `#precision` workspace lists the
+recorded R7 results.
 
 ### A model trained deterministically in the repo
 
