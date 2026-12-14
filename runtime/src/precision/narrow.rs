@@ -131,7 +131,7 @@ pub fn encode(f: Narrow, v: f64) -> u8 {
     raw
 }
 
-fn pow2(k: i32) -> f64 {
+pub(super) fn pow2(k: i32) -> f64 {
     assert!((-1022..=1023).contains(&k));
     f64::from_bits(((k + 1023) as u64) << 52)
 }
@@ -142,7 +142,7 @@ fn exponent(x: f64) -> i32 {
 }
 
 /// (significand, exponent) with `|x| = M · 2^e`, M < 2^24, of a finite non-zero binary32.
-fn parts(x: f32) -> (u128, i32) {
+pub(super) fn parts(x: f32) -> (u128, i32) {
     let b = x.to_bits();
     let field = ((b >> 23) & 0xff) as i32;
     let frac = u128::from(b & 0x7f_ffff);

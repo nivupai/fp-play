@@ -373,6 +373,52 @@ read.
   products; CI regenerates and compares them.
 - Two planted bugs (ties away from zero; an INT8 clamp to −128) are caught.
 
+### R7: 4-bit block-scaled formats (MXFP4, NVFP4)
+
+`precision/micro.rs` adds FP4 E2M1 elements (magnitudes 0, 0.5, 1, 1.5, 2,
+3, 4, 6; no infinities or NaNs) under two block-scaling schemes:
+
+- **MXFP4** (OCP MX v1.1): blocks of 32 with one UE8M0 scale, the power of
+  two `2^(floor(log2 absmax) − 2)`. 4.25 bits per element.
+- **NVFP4**: blocks of 16 with one FP8 E4M3 scale, plus one binary32 scale
+  per tensor (arXiv:2509.25149, appendix B). 4.5 bits per element.
+
+Every stored quantity is an **exact** quotient rounded once to nearest
+even and saturated. The cases the sources leave open (all-zero blocks, NaN
+and infinity, a block scale that rounds to zero) are decided and listed in
+[`R7_PROGRESS.md`](R7_PROGRESS.md).
+
+- Exhaustive: all 16 E2M1 and all 256 UE8M0 patterns against an
+  independent table; every midpoint between adjacent E2M1 values and its
+  binary32 neighbours in both signs and three scales.
+- `scripts/gen_micro_vectors.py` (stdlib `Fraction`, brute-force nearest
+  value) gives 4,800 element quotients, 887 MXFP4 blocks and 677 NVFP4
+  tensors, compared on scale patterns, element patterns and decoded bits;
+  CI regenerates and compares them.
+- Three planted bugs (ties away from zero; `ceil` in the MXFP4 scale; a
+  truncated NVFP4 block scale) are caught.
+
+The recorded experiment ([results/r7-microscaling.md](results/r7-microscaling.md))
+stores every weight matrix of the random and the trained model and
+decodes it again. It measures stored weights only; the model is not run.
+
+- **Relative RMS error, trained weights, all matrices:** FP8 E4M3 (one
+  scale per row) 0.02619; MXFP4 0.11340; NVFP4 0.09535, which is 0.84× of
+  MXFP4's for 0.25 more bits per weight. NVFP4 is below MXFP4 in all 15
+  matrices of both models.
+- **MXFP4 clips:** its power-of-two scale puts a block's largest element
+  anywhere in [4, 8) scales, and 12,156 of the trained model's 1,998,848
+  weights sit at 7 scales or more and are stored as 6.
+- **One outlier in a block of 32** (other values bell-shaped, standard
+  deviation 1): with an outlier of 16 the other 31 elements have relative
+  RMS error 0.577 in MXFP4 and 0.273 in NVFP4; from 64 up MXFP4 stores all
+  31 as zero, while NVFP4 keeps the 16-element block the outlier is not in
+  (0.696). FP8 with one scale for the 32 values stays at 0.026 up to an
+  outlier of 1024.
+
+Not done yet: 4-bit levels in the R4 forward pass (so no logit drift is
+reported for them), other rounding modes, and an app view. See `PLAN.md`.
+
 ### A model trained deterministically in the repo
 
 Random weights give near-uniform logits. To rerun R3 and R4 on a model

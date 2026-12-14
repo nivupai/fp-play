@@ -1,0 +1,1594 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "formats": [
+    {
+      "name": "mxfp4",
+      "block": 32,
+      "element": "FP4 E2M1",
+      "block_scale": "UE8M0 (power of two)"
+    },
+    {
+      "name": "nvfp4",
+      "block": 16,
+      "element": "FP4 E2M1",
+      "block_scale": "FP8 E4M3, with one binary32 scale per tensor"
+    }
+  ],
+  "models": [
+    {
+      "model": "random",
+      "pooled": [
+        {
+          "storage": "fp8-e4m3",
+          "elements": 1998848,
+          "relative_rms_error": 0.026150365866760717,
+          "max_abs_error": 0.009528949856758118,
+          "zeroed": 9,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 16211968
+        },
+        {
+          "storage": "mxfp4",
+          "elements": 1998848,
+          "relative_rms_error": 0.11450231745901869,
+          "max_abs_error": 0.062440693378448486,
+          "zeroed": 171026,
+          "clipped": 16013,
+          "zero_scale_blocks": 0,
+          "stored_bits": 8495104
+        },
+        {
+          "storage": "nvfp4",
+          "elements": 1998848,
+          "relative_rms_error": 0.09536110067157527,
+          "max_abs_error": 0.03875167667865753,
+          "zeroed": 133111,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 8995296
+        }
+      ],
+      "matrices": [
+        {
+          "name": "embedding and head",
+          "rows": 2048,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 524288,
+              "relative_rms_error": 0.026142365511660003,
+              "max_abs_error": 0.008565649390220642,
+              "zeroed": 4,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 4259840
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 524288,
+              "relative_rms_error": 0.11467306413059902,
+              "max_abs_error": 0.061364978551864624,
+              "zeroed": 45162,
+              "clipped": 4637,
+              "zero_scale_blocks": 0,
+              "stored_bits": 2228224
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 524288,
+              "relative_rms_error": 0.09521878507428645,
+              "max_abs_error": 0.03875167667865753,
+              "zeroed": 34760,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 2359328
+            }
+          ]
+        },
+        {
+          "name": "layer 0 Q",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.02598294612988681,
+              "max_abs_error": 0.008912235498428345,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.1150717971049125,
+              "max_abs_error": 0.057353004813194275,
+              "zeroed": 5600,
+              "clipped": 579,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.0954228948130893,
+              "max_abs_error": 0.03562299907207489,
+              "zeroed": 4273,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 0 K",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026153455603218682,
+              "max_abs_error": 0.007680982351303101,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11463483070038034,
+              "max_abs_error": 0.06165103614330292,
+              "zeroed": 2921,
+              "clipped": 298,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09552254765530324,
+              "max_abs_error": 0.03124980628490448,
+              "zeroed": 2264,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 0 V",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026183969224974568,
+              "max_abs_error": 0.008375853300094604,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11466544901960887,
+              "max_abs_error": 0.05068899691104889,
+              "zeroed": 2841,
+              "clipped": 291,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09551841070143516,
+              "max_abs_error": 0.03254580497741699,
+              "zeroed": 2226,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 0 O",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.026085000542152695,
+              "max_abs_error": 0.008327335119247437,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11491909477172002,
+              "max_abs_error": 0.05509544909000397,
+              "zeroed": 5685,
+              "clipped": 560,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09519140224463324,
+              "max_abs_error": 0.03712742030620575,
+              "zeroed": 4354,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 0 gate",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.02615021336268371,
+              "max_abs_error": 0.00821848213672638,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11432131153944389,
+              "max_abs_error": 0.05871589481830597,
+              "zeroed": 15654,
+              "clipped": 1569,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09554258744358295,
+              "max_abs_error": 0.036136433482170105,
+              "zeroed": 12033,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 0 up",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026106269636137203,
+              "max_abs_error": 0.009157419204711914,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11490243857247245,
+              "max_abs_error": 0.062175244092941284,
+              "zeroed": 15554,
+              "clipped": 1653,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.0953871412343812,
+              "max_abs_error": 0.03454524278640747,
+              "zeroed": 12050,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 0 down",
+          "rows": 256,
+          "cols": 704,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026449282307600967,
+              "max_abs_error": 0.005537152290344238,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1449984
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11210173128823117,
+              "max_abs_error": 0.031240925192832947,
+              "zeroed": 14556,
+              "clipped": 741,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09547667311330131,
+              "max_abs_error": 0.024113312363624573,
+              "zeroed": 11916,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 Q",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.02609791351037373,
+              "max_abs_error": 0.008557498455047607,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11512981699570395,
+              "max_abs_error": 0.05680952966213226,
+              "zeroed": 5648,
+              "clipped": 597,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09507117656506907,
+              "max_abs_error": 0.034236401319503784,
+              "zeroed": 4359,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 1 K",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.0262326241653381,
+              "max_abs_error": 0.008017286658287048,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11485724115168501,
+              "max_abs_error": 0.06000886857509613,
+              "zeroed": 2919,
+              "clipped": 288,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09540425522781548,
+              "max_abs_error": 0.030809342861175537,
+              "zeroed": 2260,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 1 V",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.02632912812793209,
+              "max_abs_error": 0.008613929152488708,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.1140934658564201,
+              "max_abs_error": 0.04489119350910187,
+              "zeroed": 2907,
+              "clipped": 259,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09555304497403408,
+              "max_abs_error": 0.029999062418937683,
+              "zeroed": 2210,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 1 O",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.026184806824656324,
+              "max_abs_error": 0.008139118552207947,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11396544322734352,
+              "max_abs_error": 0.060275137424468994,
+              "zeroed": 5680,
+              "clipped": 556,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09519495527743749,
+              "max_abs_error": 0.03200504183769226,
+              "zeroed": 4395,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 1 gate",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026118654579960498,
+              "max_abs_error": 0.008715853095054626,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11451006843945746,
+              "max_abs_error": 0.058100029826164246,
+              "zeroed": 15682,
+              "clipped": 1553,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09517588364805601,
+              "max_abs_error": 0.034598782658576965,
+              "zeroed": 12013,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 up",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026111377680972048,
+              "max_abs_error": 0.009528949856758118,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11475061906054868,
+              "max_abs_error": 0.062440693378448486,
+              "zeroed": 15424,
+              "clipped": 1645,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09579168375369553,
+              "max_abs_error": 0.0356394499540329,
+              "zeroed": 11945,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 down",
+          "rows": 256,
+          "cols": 704,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026331861757967943,
+              "max_abs_error": 0.005343802273273468,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1449984
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11297915335744745,
+              "max_abs_error": 0.03121805191040039,
+              "zeroed": 14793,
+              "clipped": 787,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09541828600563891,
+              "max_abs_error": 0.02412097156047821,
+              "zeroed": 12053,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "trained",
+      "pooled": [
+        {
+          "storage": "fp8-e4m3",
+          "elements": 1998848,
+          "relative_rms_error": 0.026185277202779907,
+          "max_abs_error": 0.012879699468612671,
+          "zeroed": 11,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 16211968
+        },
+        {
+          "storage": "mxfp4",
+          "elements": 1998848,
+          "relative_rms_error": 0.11339864435502704,
+          "max_abs_error": 0.062483638525009155,
+          "zeroed": 165508,
+          "clipped": 12156,
+          "zero_scale_blocks": 0,
+          "stored_bits": 8495104
+        },
+        {
+          "storage": "nvfp4",
+          "elements": 1998848,
+          "relative_rms_error": 0.09534617282313229,
+          "max_abs_error": 0.045662567019462585,
+          "zeroed": 133882,
+          "clipped": 0,
+          "zero_scale_blocks": 0,
+          "stored_bits": 8995296
+        }
+      ],
+      "matrices": [
+        {
+          "name": "embedding and head",
+          "rows": 2048,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 524288,
+              "relative_rms_error": 0.026248348276988014,
+              "max_abs_error": 0.011065557599067688,
+              "zeroed": 2,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 4259840
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 524288,
+              "relative_rms_error": 0.1124476287533886,
+              "max_abs_error": 0.06243757903575897,
+              "zeroed": 41711,
+              "clipped": 2226,
+              "zero_scale_blocks": 0,
+              "stored_bits": 2228224
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 524288,
+              "relative_rms_error": 0.09528282338670732,
+              "max_abs_error": 0.045662567019462585,
+              "zeroed": 34555,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 2359328
+            }
+          ]
+        },
+        {
+          "name": "layer 0 Q",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.025964747684240307,
+              "max_abs_error": 0.009645387530326843,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11235130663149738,
+              "max_abs_error": 0.06240189075469971,
+              "zeroed": 5571,
+              "clipped": 344,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09511406751658523,
+              "max_abs_error": 0.03673292696475983,
+              "zeroed": 4422,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 0 K",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026150737717819273,
+              "max_abs_error": 0.010595619678497314,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11305276173916401,
+              "max_abs_error": 0.054438620805740356,
+              "zeroed": 2724,
+              "clipped": 192,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09504256097886324,
+              "max_abs_error": 0.03755122423171997,
+              "zeroed": 2149,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 0 V",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026119378444187713,
+              "max_abs_error": 0.008353888988494873,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11265647013725076,
+              "max_abs_error": 0.06082698702812195,
+              "zeroed": 2877,
+              "clipped": 182,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09491557714319908,
+              "max_abs_error": 0.03397969901561737,
+              "zeroed": 2235,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 0 O",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.026213644725787865,
+              "max_abs_error": 0.009542003273963928,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.1127628556650785,
+              "max_abs_error": 0.055862411856651306,
+              "zeroed": 5629,
+              "clipped": 407,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09563293417309493,
+              "max_abs_error": 0.035873547196388245,
+              "zeroed": 4349,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 0 gate",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.02614042050384536,
+              "max_abs_error": 0.010012269020080566,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.1142992713480075,
+              "max_abs_error": 0.06240859627723694,
+              "zeroed": 15587,
+              "clipped": 1332,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09531986715585969,
+              "max_abs_error": 0.03629744052886963,
+              "zeroed": 12154,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 0 up",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026147835824035764,
+              "max_abs_error": 0.009068042039871216,
+              "zeroed": 3,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.1142047215417298,
+              "max_abs_error": 0.06086178123950958,
+              "zeroed": 15627,
+              "clipped": 1365,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.0955092267907932,
+              "max_abs_error": 0.03872178494930267,
+              "zeroed": 12084,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 0 down",
+          "rows": 256,
+          "cols": 704,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026440333374453926,
+              "max_abs_error": 0.006788000464439392,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1449984
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.1149012656026707,
+              "max_abs_error": 0.031233690679073334,
+              "zeroed": 14450,
+              "clipped": 1147,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09521715975563692,
+              "max_abs_error": 0.0246017724275589,
+              "zeroed": 12291,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 Q",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.02612116712485428,
+              "max_abs_error": 0.011408209800720215,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11324133648988952,
+              "max_abs_error": 0.06221018731594086,
+              "zeroed": 5413,
+              "clipped": 386,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.09581191710846237,
+              "max_abs_error": 0.04253585636615753,
+              "zeroed": 4314,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 1 K",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026117731496341404,
+              "max_abs_error": 0.011682987213134766,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11337169365513852,
+              "max_abs_error": 0.06217695772647858,
+              "zeroed": 2644,
+              "clipped": 181,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09553471709829355,
+              "max_abs_error": 0.042844682931900024,
+              "zeroed": 2122,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 1 V",
+          "rows": 128,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 32768,
+              "relative_rms_error": 0.026144391853750944,
+              "max_abs_error": 0.012110769748687744,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 266240
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.11588213916068014,
+              "max_abs_error": 0.06242986023426056,
+              "zeroed": 2617,
+              "clipped": 269,
+              "zero_scale_blocks": 0,
+              "stored_bits": 139264
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 32768,
+              "relative_rms_error": 0.09541122045370065,
+              "max_abs_error": 0.04537041485309601,
+              "zeroed": 2260,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 147488
+            }
+          ]
+        },
+        {
+          "name": "layer 1 O",
+          "rows": 256,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 65536,
+              "relative_rms_error": 0.026088929675997522,
+              "max_abs_error": 0.012879699468612671,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 532480
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.11456136890441297,
+              "max_abs_error": 0.06246356666088104,
+              "zeroed": 5291,
+              "clipped": 387,
+              "zero_scale_blocks": 0,
+              "stored_bits": 278528
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 65536,
+              "relative_rms_error": 0.0949284863370371,
+              "max_abs_error": 0.04378122091293335,
+              "zeroed": 4452,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 294944
+            }
+          ]
+        },
+        {
+          "name": "layer 1 gate",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.026103160629487823,
+              "max_abs_error": 0.009857073426246643,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11289846824667989,
+              "max_abs_error": 0.062483638525009155,
+              "zeroed": 15487,
+              "clipped": 973,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09565515549502389,
+              "max_abs_error": 0.04107825458049774,
+              "zeroed": 12095,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 up",
+          "rows": 704,
+          "cols": 256,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.02613480873096817,
+              "max_abs_error": 0.010161519050598145,
+              "zeroed": 1,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1464320
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11288823937660417,
+              "max_abs_error": 0.06226655840873718,
+              "zeroed": 15379,
+              "clipped": 973,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09539613302033038,
+              "max_abs_error": 0.03754337131977081,
+              "zeroed": 12122,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        },
+        {
+          "name": "layer 1 down",
+          "rows": 256,
+          "cols": 704,
+          "storage": [
+            {
+              "storage": "fp8-e4m3",
+              "elements": 180224,
+              "relative_rms_error": 0.02633567561968458,
+              "max_abs_error": 0.007352724671363831,
+              "zeroed": 0,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 1449984
+            },
+            {
+              "storage": "mxfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.11726990675381843,
+              "max_abs_error": 0.03419880568981171,
+              "zeroed": 14501,
+              "clipped": 1792,
+              "zero_scale_blocks": 0,
+              "stored_bits": 765952
+            },
+            {
+              "storage": "nvfp4",
+              "elements": 180224,
+              "relative_rms_error": 0.09514973168243104,
+              "max_abs_error": 0.029730916023254395,
+              "zeroed": 12278,
+              "clipped": 0,
+              "zero_scale_blocks": 0,
+              "stored_bits": 811040
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outlier": {
+    "seed": "0x7a0000001",
+    "blocks": 256,
+    "rows": [
+      {
+        "outlier": 4,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349982279644066,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.15097627014044301,
+            "max_abs_error": 0.49884843826293945,
+            "zeroed": 1432,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.10640530299789394,
+            "max_abs_error": 0.6400299072265625,
+            "zeroed": 701,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 8,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349982279644066,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.28618455625182054,
+            "max_abs_error": 0.49998748302459717,
+            "zeroed": 2897,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.15065239030995178,
+            "max_abs_error": 0.6400299072265625,
+            "zeroed": 1197,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 16,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349982279644066,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.57657430510235,
+            "max_abs_error": 0.9999897480010986,
+            "zeroed": 5303,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.2734846400728595,
+            "max_abs_error": 0.6665416359901428,
+            "zeroed": 2080,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 32,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349982284064242,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.9350270811809654,
+            "max_abs_error": 1.9989697933197021,
+            "zeroed": 7557,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.5222159145228585,
+            "max_abs_error": 1.333120346069336,
+            "zeroed": 3376,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 64,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.0263499823683096,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.692194954957894,
+            "max_abs_error": 2.662294626235962,
+            "zeroed": 4071,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 128,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349983077246408,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 256,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026349990209372155,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 0,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 512,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026350068507847515,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 2,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 1024,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.02635063426905795,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 6,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 2048,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026355223029446182,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 24,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      },
+      {
+        "outlier": 4096,
+        "others": [
+          {
+            "storage": "fp8-e4m3",
+            "elements": 7936,
+            "relative_rms_error": 0.026391009676041213,
+            "max_abs_error": 0.14284849166870117,
+            "zeroed": 45,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "mxfp4",
+            "elements": 7936,
+            "relative_rms_error": 1.0,
+            "max_abs_error": 3.5956661701202393,
+            "zeroed": 7936,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          },
+          {
+            "storage": "nvfp4",
+            "elements": 7936,
+            "relative_rms_error": 0.6963545638530269,
+            "max_abs_error": 3.3769805431365967,
+            "zeroed": 4092,
+            "clipped": 0,
+            "zero_scale_blocks": 0,
+            "stored_bits": 0
+          }
+        ]
+      }
+    ]
+  }
+}
