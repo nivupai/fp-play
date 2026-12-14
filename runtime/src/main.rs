@@ -37,7 +37,8 @@ USAGE:
       r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models)
       and r7-rounding (R7d: element rounding modes and their bias) and
       r8-checkpoint (R8: the trained model through the .safetensors
-      reader, with per-tensor statistics),
+      reader, with per-tensor statistics) and r9-quantization (R9: five
+      quantization methods for the 4-bit formats),
       each with its own fixed configuration; the flags above do not apply
       to them.
 
@@ -241,6 +242,7 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let r8 = fp_play_runtime::checkpoint::stats::analyze(
         &fp_play_runtime::checkpoint::safetensors::SafeTensors::parse(&r8_bytes)?,
     )?;
+    let r9 = fp_play_runtime::quant::experiment::run(&Default::default(), &trained)?;
     let r7_rounding = fp_play_runtime::precision::micro_rounding::run(
         &Default::default(),
         &fp_play_runtime::precision::model::MasterWeights::generate(
@@ -332,6 +334,11 @@ fn experiment(args: &[String]) -> Result<(), String> {
             "r7-rounding",
             fp_play_runtime::precision::micro_rounding::to_json(&r7_rounding, &command).to_pretty(),
             fp_play_runtime::precision::micro_rounding::to_markdown(&r7_rounding, &command),
+        ),
+        (
+            "r9-quantization",
+            fp_play_runtime::quant::report::to_json(&r9, &command).to_pretty(),
+            fp_play_runtime::quant::report::to_markdown(&r9, &command),
         ),
         (
             "r8-checkpoint",

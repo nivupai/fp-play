@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — runtime R9: quantization methods
+
+- New `runtime/src/quant/`: round to nearest, scale migration (SmoothQuant-style), per-channel scale search (AWQ-style), second-order error compensation (GPTQ-style) and a Hadamard rotation for MXFP4 and NVFP4, each as an effective matrix, with binary64 linear algebra that is identical on every platform.
+- New recorded artifact `runtime/results/r9-quantization.{json,md}`: held-out output error per matrix and end-to-end logit drift on the trained model and on a function-identical variant with constructed outlier channels. Checked against exact-rational error-compensation cases, exact Hadamard transforms and migration scales from `runtime/scripts/gen_quant_vectors.py`; two planted bugs are caught. Earlier recorded results are unchanged.
+
 ## Unreleased — runtime R8: real checkpoints
 
 - New `runtime/src/checkpoint/`: a dependency-free `.safetensors` reader with the format's validation rules, a strict JSON parser, a binary32 writer, and per-tensor statistics (tails, magnitude histogram, outlier channels) with R7b's storage study. New command `fp-play-runtime checkpoint --file PATH`; the checkpoint and its report stay local.

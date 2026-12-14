@@ -257,17 +257,26 @@ repository's own trained model, written to the container in memory and
 read back. Decisions, checks and a local run on an open 135M-parameter
 model are in [`R8_PROGRESS.md`](R8_PROGRESS.md).
 
+## R9 — Quantization methods ✅
+
+Five ways to choose the stored 4-bit values of a matrix, each as the
+effective matrix it applies to the original activation (`quant/`): plain
+round to nearest, scale migration between activations and weights
+(SmoothQuant-style), a per-channel scale search (AWQ-style), second-order
+error compensation (GPTQ-style) and a Hadamard rotation. Compared by
+held-out output error per matrix and by logit drift with every matrix
+replaced, on the trained model and on a function-identical variant with
+constructed outlier channels: `results/r9-quantization.*`. Independent
+Python references: exact-rational error compensation, exact Hadamard
+transforms and the migration scales. Decisions, results and boundaries are
+in [`R9_PROGRESS.md`](R9_PROGRESS.md).
+
 ## Later milestones (proposed)
 
 The R8–R12 list was approved as a whole on 2026-12-13 ("work through every
 remaining milestone in PLAN.md order"); each milestone's own decisions are
 recorded in its progress file as made without approval.
 
-- **R9 — Quantization methods.** On the same tensors, compare plain
-  round-to-nearest with scale migration between activations and weights
-  (SmoothQuant-style), per-channel scale search (AWQ-style), second-order
-  error compensation (GPTQ-style) and a Hadamard rotation before FP4.
-  Each method gets an independent reference and a stated boundary.
 - **R10 — Attention at low precision.** A 4-bit KV cache; online softmax
   (running maximum and rescaling, as in tiled attention kernels) against
   the two-pass form, with BF16 and FP32 accumulators.
