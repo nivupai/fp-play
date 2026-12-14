@@ -231,6 +231,21 @@ impl KvFormat {
     }
 }
 
+/// One token's K or V (all KV heads, `head_dim` values each) as a KV
+/// cache at `level` stores it, decoded to binary32: the model's own
+/// storage rule, exposed for R10.
+pub fn stored_kv(level: Level, x: &[f32], head_dim: usize) -> Vec<f32> {
+    let format = if let Some(f) = level.micro() {
+        KvFormat::Micro(f)
+    } else if let Some(f) = level.narrow() {
+        KvFormat::Scaled(f)
+    } else {
+        KvFormat::Float(level.storage())
+    };
+    // Every stored value is a binary32 value (or a NaN).
+    format.store(x, head_dim).into_iter().map(|v| v as f32).collect()
+}
+
 #[derive(Clone, Debug)]
 struct QLayer {
     attn_norm: Vec<f32>,
@@ -273,6 +288,12 @@ pub struct Taps {
 pub struct LayerTaps {
     /// Inputs of the Q, K and V projections (the attention norm's output).
     pub attn: Vec<Vec<f32>>,
+    /// The query (all query heads, after RoPE), key and value (all KV
+    /// heads; the key after RoPE) of every token, before the KV cache
+    /// stores them (R10).
+    pub q: Vec<Vec<f32>>,
+    pub k: Vec<Vec<f32>>,
+    pub v: Vec<Vec<f32>>,
     /// Inputs of the output projection (the attention result).
     pub out: Vec<Vec<f32>>,
     /// Inputs of the gate and up projections (the MLP norm's output).
@@ -378,6 +399,11 @@ impl PolicyModel {
                 let v = layer.wv.apply(&n);
                 self.rope.apply(&mut q, pos, d);
                 self.rope.apply(&mut k, pos, d);
+                if let Some(t) = taps.as_mut() {
+                    t.layers[l].q.push(q.clone());
+                    t.layers[l].k.push(k.clone());
+                    t.layers[l].v.push(v.clone());
+                }
                 seq.k[l].extend(self.kv_format.store(&k, d));
                 seq.v[l].extend(self.kv_format.store(&v, d));
                 let mut attn = vec![0.0f32; h];

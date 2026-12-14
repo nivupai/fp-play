@@ -271,15 +271,24 @@ Python references: exact-rational error compensation, exact Hadamard
 transforms and the migration scales. Decisions, results and boundaries are
 in [`R9_PROGRESS.md`](R9_PROGRESS.md).
 
+## R10 — Attention at low precision ✅
+
+One attention head's softmax-weighted sum in an accumulator format (FP32
+or BF16), in the two-pass form and in the online form of tiled kernels (a
+running maximum with rescaling), checked against an independent Python
+`Fraction` reference (`attn/kernel.rs`). The recorded study
+(`results/r10-attention.*`) runs both forms on synthetic score patterns up
+to 4096 keys, and on the trained model's own queries, keys and values with
+the KV cache stored in FP32, BF16, FP8 E4M3, MXFP4 and NVFP4, keys and
+values together and separately. Decisions and results are in
+[`R10_PROGRESS.md`](R10_PROGRESS.md).
+
 ## Later milestones (proposed)
 
 The R8–R12 list was approved as a whole on 2026-12-13 ("work through every
 remaining milestone in PLAN.md order"); each milestone's own decisions are
 recorded in its progress file as made without approval.
 
-- **R10 — Attention at low precision.** A 4-bit KV cache; online softmax
-  (running maximum and rescaling, as in tiled attention kernels) against
-  the two-pass form, with BF16 and FP32 accumulators.
 - **R11 — Bits to tokens per second.** Feed each format's stored bits into
   R5's roofline and R2's step-time model: the decode ceiling per format,
   and speculative decoding (acceptance rate against speedup) in the R2

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — runtime R10: attention at low precision
+
+- New `runtime/src/attn/`: one attention head's softmax-weighted sum in FP32 or BF16, in the two-pass form and the online (tiled, rescaling) form, checked against 306 runs of an exact Python `Fraction` reference (`runtime/scripts/gen_attention_vectors.py`); two planted bugs are caught.
+- New recorded artifact `runtime/results/r10-attention.{json,md}`: both forms on synthetic score patterns up to 4096 keys, and the trained model's attention with the KV cache stored in FP32, BF16, FP8 E4M3, MXFP4 and NVFP4. Earlier recorded results are unchanged.
+
 ## Unreleased — runtime R9: quantization methods
 
 - New `runtime/src/quant/`: round to nearest, scale migration (SmoothQuant-style), per-channel scale search (AWQ-style), second-order error compensation (GPTQ-style) and a Hadamard rotation for MXFP4 and NVFP4, each as an effective matrix, with binary64 linear algebra that is identical on every platform.

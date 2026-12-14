@@ -15,6 +15,7 @@
 //! * [`precision`] — R4: per-layer precision policies for that decoder
 //! * [`dataflow`] — R5: mapping a transformer layer onto a toy accelerator
 //! * [`train`] — R4 completion: a tiny model trained deterministically on a copy task
+//! * [`attn`] — R10: attention at low precision (4-bit KV cache, online softmax)
 //! * [`checkpoint`] — R8: a `.safetensors` reader and per-tensor storage statistics
 //! * [`quant`] — R9: quantization methods for the 4-bit formats, compared on calibration data
 //! * [`sha256`] — SHA-256 for pinning committed binary artifacts
@@ -25,6 +26,7 @@
 /// and `traces` commands refuse to run when it is true.
 pub const PLANTED_BUGS: bool = cfg!(feature = "planted-bugs");
 
+pub mod attn;
 pub mod checkpoint;
 pub mod collectives;
 pub mod cost;
