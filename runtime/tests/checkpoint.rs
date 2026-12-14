@@ -20,7 +20,7 @@ const VECTORS: &str = include_str!("vectors/safetensors.txt");
 #[test]
 fn reader_matches_the_python_files_and_rejects_the_malformed_ones() {
     let (files, tensors, rejected) = vector_check(VECTORS, read_floats).unwrap();
-    assert_eq!((files, tensors, rejected), (16, 32, 26));
+    assert_eq!((files, tensors, rejected), (16, 42, 26));
 }
 
 #[test]
