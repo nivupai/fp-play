@@ -81,8 +81,14 @@ def main():
                 lines.append("skip %s %s %s" % (name, tname, dtype))
         return blob
 
+    def bell():
+        # A bell-shaped value from uniform draws only: the library's normal
+        # generator goes through the platform's math functions and is not
+        # reproducible across machines.
+        return sum(rng.random() for _ in range(4)) - 2
+
     def randf32(n):
-        return b"".join(struct.pack("<f", rng.gauss(0, 1)) for _ in range(n))
+        return b"".join(struct.pack("<f", bell()) for _ in range(n))
 
     def rand_f16(n):
         return b"".join(struct.pack("<H", (rng.getrandbits(1) << 15) | (rng.randint(0, 30) << 10) | rng.getrandbits(10)) for _ in range(n))
@@ -91,7 +97,7 @@ def main():
         return b"".join(struct.pack("<H", (rng.getrandbits(1) << 15) | (rng.randint(0, 254) << 7) | rng.getrandbits(7)) for _ in range(n))
 
     def rand_f64(n):
-        return b"".join(struct.pack("<d", rng.gauss(0, 1) * 2.0 ** rng.randint(-40, 40)) for _ in range(n))
+        return b"".join(struct.pack("<d", bell() * 2.0 ** rng.randint(-40, 40)) for _ in range(n))
 
     base = valid("f32", [("w", "F32", [3, 4], randf32(12)), ("b", "F32", [4], randf32(4))])
     valid("mixed", [
