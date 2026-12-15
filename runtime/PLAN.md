@@ -296,16 +296,18 @@ proposal said: that integration (admission, preemption, cache management
 of rejected tokens, the reference scheduler and golden traces) was not
 done. Decisions and results are in [`R11_PROGRESS.md`](R11_PROGRESS.md).
 
-## Later milestones (proposed)
+## R12 — Hardware ✅
 
-The R8–R12 list was approved as a whole on 2026-12-13 ("work through every
-remaining milestone in PLAN.md order"); each milestone's own decisions are
-recorded in its progress file as made without approval.
-
-- **R12 — Hardware.** A block-scaled dot-product unit in SystemVerilog
-  (FP4 products, shared-scale add, wide accumulator) verified against
-  `precision/micro.rs` and synthesized beside FP Play's four baseline
-  units in the same Nangate45 flow.
+A combinational MXFP4 block dot-product unit in SystemVerilog
+(`rtl/mxfp4/`): the exact dot product of two blocks of 32 FP4 elements,
+the sum of their scale exponents, and one update of a 48-bit fixed-point
+accumulator with overflow and inexact flags. Verified in Verilator against
+20,997 vectors written by the runtime's bit-exact reference
+(`precision/micro_hw.rs`), with a mutation check that requires five broken
+copies of the RTL to be rejected. Mapped to Nangate45 with the same pinned
+library, tools, settings and constraints as the four FP16 units, recorded
+in `rtl/vectors/mxfp4-analysis.json` beside their numbers. Decisions,
+results and boundaries are in [`R12_PROGRESS.md`](R12_PROGRESS.md).
 
 ## Housekeeping
 
