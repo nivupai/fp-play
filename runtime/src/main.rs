@@ -37,8 +37,9 @@ USAGE:
       r7-levels (R7c: MXFP4 and NVFP4 as precision levels on both models)
       and r7-rounding (R7d: element rounding modes and their bias) and
       r8-checkpoint (R8: the trained model through the .safetensors
-      reader, with per-tensor statistics) and r9-quantization (R9: five
-      quantization methods for the 4-bit formats),
+      reader, with per-tensor statistics), r9-quantization (R9: five
+      quantization methods for the 4-bit formats) and r10-attention (R10:
+      softmax kernels and KV-cache formats in one attention head),
       each with its own fixed configuration; the flags above do not apply
       to them.
 
@@ -242,6 +243,7 @@ fn experiment(args: &[String]) -> Result<(), String> {
     let r8 = fp_play_runtime::checkpoint::stats::analyze(
         &fp_play_runtime::checkpoint::safetensors::SafeTensors::parse(&r8_bytes)?,
     )?;
+    let r10 = fp_play_runtime::attn::experiment::run(&Default::default(), &trained);
     let r9 = fp_play_runtime::quant::experiment::run(&Default::default(), &trained)?;
     let r7_rounding = fp_play_runtime::precision::micro_rounding::run(
         &Default::default(),
@@ -334,6 +336,11 @@ fn experiment(args: &[String]) -> Result<(), String> {
             "r7-rounding",
             fp_play_runtime::precision::micro_rounding::to_json(&r7_rounding, &command).to_pretty(),
             fp_play_runtime::precision::micro_rounding::to_markdown(&r7_rounding, &command),
+        ),
+        (
+            "r10-attention",
+            fp_play_runtime::attn::report::to_json(&r10, &command).to_pretty(),
+            fp_play_runtime::attn::report::to_markdown(&r10, &command),
         ),
         (
             "r9-quantization",

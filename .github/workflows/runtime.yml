@@ -32,7 +32,7 @@ jobs:
       - name: Planted-bug tests (compile-time planted-bugs feature; recording commands refuse to run in this build)
         run: |
           cargo clippy --all-targets --locked --features planted-bugs -- -D warnings
-          cargo test --release --locked --features planted-bugs --test planted_build --test serving_kv --test serving_engine --test serving_faults --test decoder_planted --test precision_planted --test dataflow_planted --test association_planted --test train_planted --test narrow_planted --test micro_planted --test micro_levels_planted --test micro_rounding_planted --test checkpoint_planted --test quant_planted
+          cargo test --release --locked --features planted-bugs --test planted_build --test serving_kv --test serving_engine --test serving_faults --test decoder_planted --test precision_planted --test dataflow_planted --test association_planted --test train_planted --test narrow_planted --test micro_planted --test micro_levels_planted --test micro_rounding_planted --test checkpoint_planted --test quant_planted --test attention_planted
       - name: Independent Python Fraction vectors are current
         run: |
           python3 -I scripts/gen_sum_vectors.py > /tmp/exact-sums.txt
@@ -73,6 +73,10 @@ jobs:
         run: |
           python3 -I scripts/gen_quant_vectors.py > /tmp/quant.txt
           cmp /tmp/quant.txt tests/vectors/quant.txt
+      - name: Independent Python attention-kernel reference is current
+        run: |
+          python3 -I scripts/gen_attention_vectors.py > /tmp/attention.txt
+          cmp /tmp/attention.txt tests/vectors/attention.txt
       - name: Trained weights match the pinned SHA-256 (independent hashlib check; the tests above retrain and compare)
         run: |
           pinned=$(sed -n 's/^pub const TRAINED_WEIGHTS_SHA256: &str = "\([0-9a-f]*\)";$/\1/p' src/train/mod.rs)
