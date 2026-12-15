@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — runtime R11: from stored bits to tokens per second
+
+- New `runtime/src/throughput/`: stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4 for the 8B-class serving model, R2's step-time model with those bits (equal to R2's own at BF16), R5's roofline bound per format, and a speculative-decoding simulation (acceptance rate against speedup). Speculative decoding is not integrated into R2's scheduler.
+- New recorded artifact `runtime/results/r11-throughput.{json,md}`. Checked against Python bit counts, step times and the closed-form expected tokens per round (`runtime/scripts/gen_throughput_vectors.py`); two planted bugs are caught. Earlier recorded results are unchanged.
+
 ## Unreleased — runtime R10: attention at low precision
 
 - New `runtime/src/attn/`: one attention head's softmax-weighted sum in FP32 or BF16, in the two-pass form and the online (tiled, rescaling) form, checked against 306 runs of an exact Python `Fraction` reference (`runtime/scripts/gen_attention_vectors.py`); two planted bugs are caught.

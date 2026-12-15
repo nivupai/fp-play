@@ -18,6 +18,7 @@
 //! * [`attn`] — R10: attention at low precision (4-bit KV cache, online softmax)
 //! * [`checkpoint`] — R8: a `.safetensors` reader and per-tensor storage statistics
 //! * [`quant`] — R9: quantization methods for the 4-bit formats, compared on calibration data
+//! * [`throughput`] — R11: stored bits to tokens per second, and speculative decoding
 //! * [`sha256`] — SHA-256 for pinning committed binary artifacts
 //! * [`ui_export`] — R6: data for the FP Play `#collectives` workspace
 
@@ -47,5 +48,6 @@ pub mod shard_experiment;
 pub mod shard_tree;
 pub mod sweep;
 pub mod tensor_parallel;
+pub mod throughput;
 pub mod train;
 pub mod ui_export;
