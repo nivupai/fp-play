@@ -1,8 +1,8 @@
 name: Runtime trained model (slow)
 
-# Retrains the copy-task model and reruns R3, R4 and R7c on it, comparing
+# Retrains the copy-task model and reruns R3, R4, R7c and R9 on it, comparing
 # every byte of results/r4-training.*, r4-trained-weights.bin, r3-trained.*,
-# r4-trained.* and r7-levels.* with a fresh run. These tests are #[ignore]d in the normal
+# r4-trained.*, r7-levels.* and r9-quantization.* with a fresh run. These tests are #[ignore]d in the normal
 # runtime job (which still checks the committed weights' SHA-256) and run
 # here when the code they execute changes, or on request.
 
@@ -15,6 +15,7 @@ on:
       - 'runtime/rust-toolchain.toml'
       - 'runtime/src/train/**'
       - 'runtime/src/precision/**'
+      - 'runtime/src/quant/**'
       - 'runtime/src/decoder/**'
       - 'runtime/src/serving/**'
       - 'runtime/src/collectives.rs'
@@ -29,9 +30,11 @@ on:
       - 'runtime/results/r4-trained*'
       - 'runtime/results/r3-trained.*'
       - 'runtime/results/r7-levels.*'
+      - 'runtime/results/r9-quantization.*'
       - 'runtime/tests/train_experiment.rs'
       - 'runtime/tests/trained_experiment.rs'
       - 'runtime/tests/levels_experiment.rs'
+      - 'runtime/tests/quant_experiment.rs'
   pull_request:
     paths:
       - '.github/workflows/runtime-trained.yml'
@@ -40,6 +43,7 @@ on:
       - 'runtime/rust-toolchain.toml'
       - 'runtime/src/train/**'
       - 'runtime/src/precision/**'
+      - 'runtime/src/quant/**'
       - 'runtime/src/decoder/**'
       - 'runtime/src/serving/**'
       - 'runtime/src/collectives.rs'
@@ -54,9 +58,11 @@ on:
       - 'runtime/results/r4-trained*'
       - 'runtime/results/r3-trained.*'
       - 'runtime/results/r7-levels.*'
+      - 'runtime/results/r9-quantization.*'
       - 'runtime/tests/train_experiment.rs'
       - 'runtime/tests/trained_experiment.rs'
       - 'runtime/tests/levels_experiment.rs'
+      - 'runtime/tests/quant_experiment.rs'
   workflow_dispatch:
 
 permissions:
@@ -79,4 +85,4 @@ jobs:
           rustup show active-toolchain | grep -F "$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)-"
           cargo --version
       - name: Retrain and rerun; every recorded byte must match
-        run: cargo test --release --locked --test train_experiment --test trained_experiment --test levels_experiment -- --include-ignored
+        run: cargo test --release --locked --test train_experiment --test trained_experiment --test levels_experiment --test quant_experiment -- --include-ignored

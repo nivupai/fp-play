@@ -148,7 +148,7 @@ pub fn load_trained(bytes: &[u8]) -> Result<MasterWeights, String> {
 }
 
 /// Run `f` on every item on the available cores; results keep item order.
-fn parallel<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
+pub(crate) fn parallel<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
     let next = AtomicUsize::new(0);
     let slots: Mutex<Vec<Option<R>>> = Mutex::new(items.iter().map(|_| None).collect());
     let workers = std::thread::available_parallelism()
