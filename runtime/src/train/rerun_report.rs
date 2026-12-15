@@ -301,7 +301,7 @@ pub fn r3_to_json(r: &R3Rerun, command: &str) -> Json {
     ])
 }
 
-fn sci(x: f64) -> String {
+pub(super) fn sci(x: f64) -> String {
     if x == 0.0 {
         "0".into()
     } else {
@@ -490,14 +490,14 @@ fn r4_models(r: &R4Rerun) -> [(&'static str, &PrecisionResult); 2] {
     [(MODELS[0], &r.random), (MODELS[1], &r.trained)]
 }
 
-fn uniform(p: &PrecisionResult, level: Level) -> &PolicyRun {
+pub(super) fn uniform(p: &PrecisionResult, level: Level) -> &PolicyRun {
     p.runs
         .iter()
         .find(|x| x.kind == Kind::Uniform(level))
         .expect("every level has a uniform run")
 }
 
-fn one_site(p: &PrecisionResult, site: Site, level: Level) -> Option<&PolicyRun> {
+pub(super) fn one_site(p: &PrecisionResult, site: Site, level: Level) -> Option<&PolicyRun> {
     p.runs.iter().find(|x| x.kind == Kind::OneSite(site, level))
 }
 

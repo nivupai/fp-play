@@ -27,6 +27,10 @@ pub struct PrecisionConfig {
     pub prompt_set: Option<Vec<Vec<u32>>>,
     /// The levels below FP32 that the uniform and one-site policies use.
     pub lower_levels: Vec<Level>,
+    /// Include R4's two mixed BF16 / FP16 policies.
+    pub mixed: bool,
+    /// Further policies, reported as [`Kind::Mixed`].
+    pub extra: Vec<Policy>,
 }
 
 impl Default for PrecisionConfig {
@@ -40,6 +44,8 @@ impl Default for PrecisionConfig {
             weights: None,
             prompt_set: None,
             lower_levels: Level::LOW.to_vec(),
+            mixed: true,
+            extra: Vec::new(),
         }
     }
 }
@@ -69,6 +75,10 @@ impl PrecisionConfig {
                 }
                 out.push((Kind::OneSite(site, level), Policy::only(layers, site, level)));
             }
+        }
+        out.extend(self.extra.iter().cloned().map(|p| (Kind::Mixed, p)));
+        if !self.mixed {
+            return out;
         }
         let mut a = Policy::uniform(layers, Level::Bf16);
         for l in 0..layers {

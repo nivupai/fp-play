@@ -6,6 +6,7 @@
 - Exhaustive checks over all 16 and all 256 patterns and every midpoint; independent Python `Fraction` vectors for whole blocks and tensors (`runtime/scripts/gen_micro_vectors.py`, compared in CI). Three planted bugs, each caught.
 - New recorded artifact `runtime/results/r7-microscaling.{json,md}`: the error of every weight matrix (random and trained) stored in FP8 E4M3, MXFP4 and NVFP4, and how far one outlier reaches inside a block. Earlier recorded results are unchanged.
 - `runtime/PLAN.md` lists the proposed inference milestones R8–R12.
+- R7c: `mxfp4` and `nvfp4` are precision levels for every site (`runtime/src/precision/micro_levels.rs`): exact block-pair dot products with one rounding per accumulator update, checked against 610 independent Python `Fraction` vectors, with two planted bugs caught. New recorded artifact `runtime/results/r7-levels.{json,md}` reruns R4's logit-drift study on both models.
 
 ## Unreleased — cleanup
 

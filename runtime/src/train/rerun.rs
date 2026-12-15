@@ -110,6 +110,17 @@ pub const R4_PROMPTS: usize = 8;
 const R4_PROMPT_SEED: u64 = 0x0004_c09e_0001;
 
 fn precision_config(model: DecoderConfig, w: MasterWeights, prompts: &[Vec<u32>]) -> PrecisionConfig {
+    levels_config(model, w, prompts, Level::EVERY[1..].to_vec(), true, Vec::new())
+}
+
+fn levels_config(
+    model: DecoderConfig,
+    w: MasterWeights,
+    prompts: &[Vec<u32>],
+    lower_levels: Vec<Level>,
+    mixed: bool,
+    extra: Vec<Policy>,
+) -> PrecisionConfig {
     PrecisionConfig {
         model,
         prompt_seed: R4_PROMPT_SEED,
@@ -118,7 +129,9 @@ fn precision_config(model: DecoderConfig, w: MasterWeights, prompts: &[Vec<u32>]
         continuation: TASK.len,
         weights: Some(Arc::new(w)),
         prompt_set: Some(prompts.to_vec()),
-        lower_levels: Level::EVERY[1..].to_vec(),
+        lower_levels,
+        mixed,
+        extra,
     }
 }
 
@@ -132,6 +145,39 @@ fn copy_correct(model: DecoderConfig, w: &MasterWeights, prompts: &[Vec<u32>], s
 }
 
 pub fn run_r4(trained: &MasterWeights) -> Result<R4Rerun, String> {
+    run_levels(trained, precision_config)
+}
+
+/// The levels of the R7c study below FP32: R4's FP8 E4M3 as the 8-bit
+/// yardstick, then the two 4-bit block-scaled levels.
+pub const R7_LEVELS: [Level; 3] = [Level::Fp8E4M3, Level::Mxfp4, Level::Nvfp4];
+
+/// The R7c mixed policies: each 4-bit level everywhere except the tied
+/// embedding and output head, which stay at FP8 E4M3.
+pub fn r7_mixed(layers: usize) -> Vec<Policy> {
+    Level::MICRO
+        .iter()
+        .map(|&level| {
+            let mut p = Policy::uniform(layers, level);
+            p.set(crate::precision::policy::Site::Head, Level::Fp8E4M3);
+            p.name = format!("{} everywhere, embedding and head at fp8-e4m3", level.name());
+            p
+        })
+        .collect()
+}
+
+/// R7c: R4's logit-drift study with the 4-bit block-scaled levels, on the
+/// same prompts and the same two models as [`run_r4`] (results/r7-levels.*).
+pub fn run_r7_levels(trained: &MasterWeights) -> Result<R4Rerun, String> {
+    run_levels(trained, |model, w, prompts| {
+        levels_config(model, w, prompts, R7_LEVELS.to_vec(), false, r7_mixed(model.layers))
+    })
+}
+
+fn run_levels(
+    trained: &MasterWeights,
+    config: impl Fn(DecoderConfig, MasterWeights, &[Vec<u32>]) -> PrecisionConfig,
+) -> Result<R4Rerun, String> {
     let symbols = TASK.batch(R4_PROMPT_SEED, 0, R4_PROMPTS);
     let prompts: Vec<Vec<u32>> = symbols.iter().map(|s| TASK.prompt(s)).collect();
     let tiny = DecoderConfig::TINY;
@@ -140,8 +186,8 @@ pub fn run_r4(trained: &MasterWeights) -> Result<R4Rerun, String> {
         copy_correct(tiny, &random_w, &prompts, &symbols),
         copy_correct(DecoderConfig::TRAINED, trained, &prompts, &symbols),
     );
-    let random = run_precision(&precision_config(tiny, random_w, &prompts))?;
-    let trained = run_precision(&precision_config(DecoderConfig::TRAINED, trained.clone(), &prompts))?;
+    let random = run_precision(&config(tiny, random_w, &prompts))?;
+    let trained = run_precision(&config(DecoderConfig::TRAINED, trained.clone(), &prompts))?;
     Ok(R4Rerun {
         symbols,
         random,

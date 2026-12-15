@@ -416,8 +416,34 @@ decodes it again. It measures stored weights only; the model is not run.
   (0.696). FP8 with one scale for the 32 values stays at 0.026 up to an
   outlier of 1024.
 
-Not done yet: 4-bit levels in the R4 forward pass (so no logit drift is
-reported for them), other rounding modes, and an app view. See `PLAN.md`.
+#### R7c: the 4-bit formats as levels
+
+`precision/micro_levels.rs` makes `mxfp4` and `nvfp4` precision levels for
+every site. Weights are stored as above; the activation vector entering a
+product is converted the same way; each pair of aligned blocks contributes
+the **exact** dot product of its 4-bit elements, scaled by the two block
+scales and added to a binary32 accumulator with one rounding. NVFP4 then
+applies its two tensor scales. The KV cache stores each token's K and V as
+MXFP4 blocks or as one NVFP4 tensor. This product is this project's
+definition, checked against 610 independent Python `Fraction` vectors
+(`scripts/gen_micro_dot_vectors.py`); it is not a model of a vendor kernel.
+
+The recorded study ([results/r7-levels.md](results/r7-levels.md)) reruns
+R4's logit-drift experiment on the same prompts and both models:
+
+- **Trained model, every site at one level:** mean KL against FP32 is
+  2.04e-5 for FP8 E4M3, 6.00e-4 for NVFP4 and 1.70e-2 for MXFP4. Top-1
+  agreement stays 192 of 192 and no greedy continuation changes.
+- **Random weights:** mean KL 1.13e-2, 1.47e-1 and 1.96e-1; all 8 greedy
+  continuations change at both 4-bit levels.
+- **Most sensitive site, trained model:** the KV cache for MXFP4 (3.22e-3
+  alone, against 6.50e-5 for NVFP4), the embedding and head for NVFP4.
+
+Nothing is calibrated or retrained, and the trained model solves a
+synthetic copy task: these are uncorrected round-to-nearest baselines, not
+the 4-bit sensitivity of a language model.
+
+Not done yet: other rounding modes and an app view. See `PLAN.md`.
 
 ### A model trained deterministically in the repo
 

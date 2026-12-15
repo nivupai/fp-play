@@ -1,5 +1,6 @@
 //! Per-site precision levels and policies.
 
+use super::micro::Micro;
 use super::narrow::Narrow;
 use crate::format::Format;
 
@@ -24,6 +25,14 @@ pub enum Level {
     Fp8E5M2,
     /// INT8 storage with scales, exact integer accumulation.
     Int8,
+    /// MXFP4 storage (FP4 E2M1 in blocks of 32 with a power-of-two scale),
+    /// exact block dot products, FP32 accumulation across blocks
+    /// ([`super::micro_levels`]).
+    Mxfp4,
+    /// NVFP4 storage (FP4 E2M1 in blocks of 16 with an FP8 E4M3 scale and a
+    /// binary32 tensor scale), exact block dot products, FP32 accumulation
+    /// across blocks.
+    Nvfp4,
 }
 
 impl Level {
@@ -43,8 +52,14 @@ impl Level {
         Level::Int8,
     ];
 
+    /// The 4-bit block-scaled levels (R7c). Not part of [`Self::EVERY`],
+    /// which the recorded R4 artifacts iterate.
+    pub const MICRO: [Level; 2] = [Level::Mxfp4, Level::Nvfp4];
+
     pub const fn name(self) -> &'static str {
         match self {
+            Level::Mxfp4 => "mxfp4",
+            Level::Nvfp4 => "nvfp4",
             Level::Fp32 => "fp32",
             Level::Bf16 => "bf16",
             Level::Bf16Acc => "bf16-acc",
@@ -66,6 +81,15 @@ impl Level {
         }
     }
 
+    /// The 4-bit block-scaled format of a micro level.
+    pub const fn micro(self) -> Option<Micro> {
+        match self {
+            Level::Mxfp4 => Some(Micro::Mxfp4),
+            Level::Nvfp4 => Some(Micro::Nvfp4),
+            _ => None,
+        }
+    }
+
     /// The storage format of a floating-point level. Panics for the scaled
     /// levels, which store [`Self::narrow`] values with scales.
     pub const fn storage(self) -> Format {
@@ -73,15 +97,24 @@ impl Level {
             Level::Fp32 => Format::Fp32,
             Level::Bf16 | Level::Bf16Acc => Format::Bf16,
             Level::Fp16 | Level::Fp16Acc => Format::Fp16,
-            Level::Fp8E4M3 | Level::Fp8E5M2 | Level::Int8 => panic!("scaled levels have no float storage format"),
+            Level::Fp8E4M3 | Level::Fp8E5M2 | Level::Int8 | Level::Mxfp4 | Level::Nvfp4 => {
+                panic!("scaled levels have no float storage format")
+            }
         }
     }
 
-    /// The accumulator format (FP32 for the scaled FP8 levels; INT8
+    /// The accumulator format (FP32 for the scaled FP8 and FP4 levels; INT8
     /// accumulates exactly in integers and is converted once to FP32).
     pub const fn accumulator(self) -> Format {
         match self {
-            Level::Fp32 | Level::Bf16 | Level::Fp16 | Level::Fp8E4M3 | Level::Fp8E5M2 | Level::Int8 => Format::Fp32,
+            Level::Fp32
+            | Level::Bf16
+            | Level::Fp16
+            | Level::Fp8E4M3
+            | Level::Fp8E5M2
+            | Level::Int8
+            | Level::Mxfp4
+            | Level::Nvfp4 => Format::Fp32,
             Level::Bf16Acc => Format::Bf16,
             Level::Fp16Acc => Format::Fp16,
         }

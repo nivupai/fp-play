@@ -19,6 +19,7 @@
 //! by the documented experiment command, and CI retrains and compares both.
 
 pub mod checks;
+pub mod levels_report;
 pub mod net;
 pub mod real;
 pub mod report;
