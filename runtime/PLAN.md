@@ -231,8 +231,11 @@ stored quantity, independent vectors.
   per block pair (`precision/micro_levels.rs`, checked against independent
   Python `Fraction` vectors), and R4's logit-drift study rerun on both
   models: `results/r7-levels.*`.
-- **R7d, rounding modes.** Round toward zero and seeded stochastic
-  rounding for the element conversion, with the bias of each measured.
+- ✅ **R7d, rounding modes.** Round toward zero and seeded stochastic
+  rounding for the element conversion (`Rounding` in `precision/micro.rs`),
+  checked against independent Python vectors and a frequency test, with
+  the bias of each measured on every weight matrix:
+  `results/r7-rounding.*`.
 - **R7e, app.** A block explorer in the FP Play app (type 16 or 32 values,
   see the scale, the patterns and what one outlier does) and the R7
   results in the `#precision` workspace.
