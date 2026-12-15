@@ -34,7 +34,7 @@ export interface PrecisionSource {
   runs: PolicyRow[]
 }
 
-function parseRuns(
+export function parseRuns(
   source: string,
   list: unknown,
 ): { sites: string[]; runs: PolicyRow[] } {

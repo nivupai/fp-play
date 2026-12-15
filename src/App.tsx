@@ -14,6 +14,7 @@ import { Roadmap } from './components/Roadmap'
 import { HardwareDatapathEntry } from './components/datapath/HardwareDatapathEntry'
 import { HardwareAnalysisEntry } from './components/hardware/HardwareAnalysisEntry'
 import { CollectivesEntry } from './components/collectives/CollectivesEntry'
+import { MicroscalingEntry } from './components/microscaling/MicroscalingEntry'
 import {
   DataflowEntry,
   DecodeEntry,
@@ -44,6 +45,7 @@ export default function App() {
         <ServingEntry />
         <DecodeEntry />
         <PrecisionEntry />
+        <MicroscalingEntry />
         <DataflowEntry />
         <Roadmap />
         <section
@@ -81,6 +83,7 @@ export default function App() {
         <a href="#serving">Serving</a>
         <a href="#decode">Decode</a>
         <a href="#precision">Precision policies</a>
+        <a href="#blocks">Block scaling</a>
         <a href="#dataflow">Dataflow</a>
         <a href="#main">Back to top ↑</a>
       </footer>

@@ -236,9 +236,10 @@ stored quantity, independent vectors.
   checked against independent Python vectors and a frequency test, with
   the bias of each measured on every weight matrix:
   `results/r7-rounding.*`.
-- **R7e, app.** A block explorer in the FP Play app (type 16 or 32 values,
-  see the scale, the patterns and what one outlier does) and the R7
-  results in the `#precision` workspace.
+- ✅ **R7e, app.** A block explorer in the FP Play app at `#blocks` (type
+  up to 32 values, see the scale, the patterns and what one outlier does),
+  with its own exact TypeScript conversion checked against the Python
+  vectors, and the R7 results in the `#precision` workspace.
 
 Decisions and checks are in [`R7_PROGRESS.md`](R7_PROGRESS.md).
 
