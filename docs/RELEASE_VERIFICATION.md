@@ -317,6 +317,15 @@ these captures. The script measured, for all twenty, that the page has no
 horizontal overflow. Wide tables scroll inside their own box. No console errors or failed requests
 occurred.
 
+### Brutalist redesign
+
+Recorded in [`REDESIGN.md`](REDESIGN.md): axe-core 4.14.0 with every rule
+on all 19 pages at 1280 and 390 px in both themes (76 audits, 0
+violations), no page-level overflow or console errors, and a keyboard
+check of the bit cells, all in headless Chromium build 1259 on the
+production build. The screenshots below this section's siblings in
+`docs/images/verification/` show the design before the redesign.
+
 ### Block-scaling workspace (runtime R7e)
 
 Checked separately on the R7e branch with the production preview in headless
