@@ -243,14 +243,26 @@ stored quantity, independent vectors.
 
 Decisions and checks are in [`R7_PROGRESS.md`](R7_PROGRESS.md).
 
-## Later milestones (proposed, not started)
+## R8 — Real checkpoints ✅
 
-Each needs its own plan and approval before work starts.
+A dependency-free `.safetensors` reader (`checkpoint/safetensors.rs`: an
+8-byte header length, a strict JSON header, raw little-endian tensors;
+F32, F16, BF16 and F64 read as binary32) with the format's validation
+rules, and per-tensor statistics (`checkpoint/stats.rs`): RMS, tails, a
+magnitude histogram, outlier rows and columns, and R7b's storage study.
+`fp-play-runtime checkpoint --file PATH` runs it on a file supplied
+locally; neither the file nor its report is committed. The recorded
+artifact `results/r8-checkpoint.*` is the same analysis of the
+repository's own trained model, written to the container in memory and
+read back. Decisions, checks and a local run on an open 135M-parameter
+model are in [`R8_PROGRESS.md`](R8_PROGRESS.md).
 
-- **R8 — Real checkpoints.** A dependency-free `.safetensors` reader
-  (JSON header and raw little-endian tensors) so R7b's storage study and
-  per-layer statistics (histograms, outlier channels) run on a small open
-  model. The checkpoint is supplied locally, never committed.
+## Later milestones (proposed)
+
+The R8–R12 list was approved as a whole on 2026-12-13 ("work through every
+remaining milestone in PLAN.md order"); each milestone's own decisions are
+recorded in its progress file as made without approval.
+
 - **R9 — Quantization methods.** On the same tensors, compare plain
   round-to-nearest with scale migration between activations and weights
   (SmoothQuant-style), per-channel scale search (AWQ-style), second-order

@@ -15,6 +15,7 @@
 //! * [`precision`] — R4: per-layer precision policies for that decoder
 //! * [`dataflow`] — R5: mapping a transformer layer onto a toy accelerator
 //! * [`train`] — R4 completion: a tiny model trained deterministically on a copy task
+//! * [`checkpoint`] — R8: a `.safetensors` reader and per-tensor storage statistics
 //! * [`sha256`] — SHA-256 for pinning committed binary artifacts
 //! * [`ui_export`] — R6: data for the FP Play `#collectives` workspace
 
@@ -23,6 +24,7 @@
 /// and `traces` commands refuse to run when it is true.
 pub const PLANTED_BUGS: bool = cfg!(feature = "planted-bugs");
 
+pub mod checkpoint;
 pub mod collectives;
 pub mod cost;
 pub mod dataflow;
