@@ -1,0 +1,18 @@
+design -reset
+read_verilog -sv mxfp4/src/mxfp4_block_dot.sv mxfp4/src/mxfp4_accumulate.sv mxfp4/src/mxfp4_dot_unit.sv
+synth -top mxfp4_block_dot -noabc
+check -assert
+select -assert-none t:$dlatch t:$adlatch t:$dff t:$adff t:$_DLATCH_* t:$_DFF_*
+stat
+design -reset
+read_verilog -sv mxfp4/src/mxfp4_block_dot.sv mxfp4/src/mxfp4_accumulate.sv mxfp4/src/mxfp4_dot_unit.sv
+synth -top mxfp4_accumulate -noabc
+check -assert
+select -assert-none t:$dlatch t:$adlatch t:$dff t:$adff t:$_DLATCH_* t:$_DFF_*
+stat
+design -reset
+read_verilog -sv mxfp4/src/mxfp4_block_dot.sv mxfp4/src/mxfp4_accumulate.sv mxfp4/src/mxfp4_dot_unit.sv
+synth -top mxfp4_dot_unit -flatten -noabc
+check -assert
+select -assert-none t:$dlatch t:$adlatch t:$dff t:$adff t:$_DLATCH_* t:$_DFF_*
+stat

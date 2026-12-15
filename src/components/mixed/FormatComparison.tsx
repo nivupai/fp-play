@@ -27,7 +27,7 @@ export function FormatComparison() {
       aria-labelledby="formats-heading"
     >
       <header className="explorer-header mixed-header">
-        <p className="eyebrow">05 / REPRESENTATION ACROSS FORMATS</p>
+        <p className="eyebrow">REPRESENTATION ACROSS FORMATS</p>
         <h2 id="formats-heading">Format Comparison</h2>
         <p className="muted">
           Exponent width buys range. Significand width buys precision. All

@@ -75,6 +75,7 @@ export function Landing() {
                 <a href="#serving">Serving</a>
                 <a href="#decode">Decode</a>
                 <a href="#precision">Precision</a>
+                <a href="#blocks">Block scaling</a>
                 <a href="#dataflow">Dataflow</a>
               </span>
             </div>
@@ -166,6 +167,7 @@ export function Landing() {
         <a href="#serving">Serving simulator →</a>
         <a href="#decode">Does sharding change the tokens? →</a>
         <a href="#precision">Per-layer precision and a trained model →</a>
+        <a href="#blocks">MXFP4 and NVFP4, block by block →</a>
         <a href="#dataflow">A layer on a toy accelerator →</a>
         <a href={`${repository}/blob/main/docs/RUNTIME_CASE_STUDY.md`}>
           Runtime case study →

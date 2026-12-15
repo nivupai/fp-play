@@ -34,6 +34,10 @@ jobs:
         run: make -C rtl -f mul-fma.mk test
       - name: Multiply and FMA directed waveform
         run: make -C rtl -f mul-fma.mk waveform
+      - name: MXFP4 block dot-product unit against the runtime's vectors
+        run: make -C rtl -f mxfp4.mk test
+      - name: MXFP4 unit mutation check (every broken copy must be rejected)
+        run: make -C rtl -f mxfp4.mk mutants
       - name: Install pinned synthesis toolchain
         env:
           OSS_CAD_SHA256: f33dc250de5e3d2b4325c32dafc695c44e4f19cdc1e3bdb1fea7c78a7c5daa0a
@@ -51,3 +55,5 @@ jobs:
           esac
       - name: Generic synthesis sanity checks
         run: make -C rtl -f mul-fma.mk synth YOSYS="$RUNNER_TEMP/oss-cad-suite/bin/yosys"
+      - name: MXFP4 unit generic synthesis sanity checks
+        run: make -C rtl -f mxfp4.mk synth YOSYS="$RUNNER_TEMP/oss-cad-suite/bin/yosys"

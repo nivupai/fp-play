@@ -443,7 +443,159 @@ Nothing is calibrated or retrained, and the trained model solves a
 synthetic copy task: these are uncorrected round-to-nearest baselines, not
 the 4-bit sensitivity of a language model.
 
-Not done yet: other rounding modes and an app view. See `PLAN.md`.
+#### R7d: rounding modes
+
+The element conversion also runs toward zero and with seeded stochastic
+rounding (`Rounding` in `precision/micro.rs`): between its two neighbours
+a quotient goes up with probability exactly (q − lo) ÷ (hi − lo). Scales
+are unchanged. Checked against independent Python vectors (truncation and
+the exact probabilities) and a 1.6-million-draw frequency test.
+[results/r7-rounding.md](results/r7-rounding.md) measures the bias on
+every weight matrix:
+
+- **Toward zero** shrinks the trained weights by 18.75% (MXFP4) and 18.39%
+  (NVFP4) of their total magnitude; nearest even by 1.54% and 0.73%.
+- **Stochastic** costs 1.38× and 1.44× nearest even's RMS error in one
+  conversion, but the mean of 16 draws has 4.00× less error over the
+  unsaturated weights, as an unbiased rounding should. Saturated weights
+  do not average away: over all weights the gain is 2.87× for MXFP4.
+
+Stored weights only: no model is run and nothing is trained with these
+modes.
+
+### R8: real checkpoints
+
+`checkpoint/` reads `.safetensors` files with no dependency: an 8-byte
+header length, a strict JSON header (parsed by a small parser written
+here) and raw little-endian tensors. It enforces the format's rules
+before touching a tensor (header size, unique names, known dtypes, sizes
+that match shapes, tensors that tile the data buffer exactly) and reads
+F32, F16, BF16 and F64 as binary32.
+
+```
+cargo run --release -- checkpoint --file /path/to/model.safetensors --out /tmp/report
+```
+
+prints, for every matrix, its RMS, tails (fourth-moment ratio), outlier
+rows and columns, and R7b's storage error in FP8 E4M3, MXFP4 and NVFP4.
+The file and the report stay local. The recorded artifact
+([results/r8-checkpoint.md](results/r8-checkpoint.md)) is the same
+analysis of this repository's trained model after a round trip through
+the container; its storage tallies equal R7b's bit for bit.
+
+Checked against 16 valid and 26 malformed files written independently by
+`scripts/gen_safetensors_vectors.py` (Python `struct` and `json`), with
+two planted reader bugs caught. A local run on an open 135M-parameter
+BF16 model is described in [`R8_PROGRESS.md`](R8_PROGRESS.md); no model is
+run and nothing is calibrated.
+
+### R9: quantization methods
+
+`quant/` compares five ways of choosing a matrix's stored 4-bit values,
+each written as the effective matrix it applies to the original
+activation: plain round to nearest; scale migration (SmoothQuant-style);
+a per-channel scale search (AWQ-style); second-order error compensation
+(GPTQ-style); and a Hadamard rotation. Calibration data are the inputs of
+every matrix product of the FP32 model on 24 copy sequences; evaluation
+is on 16 others. Because the trained model has no outlier channels (R8),
+the study also runs a variant with a few norm gains multiplied by 16 and
+the matching weight columns divided by 16, whose FP32 logits are
+bit-identical.
+
+Mean KL against the unquantized model with every matrix replaced
+([results/r9-quantization.md](results/r9-quantization.md)):
+
+| Model   | Format | rtn     | scale-migration | scale-search | error-compensation | hadamard |
+| ------- | ------ | ------- | --------------- | ------------ | ------------------ | -------- |
+| trained | mxfp4  | 2.85e-4 | 3.12e-4         | 2.86e-4      | 1.18e-4            | 3.57e-4  |
+| trained | nvfp4  | 1.55e-4 | 1.35e-4         | 1.36e-4      | 7.06e-5            | 1.40e-4  |
+| skewed  | mxfp4  | 5.61e-4 | 3.12e-4         | 3.08e-4      | 2.26e-4            | 2.61e-3  |
+| skewed  | nvfp4  | 2.79e-4 | 1.35e-4         | 1.37e-4      | 1.29e-4            | 1.04e-3  |
+
+Error compensation is lowest everywhere. The scale methods undo the
+constructed skew; rotating the weights alone makes it worse. The
+error-compensation code is checked against 60 cases computed in exact
+rational arithmetic by `scripts/gen_quant_vectors.py`.
+
+These are simplified forms of the published methods on one small model
+and a synthetic task, weights only; see
+[`R9_PROGRESS.md`](R9_PROGRESS.md) for every boundary.
+
+### R10: attention at low precision
+
+`attn/kernel.rs` computes one attention head's softmax-weighted sum in an
+accumulator format (FP32 or BF16) in two forms: two-pass (maximum,
+exponentials, sum, quotients, weighted sum) and the online form of tiled
+kernels (a running maximum, with the partial sums rescaled when it
+grows). Both are checked against 306 runs of an exact Python `Fraction`
+reference. [results/r10-attention.md](results/r10-attention.md):
+
+- **FP32 kernels** stay within 3.84e-6 of a binary64 reference on every
+  synthetic input up to 4096 keys, including scores that force a rescale
+  at every tile.
+- **BF16 accumulation** cannot count past 256: with equal scores the
+  error is 2.79e-2 at 256 keys, 3.00 at 1024 and 13.8 at 4096, in both
+  forms.
+- **A low-precision KV cache** in the trained model (12,544 head
+  evaluations): output error 5.40e-3 for BF16, 4.80e-2 for FP8 E4M3,
+  1.82e-1 for NVFP4 and 3.10e-1 for MXFP4. Most of the 4-bit error comes
+  from the keys, which change the highest-scoring key in 362 (NVFP4) and
+  770 (MXFP4) evaluations.
+
+One head at a time, contexts of at most 49 keys in the model part, and
+`exp` is the crate's deterministic function rounded once, not a correctly
+rounded one; see [`R10_PROGRESS.md`](R10_PROGRESS.md).
+
+### R11: from stored bits to tokens per second
+
+`throughput/` counts the stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4
+for R2's 8B-class model matrix by matrix and feeds them into R2's
+step-time model (equal to R2's own at BF16) and R5's roofline bound.
+Only memory traffic and capacity change with the format; the device's
+FLOP rate is not scaled. [results/r11-throughput.md](results/r11-throughput.md):
+
+- **Decode ceiling, batch 1:** 197 tokens/s in BF16, 695 in NVFP4, 735 in
+  MXFP4. The step is memory-bound and nearly all weights.
+- **At batch 256** FP8 and both 4-bit formats are compute-bound at the
+  same 25,680 tokens/s: fewer bits stop helping.
+- **Capacity:** 55 sequences of 8192 tokens on one 80 GB device in BF16,
+  235 in NVFP4, 251 in MXFP4.
+- **Speculative decoding** (acceptance rate is an input): up to 5.34× at
+  batch 1 in BF16; in NVFP4 at batch 64, where decoding is already
+  compute-bound, no cell of the grid beats ordinary decoding.
+
+Device constants are illustrative. The speculative study is a decode
+loop on R2's step-time model, not a policy inside R2's scheduler; see
+[`R11_PROGRESS.md`](R11_PROGRESS.md).
+
+### R12: an MXFP4 block dot-product unit in RTL
+
+`rtl/mxfp4/` holds a combinational SystemVerilog unit: the exact dot
+product of two blocks of 32 FP4 elements (a signed integer in quarter
+units), the sum of the two scale exponents, and one update of a 48-bit
+fixed-point accumulator with overflow and inexact flags. Its expected
+values come from this crate (`precision/micro_hw.rs`, written out by
+`cargo run --release -- hw-vectors`).
+
+```
+make -C rtl -f mxfp4.mk test      # 20,997 vectors in Verilator
+make -C rtl -f mxfp4.mk mutants   # five broken copies must be rejected
+```
+
+Mapped to Nangate45 with the same pinned tools, settings and constraints
+as the FP16 units (`rtl/vectors/mxfp4-analysis.json`): 5,193 cells, cell
+area 5828.592, 7.513 ns input to output with ideal interconnect
+(the FP16 fused multiply–add: 3,221 cells, 3588.074, 4.179512 ns). Cell
+area is not chip area or power and the delay is not a clock period; see
+[`R12_PROGRESS.md`](R12_PROGRESS.md).
+
+#### R7e: in the app
+
+The app's `#blocks` workspace converts up to 32 typed values to MXFP4 or
+NVFP4 in the browser (an exact BigInt model in `src/lib/microscaling/`,
+checked against `tests/vectors/micro.txt`) and shows the scale, every
+pattern and what one outlier does. The `#precision` workspace lists the
+recorded R7 results.
 
 ### A model trained deterministically in the repo
 

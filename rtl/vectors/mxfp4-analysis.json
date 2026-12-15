@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "gitCommit": "71553d453db03c94fea1a05d7a1c10c1b7dcbb5b",
+  "gitDirty": true,
+  "timestamp": "2026-12-14T08:08:44.462Z",
+  "sourceHashes": {
+    "rtl/mxfp4.mk": "7429209028765cbc8a266ea6819cfe54f04e01b201a85b252ae39bf14cd924d6",
+    "rtl/mxfp4/src/mxfp4_block_dot.sv": "95536b2876937937fcf56e95ab55c56f14528293fb85739e0c76e61a702221ca",
+    "rtl/mxfp4/src/mxfp4_accumulate.sv": "4af1abd2ae21553d1f714f424f6bb3aed8f8d9f0ced26e9603d106d57a971260",
+    "rtl/mxfp4/src/mxfp4_dot_unit.sv": "dd929e35d98cae33250e7a69ab218cf1875b2418ec2582931605866d1c6a83d2",
+    "rtl/mxfp4/sim/main.cpp": "6282df8fe4d9517270aa3cf2c183eb10fa95dd9a5868dbfb01a4b7ced5a1df6b",
+    "rtl/mxfp4/mutants.mjs": "cae2e7903bfa234715bd3ffd13620a1f94bfc4424096777dd7180a5cb3551dbb",
+    "rtl/mxfp4/analyze.mjs": "c2f70684c4b0befbbb93cdcc2f2fa856104b8b1859e5f2b2c57df7b2989631a0",
+    "rtl/mxfp4/vectors/mxfp4-dot.txt": "54dafaca57243ec418e376be5a68bf9aa035c3112aba895e576ec19ac46694b9",
+    "rtl/analysis/config.json": "4c8162525e5133138392e1a19b39bfe401ea69804d811884a554a83ea82426c2",
+    "rtl/analysis/timing.sdc": "4ead3020db6be0f427ef353ad2298293d4e5ded02f61d22f9705a0f2712b447b"
+  },
+  "tools": {
+    "yosys": "Yosys 0.70+219 (git sha1 5053d0e26, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)",
+    "abc": "======== ABC command line \"version\"\nUC Berkeley, ABC 1.01 (compiled Oct 24 2026 06:26:39)",
+    "opensta": "3.1.0"
+  },
+  "config": {
+    "library": {
+      "name": "Nangate45 typical",
+      "revision": "64939f3717ad7c694199ba04cb98924b98022868",
+      "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/64939f3717ad7c694199ba04cb98924b98022868/flow/platforms/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+      "sha256": "8d540a4d4cf6d09d27c87ad067857a9c0c2eeb023ab7a56e058cd3113db4e9b1",
+      "licenseUrl": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/blob/64939f3717ad7c694199ba04cb98924b98022868/flow/platforms/nangate45/LICENSE",
+      "corner": "typical, 1.10 V, 25 C",
+      "timeUnit": "ns",
+      "capacitanceUnit": "fF",
+      "areaUnit": "library area units (Nangate45 square micrometres)"
+    },
+    "mapping": {
+      "driver": "INV_X1",
+      "outputLoadFf": 10,
+      "abcDelayTargetPs": 1000
+    },
+    "timing": {
+      "virtualClockPeriodNs": 100,
+      "inputDelayNs": 0,
+      "outputDelayNs": 0,
+      "inputTransitionNs": 0.05,
+      "outputLoadFf": 10,
+      "wireModel": "no parasitics; ideal interconnect"
+    }
+  },
+  "verification": {
+    "cases": 20997,
+    "mismatches": 0,
+    "vectorsSha256": "54dafaca57243ec418e376be5a68bf9aa035c3112aba895e576ec19ac46694b9",
+    "reference": "runtime/src/precision/micro_hw.rs (fp-play-runtime hw-vectors)",
+    "mutantsCaught": [
+      "products-ignore-the-sign: caught (15366 of 20997 cases)",
+      "magnitude-3-encoded-as-2.5: caught (13346 of 20997 cases)",
+      "shift-off-by-one: caught (16093 of 20997 cases)",
+      "dropped-bits-not-reported: caught (1204 of 20997 cases)",
+      "nan-does-not-hold-the-accumulator: caught (40 of 20997 cases)"
+    ],
+    "proof": false
+  },
+  "records": [
+    {
+      "top": "mxfp4_dot_unit",
+      "what": "block dot product and accumulator update",
+      "generic": {
+        "cells": 8817
+      },
+      "mapped": {
+        "cells": 5193,
+        "area": 5828.592
+      },
+      "timing": {
+        "delayNs": 7.513,
+        "startpoint": "x[6] (input port clocked by virtual_io)",
+        "endpoint": "overflow (output port clocked by virtual_io)",
+        "pathCells": 190
+      },
+      "timingUnavailable": null
+    },
+    {
+      "top": "mxfp4_block_dot",
+      "what": "block dot product alone",
+      "generic": {
+        "cells": 7544
+      },
+      "mapped": {
+        "cells": 4235,
+        "area": 4728.15
+      },
+      "timing": {
+        "delayNs": 4.753537,
+        "startpoint": "w[4] (input port clocked by virtual_io)",
+        "endpoint": "dot_quarters[13] (output port clocked by virtual_io)",
+        "pathCells": 99
+      },
+      "timingUnavailable": null
+    },
+    {
+      "top": "mxfp4_accumulate",
+      "what": "accumulator update alone",
+      "generic": {
+        "cells": 1220
+      },
+      "mapped": {
+        "cells": 805,
+        "area": 1009.47
+      },
+      "timing": {
+        "delayNs": 2.525825,
+        "startpoint": "dot_quarters[0] (input port clocked by virtual_io)",
+        "endpoint": "overflow (output port clocked by virtual_io)",
+        "pathCells": 73
+      },
+      "timingUnavailable": null
+    }
+  ],
+  "fp16Reference": {
+    "source": "rtl/vectors/hardware-analysis.json",
+    "sha256": "c0a5c8e7aa8b300ca5f38e76bff55e226aa558fc6c870050215ec10bc7077b91",
+    "tools": {
+      "yosys": "Yosys 0.70+219 (git sha1 5053d0e26, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)",
+      "abc": "======== ABC command line \"version\"\nUC Berkeley, ABC 1.01 (compiled Oct 24 2026 06:26:39)",
+      "opensta": "3.1.0"
+    },
+    "sameYosys": true,
+    "sameAbc": true,
+    "sameOpenSta": true,
+    "sameLibrary": true,
+    "records": [
+      {
+        "id": "baseline-add",
+        "mappedCells": 1539,
+        "area": 1685.908,
+        "delayNs": 2.917984
+      },
+      {
+        "id": "baseline-mul",
+        "mappedCells": 1851,
+        "area": 2048.466,
+        "delayNs": 3.3185
+      },
+      {
+        "id": "baseline-fma",
+        "mappedCells": 3221,
+        "area": 3588.074,
+        "delayNs": 4.179512
+      },
+      {
+        "id": "baseline-nonfused",
+        "mappedCells": 3374,
+        "area": 3981.754,
+        "delayNs": 5.652442
+      }
+    ]
+  },
+  "limitations": [
+    "Cell area is the sum of mapped library cell areas, not placed or routed chip area, and not power.",
+    "Delay is an OpenSTA input-to-output path with ideal interconnect under the stated IO constraints, not a clock period or post-layout timing.",
+    "The unit is combinational; no throughput, latency or frequency is implied.",
+    "Verification is simulation of a fixed vector corpus against the Rust reference, with a mutation check; it is not a proof.",
+    "The FP16 numbers are copied from their own artifact for reference. The units compute different things; the comparison is of size, not of merit."
+  ]
+}

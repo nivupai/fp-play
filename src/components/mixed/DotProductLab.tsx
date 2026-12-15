@@ -35,7 +35,7 @@ export function DotProductLab() {
       aria-labelledby="dot-heading"
     >
       <header className="explorer-header mixed-header">
-        <p className="eyebrow">06 / MIXED PRECISION</p>
+        <p className="eyebrow">MIXED PRECISION</p>
         <h2 id="dot-heading">Dot Product Precision Lab</h2>
         <p className="muted">
           Track what input conversion, product rounding, and accumulator width

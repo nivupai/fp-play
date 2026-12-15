@@ -1,5 +1,35 @@
 # Changelog
 
+## Unreleased — brutalist redesign of the web explorer
+
+- Restyled every page: near-black on off-white (pure black and white in the dark theme), one accent reserved for state, hard rules instead of cards, no rounded corners, shadows, transitions or decorative gradients, oversized uppercase grotesk headings, monospace for every number, boxed bit cells that invert instantly, and a CSS-generated archive index on every top-level entry. System fonts only.
+- The three bit fields are distinguished by rules and labels instead of hue. No feature, hash or control changed; all 577 tests pass unedited. Rules, before and after screenshots and verification are in `docs/REDESIGN.md`.
+
+## Unreleased — runtime R12: an MXFP4 block dot-product unit in RTL
+
+- New `rtl/mxfp4/`: a combinational SystemVerilog unit computing the exact dot product of two blocks of 32 FP4 elements and one update of a 48-bit fixed-point accumulator, verified in Verilator against 20,997 vectors from the runtime's bit-exact reference (`runtime/src/precision/micro_hw.rs`), with a mutation check of five broken copies.
+- New record `rtl/vectors/mxfp4-analysis.json`: Nangate45 mapping and ideal-interconnect timing with the same pinned tools, settings and constraints as the FP16 units, whose numbers and artifact are unchanged. Cell area is not chip area or power; the delay is not a clock period.
+
+## Unreleased — runtime R11: from stored bits to tokens per second
+
+- New `runtime/src/throughput/`: stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4 for the 8B-class serving model, R2's step-time model with those bits (equal to R2's own at BF16), R5's roofline bound per format, and a speculative-decoding simulation (acceptance rate against speedup). Speculative decoding is not integrated into R2's scheduler.
+- New recorded artifact `runtime/results/r11-throughput.{json,md}`. Checked against Python bit counts, step times and the closed-form expected tokens per round (`runtime/scripts/gen_throughput_vectors.py`); two planted bugs are caught. Earlier recorded results are unchanged.
+
+## Unreleased — runtime R10: attention at low precision
+
+- New `runtime/src/attn/`: one attention head's softmax-weighted sum in FP32 or BF16, in the two-pass form and the online (tiled, rescaling) form, checked against 306 runs of an exact Python `Fraction` reference (`runtime/scripts/gen_attention_vectors.py`); two planted bugs are caught.
+- New recorded artifact `runtime/results/r10-attention.{json,md}`: both forms on synthetic score patterns up to 4096 keys, and the trained model's attention with the KV cache stored in FP32, BF16, FP8 E4M3, MXFP4 and NVFP4. Earlier recorded results are unchanged.
+
+## Unreleased — runtime R9: quantization methods
+
+- New `runtime/src/quant/`: round to nearest, scale migration (SmoothQuant-style), per-channel scale search (AWQ-style), second-order error compensation (GPTQ-style) and a Hadamard rotation for MXFP4 and NVFP4, each as an effective matrix, with binary64 linear algebra that is identical on every platform.
+- New recorded artifact `runtime/results/r9-quantization.{json,md}`: held-out output error per matrix and end-to-end logit drift on the trained model and on a function-identical variant with constructed outlier channels. Checked against exact-rational error-compensation cases, exact Hadamard transforms and migration scales from `runtime/scripts/gen_quant_vectors.py`; two planted bugs are caught. Earlier recorded results are unchanged.
+
+## Unreleased — runtime R8: real checkpoints
+
+- New `runtime/src/checkpoint/`: a dependency-free `.safetensors` reader with the format's validation rules, a strict JSON parser, a binary32 writer, and per-tensor statistics (tails, magnitude histogram, outlier channels) with R7b's storage study. New command `fp-play-runtime checkpoint --file PATH`; the checkpoint and its report stay local.
+- Checked against 16 valid and 26 malformed files written independently in Python (`runtime/scripts/gen_safetensors_vectors.py`, compared in CI); two planted reader bugs are caught. New recorded artifact `runtime/results/r8-checkpoint.{json,md}` analyzes the repository's own trained model through the container. Earlier recorded results are unchanged.
+
 ## Unreleased — runtime R7: 4-bit block-scaled formats (MXFP4, NVFP4)
 
 - New `runtime/src/precision/micro.rs`: FP4 E2M1, the UE8M0 scale, MXFP4 (OCP MX v1.1, blocks of 32 with a power-of-two scale) and NVFP4 (blocks of 16 with an FP8 E4M3 scale and a binary32 tensor scale); exact-quotient conversion with one round-to-nearest-even per stored quantity.
@@ -7,6 +37,8 @@
 - New recorded artifact `runtime/results/r7-microscaling.{json,md}`: the error of every weight matrix (random and trained) stored in FP8 E4M3, MXFP4 and NVFP4, and how far one outlier reaches inside a block. Earlier recorded results are unchanged.
 - `runtime/PLAN.md` lists the proposed inference milestones R8–R12.
 - R7c: `mxfp4` and `nvfp4` are precision levels for every site (`runtime/src/precision/micro_levels.rs`): exact block-pair dot products with one rounding per accumulator update, checked against 610 independent Python `Fraction` vectors, with two planted bugs caught. New recorded artifact `runtime/results/r7-levels.{json,md}` reruns R4's logit-drift study on both models.
+- R7d: round toward zero and seeded stochastic rounding for the FP4 element conversion (`Rounding` in `runtime/src/precision/micro.rs`), checked against independent Python vectors and a frequency test, with two planted bugs caught. New recorded artifact `runtime/results/r7-rounding.{json,md}` measures each mode's bias on every weight matrix.
+- R7e: a `#blocks` workspace in the app converts up to 32 typed values to MXFP4 or NVFP4 with an exact BigInt model (`src/lib/microscaling/`, checked against the runtime's Python vectors) and shows the scale, every pattern and the effect of one outlier. The `#precision` workspace lists the recorded R7 level, storage and rounding results.
 
 ## Unreleased — cleanup
 

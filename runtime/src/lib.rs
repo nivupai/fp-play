@@ -15,6 +15,10 @@
 //! * [`precision`] — R4: per-layer precision policies for that decoder
 //! * [`dataflow`] — R5: mapping a transformer layer onto a toy accelerator
 //! * [`train`] — R4 completion: a tiny model trained deterministically on a copy task
+//! * [`attn`] — R10: attention at low precision (4-bit KV cache, online softmax)
+//! * [`checkpoint`] — R8: a `.safetensors` reader and per-tensor storage statistics
+//! * [`quant`] — R9: quantization methods for the 4-bit formats, compared on calibration data
+//! * [`throughput`] — R11: stored bits to tokens per second, and speculative decoding
 //! * [`sha256`] — SHA-256 for pinning committed binary artifacts
 //! * [`ui_export`] — R6: data for the FP Play `#collectives` workspace
 
@@ -23,6 +27,8 @@
 /// and `traces` commands refuse to run when it is true.
 pub const PLANTED_BUGS: bool = cfg!(feature = "planted-bugs");
 
+pub mod attn;
+pub mod checkpoint;
 pub mod collectives;
 pub mod cost;
 pub mod dataflow;
@@ -33,6 +39,7 @@ pub mod json;
 pub mod ops;
 pub mod policies;
 pub mod precision;
+pub mod quant;
 pub mod report;
 pub mod rng;
 pub mod serving;
@@ -41,5 +48,6 @@ pub mod shard_experiment;
 pub mod shard_tree;
 pub mod sweep;
 pub mod tensor_parallel;
+pub mod throughput;
 pub mod train;
 pub mod ui_export;

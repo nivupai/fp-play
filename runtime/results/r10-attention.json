@@ -1,0 +1,719 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "tile": 16,
+  "kernels": ["fp32 two-pass", "fp32 online", "bf16 two-pass", "bf16 online"],
+  "synthetic": [
+    {
+      "pattern": "uniform",
+      "keys": 64,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 8.823522969089568e-8,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 8.823522969089568e-8,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.006169426351239154,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.006169426351239154,
+          "absorbed_additions": 0,
+          "rescales": 0
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "keys": 256,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 3.611367759561557e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 3.611367759561557e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.027900937681437633,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.027900937681437633,
+          "absorbed_additions": 0,
+          "rescales": 0
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "keys": 1024,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 7.67664946148809e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 7.67664946148809e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 2.999963646291335,
+          "absorbed_additions": 768,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 2.999963646291335,
+          "absorbed_additions": 768,
+          "rescales": 0
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "keys": 4096,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 8.727883108504007e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 8.727883108504007e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 13.839443740438616,
+          "absorbed_additions": 3840,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 13.839443740438616,
+          "absorbed_additions": 3840,
+          "rescales": 0
+        }
+      ]
+    },
+    {
+      "pattern": "random",
+      "keys": 64,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 3.789120943802866e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 3.570099479975743e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.021480946696950647,
+          "absorbed_additions": 33,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.02027723824872351,
+          "absorbed_additions": 33,
+          "rescales": 0
+        }
+      ]
+    },
+    {
+      "pattern": "random",
+      "keys": 256,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 2.983042151298138e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 2.806717775098872e-7,
+          "absorbed_additions": 0,
+          "rescales": 2
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.052689047194158775,
+          "absorbed_additions": 152,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.05525354431644529,
+          "absorbed_additions": 151,
+          "rescales": 2
+        }
+      ]
+    },
+    {
+      "pattern": "random",
+      "keys": 1024,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 6.009461798641046e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 9.346722705356969e-7,
+          "absorbed_additions": 0,
+          "rescales": 4
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.17464830284218447,
+          "absorbed_additions": 842,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.16921669680777773,
+          "absorbed_additions": 842,
+          "rescales": 3
+        }
+      ]
+    },
+    {
+      "pattern": "random",
+      "keys": 4096,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 1.8824699467352962e-6,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 2.5208840003761494e-6,
+          "absorbed_additions": 0,
+          "rescales": 9
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.5041551165651748,
+          "absorbed_additions": 3738,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.48299543034466197,
+          "absorbed_additions": 3749,
+          "rescales": 8
+        }
+      ]
+    },
+    {
+      "pattern": "peaked",
+      "keys": 64,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 1.7076535379460014e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 1.4120584629874532e-7,
+          "absorbed_additions": 0,
+          "rescales": 1
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.015937741280355265,
+          "absorbed_additions": 42,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.015538018035402489,
+          "absorbed_additions": 42,
+          "rescales": 1
+        }
+      ]
+    },
+    {
+      "pattern": "peaked",
+      "keys": 256,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 1.019937217674766e-6,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 9.330464497893035e-7,
+          "absorbed_additions": 0,
+          "rescales": 4
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.07253794774286537,
+          "absorbed_additions": 176,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.0714559221839665,
+          "absorbed_additions": 177,
+          "rescales": 4
+        }
+      ]
+    },
+    {
+      "pattern": "peaked",
+      "keys": 1024,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 6.352323465180045e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 8.002345598267037e-7,
+          "absorbed_additions": 0,
+          "rescales": 4
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.2843578233871224,
+          "absorbed_additions": 798,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.2803279484424162,
+          "absorbed_additions": 797,
+          "rescales": 4
+        }
+      ]
+    },
+    {
+      "pattern": "peaked",
+      "keys": 4096,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 1.23988673035329e-6,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 1.535811060887593e-6,
+          "absorbed_additions": 0,
+          "rescales": 8
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.9609438628665015,
+          "absorbed_additions": 3664,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.9822635335484637,
+          "absorbed_additions": 3668,
+          "rescales": 8
+        }
+      ]
+    },
+    {
+      "pattern": "rising",
+      "keys": 64,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 6.110638952406881e-8,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 6.883083298277846e-8,
+          "absorbed_additions": 0,
+          "rescales": 3
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.0049936056153648154,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.0031189253376962926,
+          "absorbed_additions": 0,
+          "rescales": 3
+        }
+      ]
+    },
+    {
+      "pattern": "rising",
+      "keys": 256,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 9.43167324730955e-8,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 1.2389235825780005e-7,
+          "absorbed_additions": 0,
+          "rescales": 15
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.005098895896160159,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.009728564302088866,
+          "absorbed_additions": 0,
+          "rescales": 15
+        }
+      ]
+    },
+    {
+      "pattern": "rising",
+      "keys": 1024,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 1.8292248838188787e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 7.489731104230104e-7,
+          "absorbed_additions": 0,
+          "rescales": 63
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.0098273704465616,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.007716456384555838,
+          "absorbed_additions": 0,
+          "rescales": 63
+        }
+      ]
+    },
+    {
+      "pattern": "rising",
+      "keys": 4096,
+      "kernels": [
+        {
+          "kernel": "fp32 two-pass",
+          "relative_error": 3.114313927795886e-7,
+          "absorbed_additions": 0,
+          "rescales": 0
+        },
+        {
+          "kernel": "fp32 online",
+          "relative_error": 3.840782872666336e-6,
+          "absorbed_additions": 0,
+          "rescales": 255
+        },
+        {
+          "kernel": "bf16 two-pass",
+          "relative_error": 0.016808341841806136,
+          "absorbed_additions": 979,
+          "rescales": 0
+        },
+        {
+          "kernel": "bf16 online",
+          "relative_error": 0.03017126921392298,
+          "absorbed_additions": 0,
+          "rescales": 255
+        }
+      ]
+    }
+  ],
+  "model": {
+    "sequences": 8,
+    "head_evaluations": 12544,
+    "longest_context": 49,
+    "caches": [
+      {
+        "cache": "fp32",
+        "keys": "fp32",
+        "values": "fp32",
+        "top_key_changed": 0,
+        "mean_total_variation": 0.0,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 4.5432119061053666e-8
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 4.670100164933356e-8
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.004024377054197265
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.004118345927770803
+          }
+        ]
+      },
+      {
+        "cache": "bf16",
+        "keys": "bf16",
+        "values": "bf16",
+        "top_key_changed": 6,
+        "mean_total_variation": 0.0006865290570105882,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.0053968829696583835
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.005396883066525256
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.0064527790624868235
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.00649915629705646
+          }
+        ]
+      },
+      {
+        "cache": "fp8-e4m3",
+        "keys": "fp8-e4m3",
+        "values": "fp8-e4m3",
+        "top_key_changed": 95,
+        "mean_total_variation": 0.006887610450299649,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.048020241484442346
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.04802024149194358
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.048205186477858826
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.04821711806680991
+          }
+        ]
+      },
+      {
+        "cache": "mxfp4",
+        "keys": "mxfp4",
+        "values": "mxfp4",
+        "top_key_changed": 770,
+        "mean_total_variation": 0.06331898253448799,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.30983075620601946
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.3098307563103992
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.3098680244622279
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.30990473306139393
+          }
+        ]
+      },
+      {
+        "cache": "nvfp4",
+        "keys": "nvfp4",
+        "values": "nvfp4",
+        "top_key_changed": 362,
+        "mean_total_variation": 0.030853432172916615,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.1823112237265984
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.18231122374542616
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.18213619852250126
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.1821773455162477
+          }
+        ]
+      },
+      {
+        "cache": "mxfp4 keys, fp32 values",
+        "keys": "mxfp4",
+        "values": "fp32",
+        "top_key_changed": 770,
+        "mean_total_variation": 0.06331898253448799,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.2905900540003011
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.29059005415271255
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.29065212050593126
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.29067610965108004
+          }
+        ]
+      },
+      {
+        "cache": "fp32 keys, mxfp4 values",
+        "keys": "fp32",
+        "values": "mxfp4",
+        "top_key_changed": 0,
+        "mean_total_variation": 0.0,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.11363925353061458
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.11363925403302265
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.11368671748858118
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.11368656785574963
+          }
+        ]
+      },
+      {
+        "cache": "nvfp4 keys, fp32 values",
+        "keys": "nvfp4",
+        "values": "fp32",
+        "top_key_changed": 362,
+        "mean_total_variation": 0.030853432172916615,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.15659502726553862
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.15659502734516403
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.1564050656043671
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.15642271543384664
+          }
+        ]
+      },
+      {
+        "cache": "fp32 keys, nvfp4 values",
+        "keys": "fp32",
+        "values": "nvfp4",
+        "top_key_changed": 0,
+        "mean_total_variation": 0.0,
+        "relative_error": [
+          {
+            "kernel": "fp32 two-pass",
+            "value": 0.09452528304877966
+          },
+          {
+            "kernel": "fp32 online",
+            "value": 0.09452528281799961
+          },
+          {
+            "kernel": "bf16 two-pass",
+            "value": 0.09459250780194538
+          },
+          {
+            "kernel": "bf16 online",
+            "value": 0.09460458279813076
+          }
+        ]
+      }
+    ]
+  }
+}

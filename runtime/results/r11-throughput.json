@@ -1,0 +1,2249 @@
+{
+  "command": "fp-play-runtime experiment --out results",
+  "device": {
+    "peak_flops": 400000000000000.0,
+    "memory_bytes_per_s": 3000000000000.0,
+    "memory_bytes": 80000000000
+  },
+  "model_parameters": 8028164096,
+  "draft_parameters": 383796224,
+  "storages": ["bf16", "fp8-e4m3", "mxfp4", "nvfp4", "nvfp4 weights, bf16 KV", "bf16 weights, nvfp4 KV"],
+  "bits": [
+    {
+      "format": "bf16",
+      "weight_bits_stored": 128450625536,
+      "weight_bits_read_per_decode_step": 120062017536,
+      "bits_per_weight": 16.00053062957158,
+      "kv_bits_per_token": 1048576
+    },
+    {
+      "format": "fp8-e4m3",
+      "weight_bits_stored": 64279674880,
+      "weight_bits_read_per_decode_step": 60081274880,
+      "bits_per_weight": 8.00703696447231,
+      "kv_bits_per_token": 540672
+    },
+    {
+      "format": "mxfp4",
+      "weight_bits_stored": 34122825728,
+      "weight_bits_read_per_decode_step": 31894601728,
+      "bits_per_weight": 4.2505306295715775,
+      "kv_bits_per_token": 278528
+    },
+    {
+      "format": "nvfp4",
+      "weight_bits_stored": 36129807424,
+      "weight_bits_read_per_decode_step": 33770511392,
+      "bits_per_weight": 4.5005315304300755,
+      "kv_bits_per_token": 296960
+    }
+  ],
+  "decode": [
+    {
+      "world": 1,
+      "batch": 1,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 5067410.688,
+          "tokens_per_s": 197.33944248254306,
+          "flops_ns": 38862.848,
+          "memory_ns": 5047410.688,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 2546500.1813333333,
+          "tokens_per_s": 392.6958290952901,
+          "flops_ns": 38862.848,
+          "memory_ns": 2526500.1813333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1360848.8106666666,
+          "tokens_per_s": 734.8354880878426,
+          "flops_ns": 38862.848,
+          "memory_ns": 1340848.8106666666,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1439799.6813333333,
+          "tokens_per_s": 694.5410621802231,
+          "flops_ns": 38862.848,
+          "memory_ns": 1419799.6813333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 1471931.2653333333,
+          "tokens_per_s": 679.3795495427161,
+          "flops_ns": 38862.848,
+          "memory_ns": 1451931.2653333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 5035279.103999999,
+          "tokens_per_s": 198.59872299940736,
+          "flops_ns": 38862.848,
+          "memory_ns": 5015279.103999999,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 16,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 5739810.048,
+          "tokens_per_s": 2787.5486934580867,
+          "flops_ns": 621805.568,
+          "memory_ns": 5719810.048,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 2893206.101333333,
+          "tokens_per_s": 5530.1971030084605,
+          "flops_ns": 621805.568,
+          "memory_ns": 2873206.101333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1539454.8906666667,
+          "tokens_per_s": 10393.289272068985,
+          "flops_ns": 621805.568,
+          "memory_ns": 1519454.8906666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1630225.2813333333,
+          "tokens_per_s": 9814.594450966848,
+          "flops_ns": 621805.568,
+          "memory_ns": 1610225.2813333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 2144330.6253333334,
+          "tokens_per_s": 7461.535926864273,
+          "flops_ns": 621805.568,
+          "memory_ns": 2124330.6253333334,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 5225704.704,
+          "tokens_per_s": 3061.788008754656,
+          "flops_ns": 621805.568,
+          "memory_ns": 5205704.704,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 64,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 7891487.999999999,
+          "tokens_per_s": 8110.004095552069,
+          "flops_ns": 2487222.272,
+          "memory_ns": 7871487.999999999,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 4002665.0453333333,
+          "tokens_per_s": 15989.346916404347,
+          "flops_ns": 2487222.272,
+          "memory_ns": 3982665.0453333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 2507222.272,
+          "tokens_per_s": 25526.256971603674,
+          "flops_ns": 2487222.272,
+          "memory_ns": 2090994.346666667,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 2507222.272,
+          "tokens_per_s": 25526.256971603674,
+          "flops_ns": 2487222.272,
+          "memory_ns": 2219587.2013333337,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 4296008.577333334,
+          "tokens_per_s": 14897.549399151058,
+          "flops_ns": 2487222.272,
+          "memory_ns": 4276008.577333334,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 5835066.624,
+          "tokens_per_s": 10968.169538418624,
+          "flops_ns": 2487222.272,
+          "memory_ns": 5815066.624,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 256,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 16498199.807999998,
+          "tokens_per_s": 15516.8444423776,
+          "flops_ns": 9948889.088,
+          "memory_ns": 16478199.807999998,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 9968889.088,
+          "tokens_per_s": 25679.89248753492,
+          "flops_ns": 9948889.088,
+          "memory_ns": 8420500.821333334,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 9968889.088,
+          "tokens_per_s": 25679.89248753492,
+          "flops_ns": 9948889.088,
+          "memory_ns": 4377152.170666667,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 9968889.088,
+          "tokens_per_s": 25679.89248753492,
+          "flops_ns": 9948889.088,
+          "memory_ns": 4657034.881333333,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 12902720.385333333,
+          "tokens_per_s": 19840.777165953165,
+          "flops_ns": 9948889.088,
+          "memory_ns": 12882720.385333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 9968889.088,
+          "tokens_per_s": 25679.89248753492,
+          "flops_ns": 9948889.088,
+          "memory_ns": 8252514.304,
+          "communication_ns": 0.0,
+          "bound": "compute"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 1,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 5380585.386666667,
+          "tokens_per_s": 185.8533836258867,
+          "flops_ns": 48258.08896,
+          "memory_ns": 5360585.386666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 2707980.8853333336,
+          "tokens_per_s": 369.2788252000187,
+          "flops_ns": 48258.08896,
+          "memory_ns": 2687980.8853333336,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1444035.84,
+          "tokens_per_s": 692.5035877225872,
+          "flops_ns": 48258.08896,
+          "memory_ns": 1424035.84,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1528491.7346666667,
+          "tokens_per_s": 654.2397170489639,
+          "flops_ns": 48258.08896,
+          "memory_ns": 1508491.7346666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 1785105.964,
+          "tokens_per_s": 560.1908346993793,
+          "flops_ns": 48258.08896,
+          "memory_ns": 1765105.964,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 5123971.157333334,
+          "tokens_per_s": 195.16112977506094,
+          "flops_ns": 48258.08896,
+          "memory_ns": 5103971.157333334,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 16,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 10750605.226666667,
+          "tokens_per_s": 1488.2883021611017,
+          "flops_ns": 772129.42336,
+          "memory_ns": 10730605.226666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 5476897.365333334,
+          "tokens_per_s": 2921.362029033789,
+          "flops_ns": 772129.42336,
+          "memory_ns": 5456897.365333334,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 2870447.3600000003,
+          "tokens_per_s": 5574.044040299,
+          "flops_ns": 772129.42336,
+          "memory_ns": 2850447.3600000003,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 3049298.134666667,
+          "tokens_per_s": 5247.109102944123,
+          "flops_ns": 772129.42336,
+          "memory_ns": 3029298.134666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 7155125.8040000005,
+          "tokens_per_s": 2236.1591449664465,
+          "flops_ns": 772129.42336,
+          "memory_ns": 7135125.8040000005,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 6644777.557333333,
+          "tokens_per_s": 2407.9060377788,
+          "flops_ns": 772129.42336,
+          "memory_ns": 6624777.557333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 64,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 27934668.714666665,
+          "tokens_per_s": 2291.0599246304214,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 27914668.714666665,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 14337430.101333333,
+          "tokens_per_s": 4463.840419633377,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 14317430.101333333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 7434964.224,
+          "tokens_per_s": 8607.976860656378,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 7414964.224,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 7915878.614666667,
+          "tokens_per_s": 8085.015336316525,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 7895878.614666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 24339189.292,
+          "tokens_per_s": 2629.5041807754887,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 24319189.292,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 11511358.037333332,
+          "tokens_per_s": 5559.726297491303,
+          "flops_ns": 3088517.69344,
+          "memory_ns": 11491358.037333332,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 1,
+      "batch": 256,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 96670922.66666667,
+          "tokens_per_s": 2648.1592700084157,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 96650922.66666667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 49779561.04533333,
+          "tokens_per_s": 5142.6729088041875,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 49759561.04533333,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 25693031.68,
+          "tokens_per_s": 9963.791085007528,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 25673031.68,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 27382200.53466667,
+          "tokens_per_s": 9349.139039278325,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 27362200.53466667,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 93075443.244,
+          "tokens_per_s": 2750.456952741966,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 93055443.244,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 30977679.957333334,
+          "tokens_per_s": 8264.014618028139,
+          "flops_ns": 12354070.77376,
+          "memory_ns": 30957679.957333334,
+          "communication_ns": 0.0,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 1,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 2804948.224,
+          "tokens_per_s": 356.5128195393028,
+          "flops_ns": 19431.424,
+          "memory_ns": 2523705.344,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 1544492.9706666665,
+          "tokens_per_s": 647.4616712359391,
+          "flops_ns": 19431.424,
+          "memory_ns": 1263250.0906666666,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 951667.2853333333,
+          "tokens_per_s": 1050.7874079644732,
+          "flops_ns": 19431.424,
+          "memory_ns": 670424.4053333333,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 991186.4966666666,
+          "tokens_per_s": 1008.89187187575,
+          "flops_ns": 19431.424,
+          "memory_ns": 709943.6166666666,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 1007208.5126666666,
+          "tokens_per_s": 992.843078095536,
+          "flops_ns": 19431.424,
+          "memory_ns": 725965.6326666666,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 2788926.208,
+          "tokens_per_s": 358.56093902072865,
+          "flops_ns": 19431.424,
+          "memory_ns": 2507683.328,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 16,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 3219791.1040000003,
+          "tokens_per_s": 4969.266478226781,
+          "flops_ns": 310902.784,
+          "memory_ns": 2859905.024,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 1796489.1306666667,
+          "tokens_per_s": 8906.260398059014,
+          "flops_ns": 310902.784,
+          "memory_ns": 1436603.0506666666,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1119613.5253333333,
+          "tokens_per_s": 14290.645511125325,
+          "flops_ns": 310902.784,
+          "memory_ns": 759727.4453333333,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1165699.1366666667,
+          "tokens_per_s": 13725.668568094017,
+          "flops_ns": 310902.784,
+          "memory_ns": 805813.0566666666,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 1422051.3926666668,
+          "tokens_per_s": 11251.351450805441,
+          "flops_ns": 310902.784,
+          "memory_ns": 1062165.3126666667,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 2963438.8479999998,
+          "tokens_per_s": 5399.132838795802,
+          "flops_ns": 310902.784,
+          "memory_ns": 2603552.7679999997,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 64,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 4547288.319999999,
+          "tokens_per_s": 14074.321990649585,
+          "flops_ns": 1243611.136,
+          "memory_ns": 3935743.9999999995,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 2602876.8426666665,
+          "tokens_per_s": 24588.178338254194,
+          "flops_ns": 1243611.136,
+          "memory_ns": 1991332.5226666667,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1855155.4559999998,
+          "tokens_per_s": 34498.45660804828,
+          "flops_ns": 1243611.136,
+          "memory_ns": 1045497.1733333335,
+          "communication_ns": 591544.32,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1855155.4559999998,
+          "tokens_per_s": 34498.45660804828,
+          "flops_ns": 1243611.136,
+          "memory_ns": 1112595.2646666667,
+          "communication_ns": 591544.32,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 2749548.608666667,
+          "tokens_per_s": 23276.54793891256,
+          "flops_ns": 1243611.136,
+          "memory_ns": 2138004.288666667,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 3521879.296,
+          "tokens_per_s": 18172.116254151148,
+          "flops_ns": 1243611.136,
+          "memory_ns": 2910334.9760000003,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 256,
+      "context": 1024,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 9857277.183999998,
+          "tokens_per_s": 25970.660581152228,
+          "flops_ns": 4974444.544,
+          "memory_ns": 8239099.903999999,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 6592621.824,
+          "tokens_per_s": 38831.28849709672,
+          "flops_ns": 4974444.544,
+          "memory_ns": 4210250.410666667,
+          "communication_ns": 1598177.28,
+          "bound": "compute"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 6592621.824,
+          "tokens_per_s": 38831.28849709672,
+          "flops_ns": 4974444.544,
+          "memory_ns": 2188576.0853333334,
+          "communication_ns": 1598177.28,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 6592621.824,
+          "tokens_per_s": 38831.28849709672,
+          "flops_ns": 4974444.544,
+          "memory_ns": 2339724.0966666667,
+          "communication_ns": 1598177.28,
+          "bound": "compute"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 8059537.472666667,
+          "tokens_per_s": 31763.609371903207,
+          "flops_ns": 4974444.544,
+          "memory_ns": 6441360.192666667,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 6592621.824,
+          "tokens_per_s": 38831.28849709672,
+          "flops_ns": 4974444.544,
+          "memory_ns": 4137463.808,
+          "communication_ns": 1598177.28,
+          "bound": "compute"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 1,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 2961535.5733333332,
+          "tokens_per_s": 337.66266696383383,
+          "flops_ns": 24129.04448,
+          "memory_ns": 2680292.6933333334,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 1625233.322666667,
+          "tokens_per_s": 615.2962691899584,
+          "flops_ns": 24129.04448,
+          "memory_ns": 1343990.4426666668,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 993260.8,
+          "tokens_per_s": 1006.784924966333,
+          "flops_ns": 24129.04448,
+          "memory_ns": 712017.92,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1035838.358,
+          "tokens_per_s": 965.4015921275625,
+          "flops_ns": 24129.04448,
+          "memory_ns": 754595.478,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 1163795.862,
+          "tokens_per_s": 859.2572225523173,
+          "flops_ns": 24129.04448,
+          "memory_ns": 882552.982,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 2833578.0693333335,
+          "tokens_per_s": 352.9106929583464,
+          "flops_ns": 24129.04448,
+          "memory_ns": 2552335.1893333336,
+          "communication_ns": 261242.88,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 16,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 5725188.693333333,
+          "tokens_per_s": 2794.6677143813827,
+          "flops_ns": 386064.71168,
+          "memory_ns": 5365302.613333333,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 3088334.762666667,
+          "tokens_per_s": 5180.785513738987,
+          "flops_ns": 386064.71168,
+          "memory_ns": 2728448.682666667,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 1785109.7600000002,
+          "tokens_per_s": 8963.034295437385,
+          "flops_ns": 386064.71168,
+          "memory_ns": 1425223.6800000002,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 1880128.918,
+          "tokens_per_s": 8510.0547344488,
+          "flops_ns": 386064.71168,
+          "memory_ns": 1520242.838,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 3927448.9820000003,
+          "tokens_per_s": 4073.8912391555027,
+          "flops_ns": 386064.71168,
+          "memory_ns": 3567562.9020000002,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 3677868.6293333336,
+          "tokens_per_s": 4350.345706312036,
+          "flops_ns": 386064.71168,
+          "memory_ns": 3317982.5493333335,
+          "communication_ns": 339886.08,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 64,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 14568878.677333333,
+          "tokens_per_s": 4392.925592796169,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 13957334.357333332,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 7770259.370666667,
+          "tokens_per_s": 8236.533292775912,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 7158715.050666667,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 4319026.432,
+          "tokens_per_s": 14818.15427796854,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 3707482.112,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 4581858.71,
+          "tokens_per_s": 13968.130414043257,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 3970314.39,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 12771138.966,
+          "tokens_per_s": 5011.299318751771,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 12159594.646,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 6379598.4213333335,
+          "tokens_per_s": 10031.979408920857,
+          "flops_ns": 1544258.84672,
+          "memory_ns": 5768054.101333333,
+          "communication_ns": 591544.32,
+          "bound": "memory"
+        }
+      ]
+    },
+    {
+      "world": 2,
+      "batch": 256,
+      "context": 8192,
+      "storages": [
+        {
+          "storage": "bf16",
+          "step_ns": 49943638.61333334,
+          "tokens_per_s": 5125.777919025232,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 48325461.333333336,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "fp8-e4m3",
+          "step_ns": 26497957.802666668,
+          "tokens_per_s": 9661.121883673502,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 24879780.522666667,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "mxfp4",
+          "step_ns": 14454693.12,
+          "tokens_per_s": 17710.510895993342,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 12836515.84,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4",
+          "step_ns": 15388777.877999999,
+          "tokens_per_s": 16635.499064937507,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 13770600.598,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "nvfp4 weights, bf16 KV",
+          "step_ns": 48145898.902,
+          "tokens_per_s": 5317.1714691854195,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 46527721.622,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        },
+        {
+          "storage": "bf16 weights, nvfp4 KV",
+          "step_ns": 17186517.589333333,
+          "tokens_per_s": 14895.396852174652,
+          "flops_ns": 6177035.38688,
+          "memory_ns": 15568340.309333334,
+          "communication_ns": 1598177.28,
+          "bound": "memory"
+        }
+      ]
+    }
+  ],
+  "capacity": {
+    "context": 8192,
+    "sequences": [
+      {
+        "storage": "bf16",
+        "sequences": 55
+      },
+      {
+        "storage": "fp8-e4m3",
+        "sequences": 122
+      },
+      {
+        "storage": "mxfp4",
+        "sequences": 251
+      },
+      {
+        "storage": "nvfp4",
+        "sequences": 235
+      },
+      {
+        "storage": "nvfp4 weights, bf16 KV",
+        "sequences": 66
+      },
+      {
+        "storage": "bf16 weights, nvfp4 KV",
+        "sequences": 197
+      }
+    ]
+  },
+  "roofline": {
+    "machine": "1 ns cycle (illustrative)",
+    "shapes": [
+      {
+        "batch": 1,
+        "context": 1024,
+        "simulated_bf16_cycles": 1726200,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 293607,
+            "compute_cycles": 13825,
+            "memory_cycles": 293607,
+            "hbm_bytes": 440410112
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 146962,
+            "compute_cycles": 13825,
+            "memory_cycles": 146962,
+            "hbm_bytes": 220442752
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 77990,
+            "compute_cycles": 13825,
+            "memory_cycles": 77990,
+            "hbm_bytes": 116983936
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 82583,
+            "compute_cycles": 13825,
+            "memory_cycles": 82583,
+            "hbm_bytes": 123873580
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 84591,
+            "compute_cycles": 13825,
+            "memory_cycles": 84591,
+            "hbm_bytes": 126885916
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 291599,
+            "compute_cycles": 13825,
+            "memory_cycles": 291599,
+            "hbm_bytes": 437397776
+          }
+        ]
+      },
+      {
+        "batch": 8,
+        "context": 1024,
+        "simulated_bf16_cycles": 1856139,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 313219,
+            "compute_cycles": 110596,
+            "memory_cycles": 313219,
+            "hbm_bytes": 469827584
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 157075,
+            "compute_cycles": 110596,
+            "memory_cycles": 157075,
+            "hbm_bytes": 235611136
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 110596,
+            "compute_cycles": 110596,
+            "memory_cycles": 83199,
+            "hbm_bytes": 124797952
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 110596,
+            "compute_cycles": 110596,
+            "memory_cycles": 88137,
+            "hbm_bytes": 132204700
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 110596,
+            "compute_cycles": 110596,
+            "memory_cycles": 104203,
+            "hbm_bytes": 156303388
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 297153,
+            "compute_cycles": 110596,
+            "memory_cycles": 297153,
+            "hbm_bytes": 445728896
+          }
+        ]
+      },
+      {
+        "batch": 32,
+        "context": 1024,
+        "simulated_bf16_cycles": 2301660,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 380459,
+            "hbm_bytes": 570687488
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 191745,
+            "hbm_bytes": 287617024
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 101060,
+            "hbm_bytes": 151588864
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 107180,
+            "hbm_bytes": 160768540
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 171443,
+            "hbm_bytes": 257163292
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 442384,
+            "compute_cycles": 442384,
+            "memory_cycles": 316196,
+            "hbm_bytes": 474292736
+          }
+        ]
+      },
+      {
+        "batch": 128,
+        "context": 1024,
+        "simulated_bf16_cycles": 4086539,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 660614,
+            "hbm_bytes": 990920704
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 341623,
+            "hbm_bytes": 512434176
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 183698,
+            "hbm_bytes": 275546112
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 194545,
+            "hbm_bytes": 291817500
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 451598,
+            "hbm_bytes": 677396508
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 1769536,
+            "compute_cycles": 1769536,
+            "memory_cycles": 403562,
+            "hbm_bytes": 605341696
+          }
+        ]
+      },
+      {
+        "batch": 1,
+        "context": 8192,
+        "simulated_bf16_cycles": 1856378,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 313181,
+            "compute_cycles": 17409,
+            "memory_cycles": 313181,
+            "hbm_bytes": 469770240
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 157055,
+            "compute_cycles": 17409,
+            "memory_cycles": 157055,
+            "hbm_bytes": 235581568
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 83189,
+            "compute_cycles": 17409,
+            "memory_cycles": 83189,
+            "hbm_bytes": 124782720
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 88126,
+            "compute_cycles": 17409,
+            "memory_cycles": 88126,
+            "hbm_bytes": 132188460
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 104165,
+            "compute_cycles": 17409,
+            "memory_cycles": 104165,
+            "hbm_bytes": 156246044
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 297142,
+            "compute_cycles": 17409,
+            "memory_cycles": 297142,
+            "hbm_bytes": 445712656
+          }
+        ]
+      },
+      {
+        "batch": 32,
+        "context": 8192,
+        "simulated_bf16_cycles": 6475547,
+        "bounds": [
+          {
+            "storage": "bf16",
+            "cycles": 1029181,
+            "compute_cycles": 557072,
+            "memory_cycles": 1029181,
+            "hbm_bytes": 1543770112
+          },
+          {
+            "storage": "fp8-e4m3",
+            "cycles": 557072,
+            "compute_cycles": 557072,
+            "memory_cycles": 537079,
+            "hbm_bytes": 805617664
+          },
+          {
+            "storage": "mxfp4",
+            "cycles": 557072,
+            "compute_cycles": 557072,
+            "memory_cycles": 289806,
+            "hbm_bytes": 434708480
+          },
+          {
+            "storage": "nvfp4",
+            "cycles": 557072,
+            "compute_cycles": 557072,
+            "memory_cycles": 306936,
+            "hbm_bytes": 460403228
+          },
+          {
+            "storage": "nvfp4 weights, bf16 KV",
+            "cycles": 820164,
+            "compute_cycles": 557072,
+            "memory_cycles": 820164,
+            "hbm_bytes": 1230245916
+          },
+          {
+            "storage": "bf16 weights, nvfp4 KV",
+            "cycles": 557072,
+            "compute_cycles": 557072,
+            "memory_cycles": 515952,
+            "hbm_bytes": 773927424
+          }
+        ]
+      }
+    ]
+  },
+  "speculative": [
+    {
+      "storage": "bf16",
+      "batch": 1,
+      "baseline_tokens_per_s": 196.47297746504626,
+      "draft_step_over_target_step": 0.0394066090741134,
+      "target_step_bound": "memory",
+      "cells": [
+        {
+          "acceptance": 0.5,
+          "draft_length": 1,
+          "speedup": 1.441131588702598,
+          "tokens_per_s": 283.14341415133185,
+          "tokens_per_round": 1.499267935578331,
+          "expected_tokens_per_round": 1.5,
+          "rounds": 683
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 2,
+          "speedup": 1.6170676184158421,
+          "tokens_per_s": 317.7100897524718,
+          "tokens_per_round": 1.7474402730375427,
+          "expected_tokens_per_round": 1.75,
+          "rounds": 586
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 4,
+          "speedup": 1.7186158599392243,
+          "tokens_per_s": 337.6615751209103,
+          "tokens_per_round": 1.996101364522417,
+          "expected_tokens_per_round": 1.9375,
+          "rounds": 513
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 8,
+          "speedup": 1.4311133636638094,
+          "tokens_per_s": 281.17510364904615,
+          "tokens_per_round": 1.8927911275415896,
+          "expected_tokens_per_round": 1.99609375,
+          "rounds": 541
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 1,
+          "speedup": 1.5380111860520596,
+          "tokens_per_s": 302.17763709819536,
+          "tokens_per_round": 1.6,
+          "expected_tokens_per_round": 1.5999999999999999,
+          "rounds": 640
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 2,
+          "speedup": 1.7911045123289437,
+          "tokens_per_s": 351.9036364883472,
+          "tokens_per_round": 1.9357277882797732,
+          "expected_tokens_per_round": 1.96,
+          "rounds": 529
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 4,
+          "speedup": 2.0360583310642344,
+          "tokens_per_s": 400.03044259670304,
+          "tokens_per_round": 2.3648960739030023,
+          "expected_tokens_per_round": 2.3055999999999996,
+          "rounds": 433
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 8,
+          "speedup": 1.784385876021365,
+          "tokens_per_s": 350.58360600849244,
+          "tokens_per_round": 2.359447004608295,
+          "expected_tokens_per_round": 2.4748057599999997,
+          "rounds": 434
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 1,
+          "speedup": 1.6323162521868466,
+          "tokens_per_s": 320.7060342317351,
+          "tokens_per_round": 1.6981757877280266,
+          "expected_tokens_per_round": 1.6999999999999997,
+          "rounds": 603
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 2,
+          "speedup": 2.0779993857762875,
+          "tokens_per_s": 408.2707264940045,
+          "tokens_per_round": 2.245614035087719,
+          "expected_tokens_per_round": 2.19,
+          "rounds": 456
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 4,
+          "speedup": 2.357328990116449,
+          "tokens_per_s": 463.15144555284934,
+          "tokens_per_round": 2.7379679144385025,
+          "expected_tokens_per_round": 2.7731,
+          "rounds": 374
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 8,
+          "speedup": 2.4736961027517936,
+          "tokens_per_s": 486.0144386513259,
+          "tokens_per_round": 3.2715654952076676,
+          "expected_tokens_per_round": 3.1988213099999996,
+          "rounds": 313
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 1,
+          "speedup": 1.6970617260454037,
+          "tokens_per_s": 333.4267702581111,
+          "tokens_per_round": 1.7655172413793103,
+          "expected_tokens_per_round": 1.7999999999999998,
+          "rounds": 580
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 2,
+          "speedup": 2.27223635710647,
+          "tokens_per_s": 446.43304258503827,
+          "tokens_per_round": 2.4556354916067145,
+          "expected_tokens_per_round": 2.44,
+          "rounds": 417
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 4,
+          "speedup": 2.8348352609296934,
+          "tokens_per_s": 556.9685243377581,
+          "tokens_per_round": 3.292604501607717,
+          "expected_tokens_per_round": 3.3615999999999997,
+          "rounds": 311
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 8,
+          "speedup": 3.239410284921265,
+          "tokens_per_s": 636.4565839093748,
+          "tokens_per_round": 4.2845188284518825,
+          "expected_tokens_per_round": 4.32891136,
+          "rounds": 239
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 1,
+          "speedup": 1.8160448856457694,
+          "tokens_per_s": 356.80374589299373,
+          "tokens_per_round": 1.8892988929889298,
+          "expected_tokens_per_round": 1.9,
+          "rounds": 542
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 2,
+          "speedup": 2.4484149147367957,
+          "tokens_per_s": 481.0473683681656,
+          "tokens_per_round": 2.645994832041344,
+          "expected_tokens_per_round": 2.7099999999999995,
+          "rounds": 387
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 4,
+          "speedup": 3.5990034568863623,
+          "tokens_per_s": 707.1069250814578,
+          "tokens_per_round": 4.179591836734694,
+          "expected_tokens_per_round": 4.0950999999999995,
+          "rounds": 245
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 8,
+          "speedup": 4.500869853830125,
+          "tokens_per_s": 884.2993013646721,
+          "tokens_per_round": 5.953488372093023,
+          "expected_tokens_per_round": 6.12579511,
+          "rounds": 172
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 1,
+          "speedup": 1.878437424143339,
+          "tokens_per_s": 369.0621937032138,
+          "tokens_per_round": 1.9541984732824427,
+          "expected_tokens_per_round": 1.9499999999999988,
+          "rounds": 524
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 2,
+          "speedup": 2.624749583477606,
+          "tokens_per_s": 515.6923657659852,
+          "tokens_per_round": 2.8365650969529086,
+          "expected_tokens_per_round": 2.8524999999999996,
+          "rounds": 361
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 4,
+          "speedup": 3.816534361985761,
+          "tokens_per_s": 749.8458696970031,
+          "tokens_per_round": 4.432900432900433,
+          "expected_tokens_per_round": 4.5243812499999985,
+          "rounds": 231
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 8,
+          "speedup": 5.340478335206901,
+          "tokens_per_s": 1049.2596796056732,
+          "tokens_per_round": 7.062068965517241,
+          "expected_tokens_per_round": 7.395011805507812,
+          "rounds": 145
+        }
+      ]
+    },
+    {
+      "storage": "bf16",
+      "batch": 64,
+      "baseline_tokens_per_s": 6865.666829675905,
+      "draft_step_over_target_step": 0.1147703449590242,
+      "target_step_bound": "memory",
+      "cells": [
+        {
+          "acceptance": 0.5,
+          "draft_length": 1,
+          "speedup": 1.3058838264404722,
+          "tokens_per_s": 8965.763270602596,
+          "tokens_per_round": 1.501948022184535,
+          "expected_tokens_per_round": 1.5,
+          "rounds": 699
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 2,
+          "speedup": 1.3405647213047416,
+          "tokens_per_s": 9203.870740095688,
+          "tokens_per_round": 1.7450207689849824,
+          "expected_tokens_per_round": 1.75,
+          "rounds": 617
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 4,
+          "speedup": 1.005833361595691,
+          "tokens_per_s": 6905.716746888947,
+          "tokens_per_round": 1.9419224842953657,
+          "expected_tokens_per_round": 1.9375,
+          "rounds": 557
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 8,
+          "speedup": 0.5584050455658549,
+          "tokens_per_s": 3833.822998865153,
+          "tokens_per_round": 1.9990848915596497,
+          "expected_tokens_per_round": 1.99609375,
+          "rounds": 565
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 1,
+          "speedup": 1.390171411932686,
+          "tokens_per_s": 9544.453750469962,
+          "tokens_per_round": 1.6000390634536976,
+          "expected_tokens_per_round": 1.5999999999999999,
+          "rounds": 657
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 2,
+          "speedup": 1.5122015398445527,
+          "tokens_per_s": 10382.271951895573,
+          "tokens_per_round": 1.9632137079863399,
+          "expected_tokens_per_round": 1.96,
+          "rounds": 545
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 4,
+          "speedup": 1.190883098962171,
+          "tokens_per_s": 8176.206590566226,
+          "tokens_per_round": 2.314124293785311,
+          "expected_tokens_per_round": 2.3055999999999996,
+          "rounds": 477
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 8,
+          "speedup": 0.702741448593372,
+          "tokens_per_s": 4824.788653445909,
+          "tokens_per_round": 2.4956587966488954,
+          "expected_tokens_per_round": 2.4748057599999997,
+          "rounds": 433
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 1,
+          "speedup": 1.4762755105191825,
+          "tokens_per_s": 10135.615804034414,
+          "tokens_per_round": 1.7001582483721172,
+          "expected_tokens_per_round": 1.6999999999999997,
+          "rounds": 619
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 2,
+          "speedup": 1.691052861960252,
+          "tokens_per_s": 11610.20554158901,
+          "tokens_per_round": 2.1938205068121714,
+          "expected_tokens_per_round": 2.19,
+          "rounds": 487
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 4,
+          "speedup": 1.4208153534073393,
+          "tokens_per_s": 9754.844842983019,
+          "tokens_per_round": 2.7543078086912667,
+          "expected_tokens_per_round": 2.7731,
+          "rounds": 399
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 8,
+          "speedup": 0.890338196317951,
+          "tokens_per_s": 6112.76542165363,
+          "tokens_per_round": 3.1981260979894595,
+          "expected_tokens_per_round": 3.1988213099999996,
+          "rounds": 362
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 1,
+          "speedup": 1.565600109138975,
+          "tokens_per_s": 10748.888737852438,
+          "tokens_per_round": 1.7984138744820395,
+          "expected_tokens_per_round": 1.7999999999999998,
+          "rounds": 582
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 2,
+          "speedup": 1.8965149186039205,
+          "tokens_per_s": 13020.839568644436,
+          "tokens_per_round": 2.444643390032826,
+          "expected_tokens_per_round": 2.44,
+          "rounds": 431
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 4,
+          "speedup": 1.739803613168726,
+          "tokens_per_s": 11944.911957082812,
+          "tokens_per_round": 3.367901742124467,
+          "expected_tokens_per_round": 3.3615999999999997,
+          "rounds": 324
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 8,
+          "speedup": 1.2111849601938125,
+          "tokens_per_s": 8315.59240580499,
+          "tokens_per_round": 4.31129530951911,
+          "expected_tokens_per_round": 4.32891136,
+          "rounds": 256
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 1,
+          "speedup": 1.658779534016949,
+          "tokens_per_s": 11388.627624445422,
+          "tokens_per_round": 1.8999246245723893,
+          "expected_tokens_per_round": 1.9,
+          "rounds": 548
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 2,
+          "speedup": 2.093135837530235,
+          "tokens_per_s": 14370.77328973723,
+          "tokens_per_round": 2.7116848725587555,
+          "expected_tokens_per_round": 2.7099999999999995,
+          "rounds": 393
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 4,
+          "speedup": 2.096375440740296,
+          "tokens_per_s": 14393.015326037857,
+          "tokens_per_round": 4.07055900621118,
+          "expected_tokens_per_round": 4.0950999999999995,
+          "rounds": 270
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 8,
+          "speedup": 1.7103859724858361,
+          "tokens_per_s": 11742.94023723897,
+          "tokens_per_round": 6.128869353782848,
+          "expected_tokens_per_round": 6.12579511,
+          "rounds": 186
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 1,
+          "speedup": 1.7071939516615038,
+          "tokens_per_s": 11721.024885745717,
+          "tokens_per_round": 1.9499538814008153,
+          "expected_tokens_per_round": 1.9499999999999988,
+          "rounds": 531
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 2,
+          "speedup": 2.22250172619537,
+          "tokens_per_s": 15258.956380436992,
+          "tokens_per_round": 2.8514989339946917,
+          "expected_tokens_per_round": 2.8524999999999996,
+          "rounds": 366
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 4,
+          "speedup": 2.340342299691743,
+          "tokens_per_s": 16068.010497081028,
+          "tokens_per_round": 4.530033870187323,
+          "expected_tokens_per_round": 4.5243812499999985,
+          "rounds": 240
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 8,
+          "speedup": 2.0695768378892216,
+          "tokens_per_s": 14209.025047361576,
+          "tokens_per_round": 7.367734682405846,
+          "expected_tokens_per_round": 7.395011805507812,
+          "rounds": 148
+        }
+      ]
+    },
+    {
+      "storage": "nvfp4",
+      "batch": 1,
+      "baseline_tokens_per_s": 691.5014137870876,
+      "draft_step_over_target_step": 0.04901235237667475,
+      "target_step_bound": "memory",
+      "cells": [
+        {
+          "acceptance": 0.5,
+          "draft_length": 1,
+          "speedup": 1.4280082740766473,
+          "tokens_per_s": 987.4697404236605,
+          "tokens_per_round": 1.499267935578331,
+          "expected_tokens_per_round": 1.5,
+          "rounds": 683
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 2,
+          "speedup": 1.5889512539486645,
+          "tokens_per_s": 1098.7620385442672,
+          "tokens_per_round": 1.7474402730375427,
+          "expected_tokens_per_round": 1.75,
+          "rounds": 586
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 4,
+          "speedup": 1.6638322483783423,
+          "tokens_per_s": 1150.5423520581724,
+          "tokens_per_round": 1.996101364522417,
+          "expected_tokens_per_round": 1.9375,
+          "rounds": 513
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 8,
+          "speedup": 1.3528767040619485,
+          "tokens_per_s": 935.5161535384527,
+          "tokens_per_round": 1.8927911275415896,
+          "expected_tokens_per_round": 1.99609375,
+          "rounds": 541
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 1,
+          "speedup": 1.5240050068275155,
+          "tokens_per_s": 1053.851616839827,
+          "tokens_per_round": 1.6,
+          "expected_tokens_per_round": 1.5999999999999999,
+          "rounds": 640
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 2,
+          "speedup": 1.7599662262624198,
+          "tokens_per_s": 1217.0191336779885,
+          "tokens_per_round": 1.9357277882797732,
+          "expected_tokens_per_round": 1.96,
+          "rounds": 529
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 4,
+          "speedup": 1.9711586079825711,
+          "tokens_per_s": 1363.0589642185355,
+          "tokens_per_round": 2.3648960739030023,
+          "expected_tokens_per_round": 2.3055999999999996,
+          "rounds": 433
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 8,
+          "speedup": 1.6868123344434744,
+          "tokens_per_s": 1166.4331140611603,
+          "tokens_per_round": 2.359447004608295,
+          "expected_tokens_per_round": 2.4748057599999997,
+          "rounds": 434
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 1,
+          "speedup": 1.617452085913282,
+          "tokens_per_s": 1118.4704041419084,
+          "tokens_per_round": 1.6981757877280266,
+          "expected_tokens_per_round": 1.6999999999999997,
+          "rounds": 603
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 2,
+          "speedup": 2.04187018708645,
+          "tokens_per_s": 1411.9561211399853,
+          "tokens_per_round": 2.245614035087719,
+          "expected_tokens_per_round": 2.19,
+          "rounds": 456
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 4,
+          "speedup": 2.28218618875964,
+          "tokens_per_s": 1578.1349760526564,
+          "tokens_per_round": 2.7379679144385025,
+          "expected_tokens_per_round": 2.7731,
+          "rounds": 374
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 8,
+          "speedup": 2.338457101156925,
+          "tokens_per_s": 1617.046391530468,
+          "tokens_per_round": 3.2715654952076676,
+          "expected_tokens_per_round": 3.1988213099999996,
+          "rounds": 313
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 1,
+          "speedup": 1.6816077842162362,
+          "tokens_per_s": 1162.834160220899,
+          "tokens_per_round": 1.7655172413793103,
+          "expected_tokens_per_round": 1.7999999999999998,
+          "rounds": 580
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 2,
+          "speedup": 2.2327322408557837,
+          "tokens_per_s": 1543.9375011597865,
+          "tokens_per_round": 2.4556354916067145,
+          "expected_tokens_per_round": 2.44,
+          "rounds": 417
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 4,
+          "speedup": 2.7444721448598837,
+          "tokens_per_s": 1897.8063682698903,
+          "tokens_per_round": 3.292604501607717,
+          "expected_tokens_per_round": 3.3615999999999997,
+          "rounds": 311
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 8,
+          "speedup": 3.062319979685837,
+          "tokens_per_s": 2117.5985954212015,
+          "tokens_per_round": 4.2845188284518825,
+          "expected_tokens_per_round": 4.32891136,
+          "rounds": 239
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 1,
+          "speedup": 1.799507436397273,
+          "tokens_per_s": 1244.3619363890919,
+          "tokens_per_round": 1.8892988929889298,
+          "expected_tokens_per_round": 1.9,
+          "rounds": 542
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 2,
+          "speedup": 2.4058471025140893,
+          "tokens_per_s": 1663.646672744061,
+          "tokens_per_round": 2.645994832041344,
+          "expected_tokens_per_round": 2.7099999999999995,
+          "rounds": 387
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 4,
+          "speedup": 3.4842648453412246,
+          "tokens_per_s": 2409.374066562105,
+          "tokens_per_round": 4.179591836734694,
+          "expected_tokens_per_round": 4.0950999999999995,
+          "rounds": 245
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 8,
+          "speedup": 4.254840802452614,
+          "tokens_per_s": 2942.2284303349693,
+          "tokens_per_round": 5.953488372093023,
+          "expected_tokens_per_round": 6.12579511,
+          "rounds": 172
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 1,
+          "speedup": 1.8613316959690065,
+          "tokens_per_s": 1287.1134992892855,
+          "tokens_per_round": 1.9541984732824427,
+          "expected_tokens_per_round": 1.9499999999999988,
+          "rounds": 524
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 2,
+          "speedup": 2.5791161508917297,
+          "tokens_per_s": 1783.4624646627426,
+          "tokens_per_round": 2.8365650969529086,
+          "expected_tokens_per_round": 2.8524999999999996,
+          "rounds": 361
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 4,
+          "speedup": 3.6948807403001025,
+          "tokens_per_s": 2555.0152556922017,
+          "tokens_per_round": 4.432900432900433,
+          "expected_tokens_per_round": 4.5243812499999985,
+          "rounds": 231
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 8,
+          "speedup": 5.048471409240804,
+          "tokens_per_s": 3491.0251169537064,
+          "tokens_per_round": 7.062068965517241,
+          "expected_tokens_per_round": 7.395011805507812,
+          "rounds": 145
+        }
+      ]
+    },
+    {
+      "storage": "nvfp4",
+      "batch": 64,
+      "baseline_tokens_per_s": 23754.993792791378,
+      "draft_step_over_target_step": 0.10789424310495808,
+      "target_step_bound": "compute",
+      "cells": [
+        {
+          "acceptance": 0.5,
+          "draft_length": 1,
+          "speedup": 0.7390483267186608,
+          "tokens_per_s": 17556.088413774643,
+          "tokens_per_round": 1.501948022184535,
+          "expected_tokens_per_round": 1.5,
+          "rounds": 699
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 2,
+          "speedup": 0.5601031832357763,
+          "tokens_per_s": 13305.24764108856,
+          "tokens_per_round": 1.7450207689849824,
+          "expected_tokens_per_round": 1.75,
+          "rounds": 617
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 4,
+          "speedup": 0.36846120339192856,
+          "tokens_per_s": 8752.793599459705,
+          "tokens_per_round": 1.9419224842953657,
+          "expected_tokens_per_round": 1.9375,
+          "rounds": 557
+        },
+        {
+          "acceptance": 0.5,
+          "draft_length": 8,
+          "speedup": 0.2081522873466519,
+          "tokens_per_s": 4944.656293875043,
+          "tokens_per_round": 1.9990848915596497,
+          "expected_tokens_per_round": 1.99609375,
+          "rounds": 565
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 1,
+          "speedup": 0.7873673804750024,
+          "tokens_per_s": 18703.90723583009,
+          "tokens_per_round": 1.6000390634536976,
+          "expected_tokens_per_round": 1.5999999999999999,
+          "rounds": 657
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 2,
+          "speedup": 0.630219071428093,
+          "tokens_per_s": 14970.850129873095,
+          "tokens_per_round": 1.9632137079863399,
+          "expected_tokens_per_round": 1.96,
+          "rounds": 545
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 4,
+          "speedup": 0.4382901578611771,
+          "tokens_per_s": 10411.579979433815,
+          "tokens_per_round": 2.314124293785311,
+          "expected_tokens_per_round": 2.3055999999999996,
+          "rounds": 477
+        },
+        {
+          "acceptance": 0.6,
+          "draft_length": 8,
+          "speedup": 0.2605250943150985,
+          "tokens_per_s": 6188.771998321554,
+          "tokens_per_round": 2.4956587966488954,
+          "expected_tokens_per_round": 2.4748057599999997,
+          "rounds": 433
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 1,
+          "speedup": 0.8360813439765987,
+          "tokens_per_s": 19861.107136432776,
+          "tokens_per_round": 1.7001582483721172,
+          "expected_tokens_per_round": 1.6999999999999997,
+          "rounds": 619
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 2,
+          "speedup": 0.7046634197036664,
+          "tokens_per_s": 16739.27516106774,
+          "tokens_per_round": 2.1938205068121714,
+          "expected_tokens_per_round": 2.19,
+          "rounds": 487
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 4,
+          "speedup": 0.5221910620660406,
+          "tokens_per_s": 12404.645438029933,
+          "tokens_per_round": 2.7543078086912667,
+          "expected_tokens_per_round": 2.7731,
+          "rounds": 399
+        },
+        {
+          "acceptance": 0.7,
+          "draft_length": 8,
+          "speedup": 0.3328398953065931,
+          "tokens_per_s": 7906.609647001451,
+          "tokens_per_round": 3.1981260979894595,
+          "expected_tokens_per_round": 3.1988213099999996,
+          "rounds": 362
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 1,
+          "speedup": 0.8851437491370948,
+          "tokens_per_s": 21026.584266479775,
+          "tokens_per_round": 1.7984138744820395,
+          "expected_tokens_per_round": 1.7999999999999998,
+          "rounds": 582
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 2,
+          "speedup": 0.7864297849217112,
+          "tokens_per_s": 18681.63465928151,
+          "tokens_per_round": 2.444643390032826,
+          "expected_tokens_per_round": 2.44,
+          "rounds": 431
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 4,
+          "speedup": 0.6381677098019827,
+          "tokens_per_s": 15159.669985105988,
+          "tokens_per_round": 3.367901742124467,
+          "expected_tokens_per_round": 3.3615999999999997,
+          "rounds": 324
+        },
+        {
+          "acceptance": 0.8,
+          "draft_length": 8,
+          "speedup": 0.4498340004863812,
+          "tokens_per_s": 10685.8038893405,
+          "tokens_per_round": 4.31129530951911,
+          "expected_tokens_per_round": 4.32891136,
+          "rounds": 256
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 1,
+          "speedup": 0.9360829234438451,
+          "tokens_per_s": 22236.64403594655,
+          "tokens_per_round": 1.8999246245723893,
+          "expected_tokens_per_round": 1.9,
+          "rounds": 548
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 2,
+          "speedup": 0.870436320037509,
+          "tokens_per_s": 20677.209379511198,
+          "tokens_per_round": 2.7116848725587555,
+          "expected_tokens_per_round": 2.7099999999999995,
+          "rounds": 393
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 4,
+          "speedup": 0.7710358112250532,
+          "tokens_per_s": 18315.950909671003,
+          "tokens_per_round": 4.07055900621118,
+          "expected_tokens_per_round": 4.0950999999999995,
+          "rounds": 270
+        },
+        {
+          "acceptance": 0.9,
+          "draft_length": 8,
+          "speedup": 0.6383054393280655,
+          "tokens_per_s": 15162.94174914317,
+          "tokens_per_round": 6.128869353782848,
+          "expected_tokens_per_round": 6.12579511,
+          "rounds": 186
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 1,
+          "speedup": 0.9617556187392272,
+          "tokens_per_s": 22846.498753332573,
+          "tokens_per_round": 1.9499538814008153,
+          "expected_tokens_per_round": 1.9499999999999988,
+          "rounds": 531
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 2,
+          "speedup": 0.917939963756271,
+          "tokens_per_s": 21805.65814118536,
+          "tokens_per_round": 2.8514989339946917,
+          "expected_tokens_per_round": 2.8524999999999996,
+          "rounds": 366
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 4,
+          "speedup": 0.8583663868422822,
+          "tokens_per_s": 20390.488191379176,
+          "tokens_per_round": 4.530033870187323,
+          "expected_tokens_per_round": 4.5243812499999985,
+          "rounds": 240
+        },
+        {
+          "acceptance": 0.95,
+          "draft_length": 8,
+          "speedup": 0.7686858987253921,
+          "tokens_per_s": 18260.12875282795,
+          "tokens_per_round": 7.367734682405846,
+          "expected_tokens_per_round": 7.395011805507812,
+          "rounds": 148
+        }
+      ]
+    }
+  ]
+}

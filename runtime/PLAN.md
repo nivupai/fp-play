@@ -231,38 +231,83 @@ stored quantity, independent vectors.
   per block pair (`precision/micro_levels.rs`, checked against independent
   Python `Fraction` vectors), and R4's logit-drift study rerun on both
   models: `results/r7-levels.*`.
-- **R7d, rounding modes.** Round toward zero and seeded stochastic
-  rounding for the element conversion, with the bias of each measured.
-- **R7e, app.** A block explorer in the FP Play app (type 16 or 32 values,
-  see the scale, the patterns and what one outlier does) and the R7
-  results in the `#precision` workspace.
+- ✅ **R7d, rounding modes.** Round toward zero and seeded stochastic
+  rounding for the element conversion (`Rounding` in `precision/micro.rs`),
+  checked against independent Python vectors and a frequency test, with
+  the bias of each measured on every weight matrix:
+  `results/r7-rounding.*`.
+- ✅ **R7e, app.** A block explorer in the FP Play app at `#blocks` (type
+  up to 32 values, see the scale, the patterns and what one outlier does),
+  with its own exact TypeScript conversion checked against the Python
+  vectors, and the R7 results in the `#precision` workspace.
 
 Decisions and checks are in [`R7_PROGRESS.md`](R7_PROGRESS.md).
 
-## Later milestones (proposed, not started)
+## R8 — Real checkpoints ✅
 
-Each needs its own plan and approval before work starts.
+A dependency-free `.safetensors` reader (`checkpoint/safetensors.rs`: an
+8-byte header length, a strict JSON header, raw little-endian tensors;
+F32, F16, BF16 and F64 read as binary32) with the format's validation
+rules, and per-tensor statistics (`checkpoint/stats.rs`): RMS, tails, a
+magnitude histogram, outlier rows and columns, and R7b's storage study.
+`fp-play-runtime checkpoint --file PATH` runs it on a file supplied
+locally; neither the file nor its report is committed. The recorded
+artifact `results/r8-checkpoint.*` is the same analysis of the
+repository's own trained model, written to the container in memory and
+read back. Decisions, checks and a local run on an open 135M-parameter
+model are in [`R8_PROGRESS.md`](R8_PROGRESS.md).
 
-- **R8 — Real checkpoints.** A dependency-free `.safetensors` reader
-  (JSON header and raw little-endian tensors) so R7b's storage study and
-  per-layer statistics (histograms, outlier channels) run on a small open
-  model. The checkpoint is supplied locally, never committed.
-- **R9 — Quantization methods.** On the same tensors, compare plain
-  round-to-nearest with scale migration between activations and weights
-  (SmoothQuant-style), per-channel scale search (AWQ-style), second-order
-  error compensation (GPTQ-style) and a Hadamard rotation before FP4.
-  Each method gets an independent reference and a stated boundary.
-- **R10 — Attention at low precision.** A 4-bit KV cache; online softmax
-  (running maximum and rescaling, as in tiled attention kernels) against
-  the two-pass form, with BF16 and FP32 accumulators.
-- **R11 — Bits to tokens per second.** Feed each format's stored bits into
-  R5's roofline and R2's step-time model: the decode ceiling per format,
-  and speculative decoding (acceptance rate against speedup) in the R2
-  scheduler.
-- **R12 — Hardware.** A block-scaled dot-product unit in SystemVerilog
-  (FP4 products, shared-scale add, wide accumulator) verified against
-  `precision/micro.rs` and synthesized beside FP Play's four baseline
-  units in the same Nangate45 flow.
+## R9 — Quantization methods ✅
+
+Five ways to choose the stored 4-bit values of a matrix, each as the
+effective matrix it applies to the original activation (`quant/`): plain
+round to nearest, scale migration between activations and weights
+(SmoothQuant-style), a per-channel scale search (AWQ-style), second-order
+error compensation (GPTQ-style) and a Hadamard rotation. Compared by
+held-out output error per matrix and by logit drift with every matrix
+replaced, on the trained model and on a function-identical variant with
+constructed outlier channels: `results/r9-quantization.*`. Independent
+Python references: exact-rational error compensation, exact Hadamard
+transforms and the migration scales. Decisions, results and boundaries are
+in [`R9_PROGRESS.md`](R9_PROGRESS.md).
+
+## R10 — Attention at low precision ✅
+
+One attention head's softmax-weighted sum in an accumulator format (FP32
+or BF16), in the two-pass form and in the online form of tiled kernels (a
+running maximum with rescaling), checked against an independent Python
+`Fraction` reference (`attn/kernel.rs`). The recorded study
+(`results/r10-attention.*`) runs both forms on synthetic score patterns up
+to 4096 keys, and on the trained model's own queries, keys and values with
+the KV cache stored in FP32, BF16, FP8 E4M3, MXFP4 and NVFP4, keys and
+values together and separately. Decisions and results are in
+[`R10_PROGRESS.md`](R10_PROGRESS.md).
+
+## R11 — Bits to tokens per second ✅ (speculative decoding outside R2's scheduler)
+
+The stored bits of BF16, FP8 E4M3, MXFP4 and NVFP4 for R2's 8B-class
+model, counted matrix by matrix, fed into R2's step-time model (equal to
+R2's own at BF16) and R5's roofline bound: the decode ceiling and the
+sequence capacity per format, and speculative decoding's speedup against
+acceptance rate and draft length (`throughput/`,
+`results/r11-throughput.*`). The speculative study is a decode loop on
+R2's step-time model, **not** a policy inside R2's scheduler as the
+proposal said: that integration (admission, preemption, cache management
+of rejected tokens, the reference scheduler and golden traces) was not
+done. Decisions and results are in [`R11_PROGRESS.md`](R11_PROGRESS.md).
+
+## R12 — Hardware ✅
+
+A combinational MXFP4 block dot-product unit in SystemVerilog
+(`rtl/mxfp4/`): the exact dot product of two blocks of 32 FP4 elements,
+the sum of their scale exponents, and one update of a 48-bit fixed-point
+accumulator with overflow and inexact flags. Verified in Verilator against
+20,997 vectors written by the runtime's bit-exact reference
+(`precision/micro_hw.rs`), with a mutation check that requires five broken
+copies of the RTL to be rejected. Mapped to Nangate45 with the same pinned
+library, tools, settings and constraints as the four FP16 units, recorded
+in `rtl/vectors/mxfp4-analysis.json` beside their numbers. Decisions,
+results and boundaries are in [`R12_PROGRESS.md`](R12_PROGRESS.md).
 
 ## Housekeeping
 

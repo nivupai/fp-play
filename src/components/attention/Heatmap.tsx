@@ -58,8 +58,8 @@ export function Heatmap({
                           : 'special'
                       }
                       style={{
-                        backgroundImage: finite
-                          ? `linear-gradient(rgb(127 127 127 / ${0.03 + (Math.abs(value) / scale) * 0.12}), rgb(127 127 127 / ${0.03 + (Math.abs(value) / scale) * 0.12}))`
+                        backgroundColor: finite
+                          ? `rgb(127 127 127 / ${0.03 + (Math.abs(value) / scale) * 0.12})`
                           : undefined,
                       }}
                     >

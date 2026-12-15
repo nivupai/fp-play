@@ -155,7 +155,7 @@ export function ArithmeticExplorer() {
     >
       <div className="explorer-header">
         <div>
-          <p className="eyebrow">06 / FOLLOW THE COMPUTATION</p>
+          <p className="eyebrow">FOLLOW THE COMPUTATION</p>
           <h2 id="arithmetic-heading">FP16 Arithmetic Explorer</h2>
           <p className="muted">
             Follow exact arithmetic. Compare one rounding with two.
